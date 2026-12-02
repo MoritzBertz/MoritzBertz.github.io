@@ -826,6 +826,10 @@ function initSkills() {
     if (!trigger) return;
     trigger.addEventListener('click', () => {
       const next = !item.classList.contains('open');
+      // Echtes Akkordeon: beim Öffnen eines Punktes alle anderen automatisch schließen
+      items.forEach((other) => {
+        if (other !== item) setItemOpen(other, false);
+      });
       setItemOpen(item, next);
       syncToggleAllLabel();
     });
