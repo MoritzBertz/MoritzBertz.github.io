@@ -1,3448 +1,2632 @@
-/* ========================= */
-/* Farbvariablen (Dark/Light Mode) */
-/* ========================= */
-html {
-  color-scheme: light; /* Verhindert, dass Browser (Edge/Chrome "Force Dark") die Seite automatisch grau einfärben */
-}
-
-html:has(body.dark) {
-  color-scheme: dark;
-}
+/* ==========================================================================
+   Moritz Bertz — Portfolio Design System
+   Clean Tech / Modern Infrastructure (Dark-First Obsidian + Glacier Blue)
+   ========================================================================== */
 
 :root {
-  --bg: #eeeeee; /* Hintergrundfarbe (war #ffffff) */
-  --bg-rgb: 238, 238, 238; /* RGB-Werte der Hintergrundfarbe (für Transparenz/Blur) */
-  --text: #000000; /* Textfarbe */
-  --accent: #00bcd4; /* Akzentfarbe — dieselbe Cyan-Farbe wie im Dark Mode, kein separates Orange mehr */
-  --accent-rgb: 0, 188, 212;
-  --grid-texture-opacity: 0.16; /* Light Mode: höher, da Cyan-Linien auf Weiß sonst kaum sichtbar sind */
+  /* Core Palette — Dark Default */
+  --bg: #090b10;
+  --bg-elevated: #0e121a;
+  --surface: rgba(17, 21, 30, 0.78);
+  --surface-solid: #11151e;
+  --surface-hover: rgba(23, 29, 42, 0.92);
+  --surface-subtle: rgba(148, 163, 184, 0.06);
+
+  --text: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.26);
+
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --accent-rgb: 56, 189, 248;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-border: rgba(56, 189, 248, 0.32);
+
+  --status: #34d399;
+  --status-rgb: 52, 211, 153;
+  --status-soft: rgba(52, 211, 153, 0.12);
+  --status-border: rgba(52, 211, 153, 0.30);
+
+  --danger: #f87171;
+  --grid-line: rgba(148, 163, 184, 0.065);
+  --header-bg: rgba(9, 11, 16, 0.74);
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 36px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.56);
+  --shadow-glow: 0 0 0 1px rgba(var(--accent-rgb), 0.18), 0 20px 50px rgba(0, 0, 0, 0.55);
+
+  /* Typography */
+  --font-display: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --container-max: 1180px;
+  --nav-height: 72px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body.dark {
-  --bg: #111; /* Dunkler Hintergrund */
-  --bg-rgb: 17, 17, 17; /* RGB-Werte der Hintergrundfarbe (für Transparenz/Blur) */
-  --text: #fff; /* Helle Textfarbe */
-  --accent: #00bcd4; /* Akzentfarbe im Dark Mode */
-  --accent-rgb: 0, 188, 212; /* RGB-Werte für die Dark Mode Akzentfarbe */
-  --grid-texture-opacity: 0.09; /* Dark Mode: moderater Aufschlag, war schon eher sichtbar als Light */
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-elevated: #f1f5f9;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --surface-hover: #ffffff;
+  --surface-subtle: rgba(15, 23, 42, 0.04);
+
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --border: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.20);
+
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-rgb: 2, 132, 199;
+  --accent-soft: rgba(2, 132, 199, 0.10);
+  --accent-border: rgba(2, 132, 199, 0.28);
+
+  --status: #059669;
+  --status-rgb: 5, 150, 105;
+  --status-soft: rgba(5, 150, 105, 0.10);
+  --status-border: rgba(5, 150, 105, 0.28);
+
+  --danger: #dc2626;
+  --grid-line: rgba(15, 23, 42, 0.055);
+  --header-bg: rgba(248, 250, 252, 0.80);
+
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.12);
+  --shadow-glow: 0 0 0 1px rgba(var(--accent-rgb), 0.18), 0 20px 50px rgba(15, 23, 42, 0.11);
 }
-h3 {
-  font-weight: bold;
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-/* ========================= */
-/* Allgemeine Stile */
-/* ========================= */
+
 html {
-  scrollbar-gutter: stable; /* verhindert Layout-Sprung, wenn body.ide-overlay-open die Scrollbar entfernt */
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 24px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  font-family: 'Inter', 'Segoe UI', sans-serif;
+  margin: 0;
   background-color: var(--bg);
   color: var(--text);
-  margin: 0;
-  padding: 0;
-  transition: background 0.3s, color 0.3s; /* Weicher Übergang bei Farbwechsel */
-  cursor: default; /* Standard-Cursor für die gesamte Seite */
-  caret-color: transparent; /* Versteckt den blinkenden Text-Cursor */
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: clip;
+  transition: background-color 0.28s ease, color 0.28s ease;
 }
 
-/* Sperrt die Hintergrundseite, solange das VS-Code-Projekt-Fenster offen ist,
-   damit sie beim Scrollen im Fenster nicht mitscrollt. */
-body.ide-overlay-open,
-body.k8s-hud-locked {
+body.modal-open {
   overflow: hidden;
 }
 
-h1, h2, h3 {
-  font-family: 'Sora', 'Segoe UI', sans-serif;
-  letter-spacing: -0.01em;
-}
-
-section > h2, .ausbildung-section h2 {
-  font-size: 2rem;
-  font-weight: 800;
-}
-
-/* ========================= */
-/* VS-Code-Design-System (IDE-Look für alle Terminal-/Editor-Boxen) */
-/* Light-Werte stehen im :root (Standard, kein .dark auf body), die
-   Dark-Werte überschreiben sie in body.dark — dieselbe Konvention wie die
-   allgemeinen --bg/--text/--accent-Variablen weiter oben. */
-/* ========================= */
-:root {
-  /* Authentische VS Code Light+ Palette (drei Grau-Stufen wie im echten Editor) */
-  --ide-bg: #ffffff;               /* Editor-Hintergrund */
-  --ide-bg-elevated: #f3f3f3;      /* Tab-/Titelleiste, Sidebar */
-  --ide-bg-sidebar: #f3f3f3;       /* Sidebar/Explorer */
-  --ide-bg-activitybar: #ececec;   /* Activity Bar (dunkelste Stufe im Light+) */
-  --ide-bg-tab-active: #ffffff;
-  --ide-border: rgba(0, 0, 0, 0.10);
-  --ide-text: #1e1e1e;
-  --ide-text-dim: #6b7280;
-  --ide-green: #15803d;
-  --ide-green-rgb: 21, 128, 61;
-  --ide-cyan: #0891b2;
-  --ide-cyan-rgb: 8, 145, 178;
-  --ide-orange: #b45309;          /* String-Werte */
-  --ide-purple: #7e22ce;          /* Schlüsselwörter */
-  --ide-glass-bg: rgba(255, 255, 255, 0.55);
-  --ide-glass-border: rgba(0, 0, 0, 0.10);
-}
-
-body.dark {
-  /* Authentische VS Code Dark+ Palette (drei Grau-Stufen wie im echten Editor) */
-  --ide-bg: #1e1e1e;               /* Editor-/Terminal-Hintergrund */
-  --ide-bg-elevated: #252526;      /* Tab-Leiste, Sidebar */
-  --ide-bg-sidebar: #252526;       /* Sidebar/Explorer */
-  --ide-bg-activitybar: #333333;   /* Activity Bar (hellste Stufe im Dark+) */
-  --ide-bg-tab-active: #1e1e1e;    /* aktiver Tab verschmilzt optisch mit dem Editor darunter */
-  --ide-border: rgba(255, 255, 255, 0.08);
-  --ide-text: #d4d4d4;            /* Standardtext */
-  --ide-text-dim: #969696;        /* gedimmter Text / inaktive Tabs (VS-Code-typisches Grau) */
-  --ide-green: #6bcf7f;           /* Pfade, [ OK ]-Erfolgsmeldungen */
-  --ide-green-rgb: 107, 207, 127;
-  --ide-cyan: #4fc1ff;            /* aktive Tabs, Dateinamen */
-  --ide-cyan-rgb: 79, 193, 255;
-  --ide-orange: #ce9178;          /* String-Werte */
-  --ide-purple: #c586c0;          /* Schlüsselwörter */
-  --ide-glass-bg: rgba(17, 17, 17, 0.35);
-  --ide-glass-border: rgba(255, 255, 255, 0.15);
-}
-
-/* ========================= */
-/* Cloud/Terminal-Look: wiederverwendbare Bausteine */
-/* ========================= */
-.mono {
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-}
-
-/* Die Section-Überschrift selbst, im Code-Kommentar-Stil (z.B. "// About") —
-   ersetzt die frühere Kombination aus kleinem Eyebrow-Label + separater,
-   textlich redundanter <h2>, um doppelte Überschriften zu vermeiden. */
-/* Überschrift linksbündig auf Höhe des jeweiligen Fensters darunter (statt
-   zentriert über der ganzen Section) — Skills/Contact haben ein schmaleres,
-   unabhängig zentriertes Inhalts-Element, deshalb bekommt die Überschrift dort
-   dieselbe max-width, damit beide Kanten bündig sind. Auf Mobile wieder
-   zentriert, wie bei allen anderen Elementen dort. */
-.section-eyebrow {
+img {
   display: block;
-  text-align: left;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: 0;
-  margin: 0 0 1.5rem;
-}
-
-/* text-align: left explizit wiederholt, da #skills h2 / #contact h2 (siehe
-   weiter unten) mit Element+ID-Spezifität sonst ihr eigenes text-align:center
-   gewinnen würden. */
-#skills .section-eyebrow {
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: left;
-}
-
-#contact .section-eyebrow {
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: left;
-}
-
-@media (max-width: 768px) {
-  .section-eyebrow {
-    font-size: 1.4rem;
-    text-align: center;
-  }
-
-  #skills .section-eyebrow,
-  #contact .section-eyebrow {
-    text-align: center;
-  }
-
-  .k8s-live-indicator {
-    text-align: center;
-  }
-}
-
-/* Terminal-/Editor-Fenster-Chrome im VS-Code-Look: Panel mit echter
-   Tab-Leiste (statt macOS-Ampel-Punkten). Invertiert mit dem Seiten-Theme
-   (helles IDE-Fenster im Light Mode, dunkles im Dark Mode). */
-.terminal-window {
-  background: var(--ide-bg);
-  border: 1px solid var(--ide-border);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
-}
-
-.terminal-titlebar {
-  display: flex;
-  align-items: stretch;
-  gap: 2px;
-  padding: 0 0.4rem;
-  background: var(--ide-bg-elevated);
-  border-bottom: 1px solid var(--ide-border);
-}
-
-/* Rein dekorative Windows-Fenstersteuerung (Minimieren/Maximieren/Schließen),
-   rechtsbündig in der Tab-Leiste. Nicht interaktiv (aria-hidden). */
-.terminal-window-controls {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding-right: 0.5rem;
-  color: var(--ide-text-dim);
-  opacity: 0.7;
-  font-family: 'Segoe UI', sans-serif;
-  line-height: 1;
-  user-select: none;
-}
-
-.win-ctrl {
-  font-size: 0.85rem;
-}
-
-.win-ctrl.win-close {
-  font-size: 1rem;
-}
-
-/* Ein einzelner Datei-Tab. Standardmäßig gedimmt/inaktiv; .active hebt ihn hervor
-   und verschmilzt optisch mit dem Editor-Inhalt darunter (klassischer IDE-Look). */
-.terminal-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.55rem 0.9rem 0.5rem;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.75rem;
-  color: var(--ide-text-dim);
-  border-top: 2px solid transparent;
-  white-space: nowrap;
-  /* min-width:0 erlaubt dem Tab, in seiner .terminal-titlebar-Flex-Reihe
-     unter seine Inhaltsbreite zu schrumpfen — ohne das bleibt er auf voller
-     Textbreite und drückt .ide-window-controls (Schließen-Button) über den
-     sichtbaren Rand hinaus, sobald der Dateiname lang ist (z.B. Pod-Inspector-
-     HUD bei den Cluster-Knoten mit langen data-node-Slugs, auf 400px Breite
-     unklickbar). Ellipsis statt Umbruch, wie gewünscht — white-space:nowrap
-     bleibt bestehen, der Text wird nur abgeschnitten, nicht umgebrochen. */
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.terminal-tab::before {
-  content: '●';
-  font-size: 0.55rem;
-  color: currentColor;
-}
-
-.terminal-tab.active {
-  color: var(--ide-cyan);
-  background: var(--ide-bg-tab-active);
-  border-top-color: var(--ide-cyan);
-}
-
-.terminal-body {
-  padding: 1rem 1.2rem;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  color: var(--ide-text);
-  font-size: 0.85rem;
-  line-height: 1.7;
-}
-
-/* Syntax-Highlighting-Farben für Boot-Log/whoami-Ausgaben */
-.ide-ok { color: var(--ide-green); font-weight: 600; }
-.ide-key { color: var(--ide-purple); }
-.ide-punct { color: var(--ide-text-dim); }
-.ide-value { color: var(--ide-orange); }
-.ide-prompt { color: var(--ide-green); }
-.ide-cmd { color: var(--ide-cyan); }
-.ide-line { min-height: 1.7em; }
-
-/* Sehr dezente Grid-Textur, als fixer Hintergrund-Layer für die GANZE Seite
-   (vorher nur hinter #skills, über die .grid-texture-Klasse). position:fixed
-   + z-index:-1 statt position:relative/absolute pro Section — dadurch muss
-   kein Section-Inhalt mehr eigens auf position:relative/z-index gesetzt
-   werden, um darüber zu liegen; ein negativer z-index auf einem fixed
-   Pseudo-Element bleibt zuverlässig hinter normal fließendem Inhalt. Wo
-   Sections/Komponenten eine eigene deckende Fläche haben (z.B. das
-   Header-Foto), scheint die Textur ohnehin nicht durch — das ist gewollt. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background-image:
-    repeating-linear-gradient(0deg, rgba(var(--accent-rgb), var(--grid-texture-opacity)) 0px, rgba(var(--accent-rgb), var(--grid-texture-opacity)) 1px, transparent 1px, transparent 42px),
-    repeating-linear-gradient(90deg, rgba(var(--accent-rgb), var(--grid-texture-opacity)) 0px, rgba(var(--accent-rgb), var(--grid-texture-opacity)) 1px, transparent 1px, transparent 42px);
-}
-
-/* ========================= */
-/* Header-Bereich */
-/* ========================= */
-header {
-  position: relative;
-  text-align: center;
-  padding: 5rem 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 60vh;
-  background: var(--accent); /* Fallback-Farbe */
-  background-image: url('images/Header-small.jpg'); /* Hintergrundbild */
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  color: rgb(255, 242, 242);
-  overflow: hidden;
-}
-
-/* Gradient-Overlay für den Header (statt flacher schwarzer Fläche) */
-header::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.8) 100%),
-    linear-gradient(120deg, rgba(var(--accent-rgb), 0.35) 0%, rgba(0, 0, 0, 0) 60%),
-    radial-gradient(rgba(var(--accent-rgb), 0.05) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 20px 20px;
-  background-repeat: no-repeat, no-repeat, repeat;
-  z-index: 0;
-}
-
-/* Übergangszone zwischen Header-Foto und der nächsten Section — löst den
-   harten Schnitt auf; Zielfarbe ist var(--bg), also automatisch theme-reaktiv
-   (Light: weiß, Dark: #111), Dot-Grid wird hier etwas kräftiger fortgeführt. */
-.header-fade {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 90px;
-  background-image:
-    linear-gradient(180deg, transparent 0%, var(--bg) 100%),
-    radial-gradient(rgba(var(--accent-rgb), 0.08) 1px, transparent 1px);
-  background-size: 100% 100%, 20px 20px;
-  background-repeat: no-repeat, repeat;
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* Kein Glass-Panel mehr hinter dem Gesamt-Header — die Fenster stehen direkt
-   vor dem Header-Hintergrundbild. Zweispaltig: Main-Terminal links, YAML-
-   Sidekick-Panel rechts (das ist das zuvor freigehaltene Element). */
-.header-content {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  /* Card-Spalte auf doppelte Breite gebracht (war minmax(220px,260px)), damit
-     sie neben dem auf 4:3/600px vergrößerten CRT-Monitor nicht mehr wie ein
-     schmaler Streifen wirkt. Gesamt-Breite (unten) entsprechend mit angehoben,
-     sonst quetscht sich der Monitor unter seine 800px-Zielbreite (siehe
-     @media(min-width:1560px) unten). */
-  grid-template-columns: minmax(0, 1fr) minmax(440px, 520px);
-  align-items: start;
-  gap: 1.5rem;
-  width: min(100%, 1160px);
-  /* Zusätzlich zur justify-content:center vom <header>-Flex-Parent: margin:
-     0 auto als zweiter, unabhängiger Zentrierungs-Mechanismus (Auto-Margins
-     auf einem Flex-Item gewinnen ohnehin gegen justify-content, schaden also
-     nicht, falls Letzteres aus irgendeinem Grund nicht greift). Bei sehr
-     breiten Viewports lag .header-content sonst sichtbar linksbündig statt
-     zentriert — Ursache nicht abschließend gefunden, das hier behebt es
-     unabhängig davon. */
-  margin: 0 auto;
-  /* Horizontales Padding bewusst symmetrisch (war 3rem beidseitig, jetzt
-     4.5rem) — dadurch ist der Abstand CRT-links = Quick-Facts-rechts per
-     Konstruktion identisch, nicht nur zufällig gleich. */
-  padding: 2.5rem 4.5rem;
-  box-sizing: border-box;
-}
-
-@media (min-width: 1560px) {
-  /* Nur im echten Desktop-Nebeneinander (oberhalb des Header-Grid-Umbruchs bei
-     1559px, siehe unten): Monitor + Card vertikal mittig zueinander, da die
-     jetzt sehr viel höhere Röhre (750px+) sonst mit align-items:start weit
-     über die deutlich niedrigere Card hinausragen würde.
-     1560px statt 1480px (2. Anlauf — bei 1496px überlappten Monitor und Card
-     immer noch): 1560px ist exakt der bestehende width:min(100%,1560px)-Deckel
-     von .header-content selbst, also die einzige Breite, bei der garantiert
-     genug Platz für Monitor(844px) + Card(bis 520px) + Gap + Padding da ist,
-     unabhängig davon, wie die Grid-Sizing-Algorithmus die minmax()-Spalte im
-     Detail auflöst. */
-  .header-content {
-    align-items: center;
-    width: min(100%, 1560px);
-  }
-}
-
-.header-whoami {
-  width: 100%;
-  text-align: left;
-}
-
-.header-sidekick {
-  width: 100%;
-  text-align: left;
-}
-
-.header-sidekick .terminal-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  font-size: 0.78rem;
-}
-
-.yaml-comment { color: var(--ide-text-dim); }
-.yaml-key { color: var(--ide-purple); }
-.yaml-punct { color: var(--ide-text-dim); }
-.yaml-string { color: var(--ide-orange); }
-.yaml-dash { color: var(--ide-cyan); }
-
-/* Status-Card: Reihenfolge nach Recruiter-Relevanz — Headline, Status-Badge,
-   Stack-Chips, Verfügbarkeit/Location, Sprachen (gedämpft), CV-Button. */
-.status-headline {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  margin: 0.2rem 0 0.7rem;
-}
-
-.status-name {
-  font-family: 'Sora', 'Segoe UI', sans-serif;
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: var(--ide-text);
-}
-
-.status-role {
-  font-size: 0.76rem;
-  color: var(--ide-text-dim);
-}
-
-.status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  align-self: flex-start;
-  margin: 0 0 0.85rem;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  background: rgba(var(--ide-green-rgb), 0.16);
-  border: 1px solid rgba(var(--ide-green-rgb), 0.5);
-  color: var(--ide-green);
-  font-weight: 700;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.status-badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ide-green);
-  box-shadow: 0 0 6px var(--ide-green);
-  animation: status-pulse 1.8s ease-in-out infinite;
-}
-
-.status-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0 0 0.9rem;
-}
-
-.status-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  margin-bottom: 0.7rem;
-}
-
-.status-languages {
-  margin-top: 0.3rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--ide-border);
-  opacity: 0.62;
-  font-size: 0.92em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .status-badge-dot { animation: none; }
-}
-.yaml-list-item { padding-left: 1.2rem; }
-
-.cv-download-btn {
-  margin-top: 1rem;
-  align-self: flex-start;
-  display: inline-flex;
-  width: fit-content;
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ide-cyan);
-  background: none;
-  border: 1px solid var(--ide-cyan);
-  border-radius: 6px;
-  padding: 0.55rem 1rem;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.cv-download-btn:hover {
-  background: var(--ide-cyan);
-  color: var(--ide-bg);
-}
-
-/* Eigener, höherer Breakpoint als der allgemeine 768px-Mobile-Umbruch: die
-   feste 220–260px-Card würde sich zwischen ~768–1160px unbrauchbar schmal
-   neben den Monitor quetschen, deshalb hier schon früher stapeln.
-   War zunächst 960px, dann 1479px (Rechnung: 844px Monitor + 440px
-   Card-Minimum + 24px Gap + 144px Padding = 1452px) — bei 1496px überlappten
-   Monitor und Card aber immer noch (die Grid-Sizing-Rechnung mit der
-   Card exakt am 440px-Minimum trifft in der Praxis offenbar nicht zu, die
-   Card bleibt eher näher an ihrem 520px-Maximum). Jetzt auf 1559px angehoben
-   — exakt unterhalb des width:min(100%,1560px)-Deckels von .header-content
-   selbst, siehe @media(min-width:1560px) oben —, damit unterhalb davon immer
-   die kleine, unvergrößerte Monitor-Variante gestapelt wird statt
-   zusammengequetscht zu werden. */
-@media (max-width: 1559px) {
-  .header-content {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 768px) {
-  header {
-    min-height: 45vh;
-    /* Top-Padding von 3rem auf 6.5rem angehoben: .prompt-bar ist
-       position:fixed (top:20px, ~65px Eigenhöhe auf Mobile durch den
-       44px-Burger-Button) und liegt mit z-index:1000 über allem — bei nur
-       3rem(48px) Header-Padding begann der CRT-Monitor darunter, wodurch die
-       fixe Nav-Leiste sein oberes Stück sichtbar abschnitt. */
-    padding: 6.5rem 1rem 3rem;
-  }
-
-  /* Zusammen mit dem 1rem(16px) horizontalen header-Padding oben ergibt
-     0.875rem(14px) hier in Summe ~30px Abstand zum Bildschirmrand für den
-     CRT-Monitor (der auf Mobile width:100% seiner Spalte ist, siehe
-     .crt-monitor--inline) — vorher in Summe 44px, wirkte unnötig schmal. */
-  .header-content {
-    padding: 1.5rem 0.875rem;
-  }
-}
-/* ========================= */
-/* Button-Styles */
-/* ========================= */
-button {
-  padding: 0.7rem 1.2rem;
-  border: none;
-  color: var(--accent);
-  font-weight: bold;
-  cursor: pointer;
-  margin: 0.5rem;
-  border-radius: 8px;
-  transition: background-color 0.3s ease, transform 0.15s ease;
-}
-
-button:active {
-  transform: scale(0.97);
-}
-
-/* Hover-Effekt für generische Buttons — dieselbe helle Cyan-Akzentfarbe in
-   beiden Modi. Die GESAMTE Regel steckt in ":where(...)", wodurch ihre
-   Spezifität immer (0,0,0) ist (nicht nur der "button"-Teil — sonst würde
-   "body.dark" selbst weiterhin Spezifität beisteuern und eigene, dezentere
-   Komponenten-Hover-Stile wie bei .git-commit/.accordion-header/.k8s-node
-   weiterhin überstimmen). Dadurch verliert diese Regel garantiert gegen
-   jede andere Hover-Regel mit mindestens einer Klasse — siehe STYLEGUIDE.md. */
-:where(button:hover) {
-  background-color: hsl(192, 100%, 53%); /* Leicht hellere Akzentfarbe */
-  color: #fff; /* Weißer Text für Kontrast, da Hintergrund sonst dieselbe Farbfamilie wie der Standard-Textcolor hat */
-}
-
-:where(body.dark button:hover) {
-  background-color: hsl(192, 100%, 45%); /* Leicht hellere Akzentfarbe im Dark Mode */
-  color: #fff;
-}
-
-/* ========================= */
-/* Sektions-Styles */
-/* ========================= */
-section {
-  padding: 2rem 1rem;
-  max-width: 900px;
-  margin: auto;
-  scroll-margin-top: 100px; /* damit Anker-Ziele nicht unter der fixierten Prompt-Bar verschwinden */
-}
-
-/* ========================= */
-/* Skills-Bereich — "Docker Pull"-Accordions */
-/* ========================= */
-#skills {
-  padding: 2rem;
-  width: 100%;
   max-width: 100%;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  box-sizing: border-box;
+  height: auto;
 }
 
-.cli-line {
-  width: 100%;
-  max-width: 800px;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.8rem;
-  color: var(--ide-text-dim);
-  margin: 0 auto 0.3rem;
-  padding: 0 1rem;
-  box-sizing: border-box;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.cli-line .ide-prompt { color: var(--ide-green); }
-
-/* Überschrift im Skills-Bereich */
-#skills h2 {
-  width: 100%;
-  max-width: 800px;
-  margin: 0 auto 2rem auto;
-  text-align: center;
-  padding: 0 1rem;
-  box-sizing: border-box;
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
 }
 
-.accordion-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  width: 100%;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 1rem;
-  box-sizing: border-box;
-}
-
-.accordion-item {
-  background: var(--ide-bg);
-  border: 1px solid var(--ide-border);
-  /* Keine runden Ecken (war border-radius:8px) — auf ausdrücklichen Wunsch,
-     gilt für Desktop und Mobile gleichermaßen, da das die Basisregel ist. */
-  overflow: hidden;
-  /* Gleicher Schatten wie .terminal-window/.editor-container — fehlte hier,
-     die Skills-Karten wirkten dadurch flacher als der Rest der Seite. */
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.accordion-header {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.9rem 1.1rem;
-  margin: 0;
-  background: none;
-  border: none;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  color: var(--ide-text);
+button {
   cursor: pointer;
-  text-align: left;
-  transition: background-color 0.2s ease;
 }
 
-/* Überschreibt die generische, global sehr auffällige button:hover-Regel
-   (volle Akzentfarben-Füllung) — hier soll nur ein dezentes Highlight bleiben. */
-.accordion-header:hover {
-  background-color: rgba(var(--ide-cyan-rgb), 0.08);
-  color: var(--ide-text);
+code,
+.mono {
+  font-family: var(--font-mono);
 }
 
-.accordion-header:focus-visible {
-  outline: 2px solid var(--ide-cyan);
-  outline-offset: -2px;
+code {
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--accent);
 }
 
-.module-name {
-  font-size: 0.85rem;
-  white-space: nowrap;
-}
-
-.accordion-icon {
-  color: var(--ide-text-dim);
-  margin-right: 0.15rem;
-}
-
-.bar-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-shrink: 0;
-}
-
-/* ASCII-Progress-Bar-Optik: [ und ] rahmen die Schiene ein, wie ein
-   klassischer Terminal-Ladebalken (z.B. `[####    ]`). */
-.skill-bar {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  width: 220px;
-  height: 14px;
-}
-
-.skill-bar::before,
-.skill-bar::after {
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.85rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--ide-text-dim);
-  flex-shrink: 0;
-}
-
-.skill-bar::before { content: '['; }
-.skill-bar::after { content: ']'; }
-
-.skill-bar-track {
-  display: block;
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  background: var(--ide-border);
-  overflow: hidden;
-}
-
-.skill-bar-fill {
-  display: block;
-  height: 100%;
-  width: 0%;
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--ide-cyan) 0px, var(--ide-cyan) 6px,
-    transparent 6px, transparent 9px
-  );
-  /* steps() statt ease → "stotternde" Download-Optik statt weichem Anlauf */
-  transition: width 900ms steps(12, end);
-}
-
-.skill-percent {
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.78rem;
-  color: var(--ide-text-dim);
-  min-width: 2.4em;
-  text-align: right;
-}
-
-.accordion-body-wrap {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.35s ease;
-}
-
-.accordion-item.open .accordion-body-wrap {
-  grid-template-rows: 1fr;
-}
-
-.accordion-body-inner {
-  overflow: hidden;
-}
-
-.log-lines {
-  padding: 0 1.1rem 1rem;
-  border-top: 1px solid var(--ide-border);
-  padding-top: 0.75rem;
-}
-
-.log-line {
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.78rem;
-  color: var(--ide-text-dim);
-  padding: 0.2rem 0;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.accordion-item.open .log-line {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: calc(var(--i, 0) * 90ms);
-}
-
-.log-name { color: var(--ide-text); }
-.log-done { color: var(--ide-green); font-weight: 600; }
-
-@media (prefers-reduced-motion: reduce) {
-  .skill-bar-fill { transition: none; }
-  .log-line { transition: none; }
-  .accordion-body-wrap { transition: none; }
-}
-
-@media (max-width: 768px) {
-  .accordion-list {
-    padding: 1rem 0.5rem;
-    /* War 0.75rem (Basisregel) — insgesamt etwas kompaktere Zeilenabstände. */
-    gap: 0.5rem;
-  }
-
-  .accordion-header {
-    flex-wrap: wrap;
-    row-gap: 0.6rem;
-    /* Kompaktere Zeilenhöhe (war 0.9rem rundherum). */
-    padding: 0.65rem 0.9rem;
-  }
-
-  .module-name {
-    flex: 1 1 100%;
-    white-space: normal;
-    /* 15% kleiner als die 0.85rem-Basisgröße. */
-    font-size: 0.72rem;
-  }
-
-  .bar-wrap { flex: 1 1 100%; justify-content: space-between; }
-
-  .skill-bar { flex: 1 1 auto; width: auto; }
-
-  /* 15% kleiner als die jeweilige Basisgröße (0.78rem), nur auf Mobile. */
-  .skill-percent,
-  .log-line {
-    font-size: 0.66rem;
-  }
-
-  .skill-bar::before,
-  .skill-bar::after {
-    font-size: 0.72rem;
-  }
-}
-
-/* ========================= */
-/* Skills + Projects nebeneinander (kompaktes Duo statt zwei volle Sections) */
-/* ========================= */
-.skills-projects-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 2rem;
-  width: min(100%, 1300px);
-  margin: 2rem auto;
-  padding: 0 1rem;
-  box-sizing: border-box;
-}
-
-/* #skills/#projects bleiben echte <section>s (Scroll-Spy/scrollIntoView
-   unverändert), bekommen aber innerhalb dieser Reihe eigene Flex-Maße statt
-   ihrer sonstigen Einzel-Section-Breiten (die globale section{}-Regel bzw.
-   die eigenen #skills/#projects-Regeln werden hier gezielt überschrieben). */
-.skills-projects-row #skills,
-.skills-projects-row #projects {
-  position: relative;
-  margin: 0;
-  padding: 4rem 0 0;
-  min-width: 0;
-  max-width: none;
-}
-
-.skills-projects-row #skills {
-  flex: 1.15 1 0;
-  /* #skills ist von Haus aus display:flex (für den Fall, dass es als volle
-     Einzel-Section läuft) — in dieser Reihe unnötig (cli-line/accordion-list
-     zentrieren sich selbst über margin:auto) und war vermutlich die Ursache
-     dafür, dass die absolut positionierte h2 hier anders saß als in #projects
-     (schlichtes Block-Element). Auf block zurückgesetzt, damit beide Spalten
-     strukturell identisch sind. */
-  display: block;
-}
-
-.skills-projects-row #projects {
-  flex: 1 1 0;
-}
-
-/* Die reine Kaskaden-Lösung (identische margin/padding/font-size auf beiden
-   h2) hat die Höhen in der Praxis NICHT zuverlässig angeglichen. Jetzt
-   stattdessen strukturell erzwungen: beide Überschriften per position:absolute
-   exakt an top:0 ihrer jeweiligen Section gepinnt (der 4rem padding-top oben
-   reserviert dafür den Platz im normalen Fluss) — das ist unabhängig von
-   Flex-/Margin-Eigenheiten innerhalb der Section und kann nicht mehr
-   auseinanderlaufen, weil beide Werte per Definition top:0 sind. */
-.skills-projects-row #skills > h2,
-.skills-projects-row #projects > h2 {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  font-size: 2rem;
-  line-height: 1.2;
-}
-
-/* In der schmalen Projects-Spalte lohnt sich der Hinweistext neben dem
-   Launcher nicht mehr — bewusst container-basiert (nicht viewportbasiert)
-   ausgeblendet, unabhängig von der bestehenden 768px-Mobile-Regel dafür. */
-.skills-projects-row .ide-launcher-hint {
-  display: none;
-}
-
-/* Nur sichtbar, wenn Skills/Projects gestapelt sind (siehe Breakpoint unten)
-   — im Nebeneinander auf Desktop ergibt ein vertikaler Connector zwischen den
-   Spalten keinen Sinn. */
-.skills-projects-connector {
-  display: none;
-}
-
-@media (max-width: 1100px) {
-  .skills-projects-row {
-    flex-direction: column;
-  }
-  .skills-projects-row #skills,
-  .skills-projects-row #projects {
-    width: 100%;
-  }
-  .skills-projects-connector {
-    display: block;
-  }
-}
-
-/* ========================= */
-/* Projekt-Sektion — VS-Code-UI-Klon (Activity Bar, Explorer, Editor, Status Bar) */
-/* ========================= */
-#projects {
-  max-width: 1200px;
-}
-
-/* Launcher: kleines Terminal, das per Klick oder Enter das VS-Code-Fenster öffnet */
-/* Dünne, blinkende Verbindungslinie zwischen Education (Cluster-Kette) und
-   Projects — füllt den Whitespace zwischen zwei Sections organisch, statt ihn
-   leer zu lassen; gleiches visuelles Vokabular wie .k8s-node-connector. */
-.section-connector {
-  width: 2px;
-  height: 46px;
-  margin: 0 auto;
-  background-image: linear-gradient(180deg, var(--accent) 0%, rgba(var(--accent-rgb), 0.15) 50%, var(--accent) 100%);
-  background-size: 100% 200%;
-  animation: section-connector-flow 3s linear infinite;
-}
-
-@keyframes section-connector-flow {
-  0% { background-position: 0 0%; }
-  100% { background-position: 0 -200%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .section-connector {
-    animation: none;
-  }
-}
-
-.ide-launcher-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-}
-
-.ide-launcher {
-  /* Kompakte Basis-Maße (Tablet/Mobile UND Fallback vor dem 1101px-Boost
-     unten) — Höhe bewusst inhaltsbestimmt statt fest, damit nichts überläuft
-     oder abgeschnitten wird, egal wie schmal der Viewport ist. */
-  max-width: 460px;
-  width: 100%;
-  margin: 0 0 1rem;
-  display: flex;
-  flex-direction: column;
-}
-
-@media (max-width: 768px) {
-  /* Mittig statt linksbündig (Hint-Text daneben ist hier ohnehin
-     ausgeblendet, also gibt es nichts mehr, an dem sich der Kasten links
-     ausrichten müsste) und größer als die 460px-Kompaktgröße, damit er auf
-     dem schmalen Mobile-Viewport präsenter wirkt statt wie ein schmaler
-     Streifen. */
-  .ide-launcher {
-    max-width: 600px;
-    width: 92%;
-    margin: 0 auto 1rem;
-    min-height: 140px;
-  }
-}
-
-/* Vergrößerte Breite, wenn Skills/Projects nebeneinanderstehen (Bewusst
-   eigener Zwischen-Breakpoint statt des Standard-768px-Werts: er spiegelt
-   genau die Grenze, ab der .skills-projects-row von gestapelt (<=1100px)
-   auf nebeneinander (>1100px) wechselt, siehe .skills-projects-row-Regel
-   weiter oben).
-   Oben UND links bündig mit der "// Projects"-Überschrift statt der
-   früheren 200px-Top-/4rem-Left-Margin (beides explizite, mittlerweile
-   verworfene Abstands-Wünsche) — genau wie .accordion-list in #skills
-   flush-left an der "// Skills"-Überschrift hängt. 2.25rem oben gleicht den
-   Versatz aus, den #skills bis zum ersten Skill-Bar hat (.cli-line-Zeile +
-   deren margin-bottom + das Top-Padding von .accordion-list, zusammen ca.
-   36px), damit der Launcher auf derselben Höhe wie der erste Skill-Bar in
-   der Nachbarspalte startet.
-   Die Projects-Spalte in .skills-projects-row ist durch flex:1 1 0 selbst
-   bei voller 1300px-Zeilenbreite auf ca. 575px gedeckelt (bei 1101px
-   Zeilenbreite auf ca. 482px) — max-width:calc(100% - 0rem), also einfach
-   100%, hält die Box innerhalb der Spalte (920px bleibt als Zielbreite
-   stehen, wird hier aber nie erreicht). */
-@media (min-width: 1101px) {
-  .ide-launcher {
-    width: 920px;
-    max-width: 100%;
-    height: 180px;
-    margin: 2.25rem 0 1rem 0;
-  }
-}
-
-.ide-launcher .terminal-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.2rem;
-  overflow: hidden;
-}
-
-/* Getippte "Boot"-Zeilen vor der load-projects-Bestätigung — gleiche
-   Zeichen-für-Zeichen-Tipp-Optik wie playBootSequence() im CRT-Monitor,
-   nur hier statisch im Launcher statt im CRT-Screen. */
-.ide-launcher-lines {
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: var(--ide-text-dim);
-}
-
-.ide-launch-trigger[hidden] {
-  display: none;
-}
-
-.ide-launcher-hint {
-  flex: 1;
-  min-width: 220px;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.82rem;
-  color: var(--ide-text-dim, #969696);
-  opacity: 0.7;
-}
-
-@media (max-width: 768px) {
-  .ide-launcher-hint {
-    display: none;
-  }
-}
-
-.ide-launch-trigger {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  width: 100%;
-  background: none;
-  border: none;
-  margin: 0;
-  padding: 0;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.9rem;
-  color: var(--ide-text);
-  text-align: left;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.ide-launch-trigger:hover,
-.ide-launch-trigger:focus-visible {
-  color: var(--ide-cyan);
-}
-
-.ide-launch-trigger:focus-visible {
-  outline: 2px solid var(--ide-cyan);
+:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 3px;
 }
 
-.ide-launch-cursor {
-  display: inline-block;
-  width: 0.5em;
-  height: 1.1em;
-  margin-left: 0.1rem;
-  background: var(--ide-cyan);
-  animation: ide-cursor-blink 1s steps(1) infinite;
+[hidden] {
+  display: none !important;
 }
 
-@keyframes ide-cursor-blink {
-  50% { opacity: 0; }
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: #090b10;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: top 0.2s ease;
 }
 
-/* Touch-Ziel: ohne eigenes Padding kommt .ide-launch-trigger nur auf die
-   reine Textzeilenhöhe (~24px inkl. geerbtem line-height:1.7 von
-   .terminal-body) — unter der 44px-Mindestgröße für Touch. Padding statt
-   fester Höhe, damit die sichtbare "$ load projects?"-Zeile optisch gleich
-   groß bleibt. */
-@media (max-width: 768px) {
-  .ide-launch-trigger {
-    padding: 0.65rem 0;
-    min-height: 44px;
-    box-sizing: border-box;
-  }
+.skip-link:focus {
+  top: 16px;
 }
 
-/* Halbtransparenter Hintergrund hinter dem geöffneten Fenster; Klick darauf schließt es */
-.ide-overlay-backdrop {
+.container {
+  width: min(100% - 40px, var(--container-max));
+  margin-inline: auto;
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.text-status {
+  color: var(--status);
+}
+
+.text-gradient {
+  background: linear-gradient(110deg, var(--accent) 0%, #7dd3fc 48%, var(--status) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="light"] .text-gradient {
+  background: linear-gradient(110deg, #0284c7 0%, #0ea5e9 50%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================================
+   Ambient Background (Grid + Subtle Atmospheric Glow)
+   ========================================================================== */
+
+.ambient-bg {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  z-index: 900;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-.ide-overlay-backdrop.open {
-  opacity: 1;
-}
-
-.ide-overlay-backdrop[hidden] {
-  display: none;
-}
-
-/* Dockt direkt unter der fixierten Nav-Bar an und bleibt dort, bis es
-   geschlossen wird. Öffnet mit einer Scale/Fade-Animation, angelehnt an das
-   "Genie"-Restore einer Windows-Fensterleiste. */
-.ide-window-overlay {
-  /* High-Contrast-Palette, bewusst fest (nicht theme-abhängig) — das
-     Projekt-Fenster bleibt immer schwarz/cyan/weiß, unabhängig vom
-     Light/Dark-Toggle der restlichen Seite. */
-  --hc-bg: #000000;
-  --hc-line: var(--accent);
-  --hc-text: #ffffff;
-  --hc-text-dim: #b3b3b3;
-
-  position: fixed;
-  top: 92px;
-  left: 50%;
-  width: min(94%, 1300px);
-  max-height: calc(100vh - 120px);
-  z-index: 950;
-  transform: translateX(-50%) scale(0.88);
-  transform-origin: top center;
-  opacity: 0;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
-}
-
-.ide-window-overlay.open {
-  transform: translateX(-50%) scale(1);
-  opacity: 1;
-}
-
-.ide-window-overlay[hidden] {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ide-launch-cursor { animation: none; }
-  .ide-window-overlay,
-  .ide-overlay-backdrop { transition: none; }
-}
-
-.ide-shell {
-  position: relative;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-
-.ide-mobile-explorer-btn {
-  display: none;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0 0 0.75rem;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--hc-text, var(--accent));
-  background: var(--hc-bg, transparent);
-  border: 1px solid var(--hc-line, var(--accent));
-  border-radius: 6px;
-  padding: 0.55rem 0.9rem;
-  cursor: pointer;
-}
-
-.ide-window {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  border: 1px solid var(--hc-line);
-  border-radius: 8px;
+  z-index: -1;
+  pointer-events: none;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
 
-/* Fenster-Titelleiste des Gesamtfensters (nicht zu verwechseln mit den
-   Editor-Tabs darunter) — für die Windows-Desktop-Immersion. */
-.ide-window-titlebar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 0 0 1rem;
-  background: var(--hc-bg);
-  border-bottom: 1px solid var(--hc-line);
-  flex-shrink: 0;
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 15%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 15%, #000 35%, transparent 100%);
 }
 
-.ide-window-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.75rem;
-  color: var(--hc-text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.24;
 }
 
-.ide-window-controls {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  /* Selbstständig ganz nach rechts schieben — nötig, wenn dieses Element in
-     einer Titelleiste ohne "justify-content: space-between" sitzt (z.B.
-     .terminal-titlebar beim Pod-Inspector-HUD), sonst rutscht die
-     Fenstersteuerung nicht bis in die Ecke. */
-  margin-left: auto;
+.ambient-glow--primary {
+  width: 640px;
+  height: 460px;
+  top: -180px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.7), transparent 70%);
 }
 
-.ide-win-btn {
-  width: 46px;
-  height: 34px;
-  display: flex;
+.ambient-glow--secondary {
+  width: 520px;
+  height: 420px;
+  top: 28%;
+  left: -200px;
+  background: radial-gradient(circle, rgba(var(--status-rgb), 0.45), transparent 70%);
+  opacity: 0.14;
+}
+
+[data-theme="light"] .ambient-glow {
+  opacity: 0.16;
+}
+
+/* ==========================================================================
+   Buttons & Reusable Controls
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: none;
-  border: none;
-  margin: 0;
-  padding: 0;
-  border-radius: 0;
-  color: var(--hc-text);
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 11px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: transform 0.2s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
 }
 
-.ide-win-btn:hover {
-  background: rgba(var(--accent-rgb), 0.25);
-  color: var(--hc-text);
+.btn:active {
+  transform: translateY(1px);
 }
 
-/* Windows-typisches Rot beim Hover über den Schließen-Button, damit klar
-   erkennbar ist, dass der Button funktioniert. */
-.ide-win-btn.ide-win-close:hover {
-  background: #e81123;
+.btn-sm {
+  min-height: 38px;
+  padding: 8px 15px;
+  font-size: 0.86rem;
+  border-radius: 9px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #061018;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.25);
+}
+
+[data-theme="light"] .btn-primary {
   color: #ffffff;
 }
 
-/* Themefarbiger statt browser-typischer blauer Fokus-Ring */
-.ide-win-btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
+.btn-primary:hover {
+  background: #5bc9fa;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(var(--accent-rgb), 0.34);
 }
 
-.ide-body {
-  position: relative;
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  background: var(--hc-bg);
+[data-theme="light"] .btn-primary:hover {
+  background: var(--accent-strong);
 }
 
-/* 1. Activity Bar */
-.activity-bar {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 50px;
-  flex-shrink: 0;
-  background: var(--hc-bg);
-  border-right: 1px solid var(--hc-line);
-  padding: 0.75rem 0;
-}
-
-.activity-icon {
-  width: 50px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: none;
-  border: none;
-  border-left: 2px solid transparent;
-  color: var(--hc-text);
-  font-size: 1.25rem;
-  cursor: pointer;
-  margin: 0;
-  padding: 0;
-  border-radius: 0;
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-.activity-icon:hover {
-  color: var(--hc-text);
-  background: rgba(var(--accent-rgb), 0.15);
-}
-
-.activity-icon.active {
-  color: var(--hc-text);
-  border-left-color: var(--hc-line);
-}
-
-.activity-spacer {
-  flex: 1;
-}
-
-/* 2. Sidebar / Explorer */
-.ide-sidebar {
-  width: 260px;
-  flex-shrink: 0;
-  background: var(--hc-bg);
-  border-right: 1px solid var(--hc-line);
-  overflow-y: auto;
-  padding: 0.75rem 0;
-}
-
-.ide-sidebar-title {
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--hc-text-dim);
-  padding: 0 1rem 0.7rem;
-}
-
-.ide-sidebar-root {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--hc-text);
-  padding: 0.3rem 0.75rem;
-}
-
-.ide-file-tree {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.ide-folder,
-.ide-file {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  width: 100%;
-  background: none;
-  border: none;
-  margin: 0;
-  padding: 0.34rem 0.75rem 0.34rem 1.5rem;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.76rem;
-  color: var(--hc-text);
-  text-align: left;
-  cursor: pointer;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ide-folder:hover,
-.ide-file:hover {
-  background: rgba(var(--accent-rgb), 0.15);
-}
-
-.ide-chevron {
-  font-size: 0.62rem;
-  width: 0.85rem;
-  flex-shrink: 0;
-  color: var(--hc-text);
-}
-
-.ide-folder-icon {
-  color: var(--hc-text);
-  flex-shrink: 0;
-}
-
-.ide-folder-contents {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: none;
-}
-
-.ide-folder-contents.expanded {
-  display: block;
-}
-
-.ide-file {
-  padding-left: 2.7rem;
-  color: var(--hc-text-dim);
-}
-
-.ide-file.active {
-  background: rgba(var(--accent-rgb), 0.18);
-  color: var(--hc-text);
-  box-shadow: inset 2px 0 0 var(--hc-line);
-}
-
-/* 3. Editor Area */
-.ide-editor {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  background: var(--hc-bg);
-}
-
-.ide-tabs {
-  display: flex;
-  background: var(--hc-bg);
-  border-bottom: 1px solid var(--hc-line);
-}
-
-.ide-tab {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1rem;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.78rem;
-  color: var(--hc-text);
-  background: var(--hc-bg);
-  border-right: 1px solid var(--hc-line);
-  border-top: 2px solid transparent;
-}
-
-.ide-tab.active {
-  background: var(--hc-bg);
-  color: var(--hc-text);
-  border-top-color: var(--hc-line);
-}
-
-.ide-tab-modified {
-  color: var(--hc-line);
-  font-size: 0.55rem;
-}
-
-.ide-breadcrumbs {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.45rem 1rem;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.7rem;
-  color: var(--hc-text-dim);
-  border-bottom: 1px solid var(--hc-line);
-}
-
-.ide-breadcrumbs i {
-  font-size: 0.6rem;
-  color: var(--hc-text);
-}
-
-.ide-editor-body {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  overflow-y: auto;
-}
-
-.ide-line-numbers {
-  flex-shrink: 0;
-  padding: 1.5rem 0.75rem 1.5rem 1rem;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: var(--hc-text-dim);
-  text-align: right;
-  opacity: 0.8;
-  user-select: none;
-}
-
-.ide-line-numbers div {
-  height: 1.5em;
-}
-
-.ide-editor-content {
-  flex: 1;
-  min-width: 0;
-  padding: 1.5rem 2rem 5rem 1rem; /* großzügig Platz unten, damit der Text nicht direkt am Rand endet */
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--hc-text);
-}
-
-/* Gerendeter "Markdown"-Inhalt der README */
-.ide-md-h1 {
-  font-family: 'Sora', 'Segoe UI', sans-serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--hc-text);
-  margin: 0 0 0.75rem;
-}
-
-.ide-md-h2 {
-  font-family: 'Sora', 'Segoe UI', sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--hc-text);
-  margin: 1.75rem 0 0.6rem;
-}
-
-.ide-editor-content p {
-  font-family: 'Inter', 'Segoe UI', sans-serif;
-  font-size: 0.92rem;
-  line-height: 1.65;
-  color: var(--hc-text);
-  margin: 0 0 1rem;
-}
-
-.ide-editor-content ul {
-  margin: 0 0 1rem;
-  padding-left: 1.3rem;
-}
-
-.ide-editor-content li {
-  font-family: 'Inter', 'Segoe UI', sans-serif;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--hc-text);
-  margin-bottom: 0.4rem;
-}
-
-.ide-md-badge {
-  display: inline-block;
-  margin-bottom: 1rem;
-  padding: 0.25rem 0.7rem;
-  border-radius: 999px;
-  background: rgba(var(--accent-rgb), 0.15);
-  border: 1px solid var(--hc-line);
-  color: var(--hc-text);
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.ide-md-image {
-  display: block;
-  width: 100%;
-  max-width: 560px;
-  border-radius: 8px;
-  border: 1px solid var(--hc-line);
-  margin: 0 0 1.25rem;
-}
-
-.ide-editor-content .cloud-note {
-  font-family: 'Inter', 'Segoe UI', sans-serif;
-  color: var(--hc-text-dim);
-  border-left-color: var(--hc-line);
-}
-
-.ide-downloads {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
-  padding-bottom: 0.5rem;
-  border-top: 1px solid var(--hc-line);
-}
-
-.ide-run-btn {
-  display: inline-flex;
-  align-items: center;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--hc-text);
-  background: none;
-  border: 1px solid var(--hc-line);
-  border-radius: 6px;
-  padding: 0.5rem 0.9rem;
-  margin: 0;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.ide-run-btn:hover {
-  background: var(--hc-line);
-  color: #000000;
-}
-
-/* 4. Status Bar — komplett schwarz, nur die Trennlinien in derselben
-   Cyan-Akzentfarbe wie die Section-Überschriften (statt VS-Codes Standardblau) */
-.ide-statusbar {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  padding: 0.3rem 1rem;
-  background: #000000;
-  color: #d4d4d4;
-  border-top: 1px solid var(--ide-cyan);
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.7rem;
-}
-
-.ide-statusbar i {
-  font-size: 0.75rem;
-  margin-right: 0.2rem;
-  color: var(--ide-cyan);
-}
-
-.ide-statusbar > span {
-  padding-right: 1.1rem;
-  border-right: 1px solid rgba(var(--ide-cyan-rgb), 0.4);
-}
-
-.ide-statusbar > span:last-child {
-  border-right: none;
-  padding-right: 0;
-}
-
-.ide-statusbar > span.ide-statusbar-spacer {
-  flex: 1;
-  border-right: none;
-  padding-right: 0;
-}
-
-@media (max-width: 900px) {
-  .ide-sidebar {
-    width: 220px;
-  }
-}
-
-@media (max-width: 768px) {
-  .ide-mobile-explorer-btn {
-    display: inline-flex;
-  }
-
-  .ide-window {
-    min-height: 560px;
-  }
-
-  .ide-sidebar {
-    display: none;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 20;
-    width: 80%;
-    max-width: 300px;
-    height: 100%;
-    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.4);
-  }
-
-  .ide-sidebar.mobile-open {
-    display: block;
-  }
-
-  .ide-editor-body {
-    max-height: 520px;
-  }
-
-  .ide-line-numbers {
-    padding: 1.1rem 0.5rem 1.1rem 0.75rem;
-  }
-
-  .ide-editor-content {
-    padding: 1.1rem 1.1rem 1.5rem 0.75rem;
-    font-size: 0.84rem;
-  }
-
-  .ide-md-h1 { font-size: 1.2rem; }
-  .ide-md-h2 { font-size: 0.95rem; }
-}
-
-
-
-/* ========================= */
-/* Modal-Content (genutzt von den Projekt-Modals: Doku, Architektur, AD-Tool) */
-/* ========================= */
-.modal-content {
+.btn-secondary {
+  background: var(--surface);
   color: var(--text);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  border-color: var(--border-strong);
+  backdrop-filter: blur(12px);
 }
 
-/* ========================= */
-/* Formular-Styles */
-/* ========================= */
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+.btn-secondary:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
 }
 
-/* Eingabefelder und Textbereiche */
-input, textarea {
-  padding: 0.8rem;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  cursor: text;
-  caret-color: var(--text);
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border);
 }
 
-/* ========================= */
-/* Footer-Styles */
-/* ========================= */
-footer {
-  text-align: center;
-  padding: 1rem;
-  background: #075a66; /* abgedunkeltes Cyan (Light Mode) */
-  color: white;
+.btn-ghost:hover {
+  color: var(--text);
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
 }
 
-/* Copyright-Zeile: zentriert (erbt von footer{text-align:center}), 4px
-   kleiner als der Rest (Browser-Standard ~16px -> 12px). Dünner, heller
-   Trennstrich darüber statt einfach nur Abstand zu den Social-Icons. */
-footer p {
-  font-size: 12px;
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-body.dark footer {
-  background: #222; /* gleicher Hintergrund wie #contact-form textarea im Dark Mode */
-}
-
-/* Social-Media-Icons — kleine, dezent umrandete "Terminal-Chips" statt
-   nackter, freischwebender SVGs. Grund für den Umbau: Die alten Icons waren
-   in Light Mode per filter:brightness(0) schwarz eingefärbt — auf dem
-   dunklen Teal-Footer-Hintergrund ein Kontrast-Bug (schwarz auf dunkel),
-   das war das "sieht scheiße aus". Jetzt in beiden Themes einheitlich Cyan
-   (dieselbe --accent-Farbe wie überall sonst auf der Seite), dezenter
-   Rahmen + Hover-Glow als kleiner Terminal-Anklang, ohne den Footer optisch
-   zu überladen. 44x44px Klickbox direkt in der Basis-Regel (kein separater
-   Mobile-Only-Fall mehr nötig). */
-.socials {
-  display: flex;
-  justify-content: center;
-  gap: 0.6rem;
-  margin-bottom: 0.5rem;
-}
-
-.socials a {
+.icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid rgba(34, 211, 238, 0.35);
-  background: rgba(34, 211, 238, 0.08);
-  border-radius: 6px;
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.socials a:hover,
-.socials a:focus-visible {
-  border-color: var(--accent);
-  background: rgba(var(--accent-rgb), 0.18);
-  transform: translateY(-2px);
+.icon-btn:hover {
+  color: var(--text);
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
 }
 
-.socials img {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  /* Immer Cyan (--accent-Äquivalent), unabhängig vom Theme — vorher schwarz
-     in Light Mode, siehe Kommentar oben. */
-  filter: brightness(0) invert(1) sepia(1) saturate(1000%) hue-rotate(170deg);
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
 }
 
-/* ========================= */
-/* Prompt-Bar (Hauptnavigation) — "Active Prompt Bar" im Bash-Look */
-/* ========================= */
-:root {
-  --prompt-bar-bg: rgba(20, 20, 20, 0.7);
-  --prompt-bar-border: rgba(255, 255, 255, 0.08);
-  --prompt-bar-border-hover: rgba(34, 211, 238, 0.35);
-
-  --ps1-user: #4ade80;
-  --ps1-punct: #d1d5db;
-  --ps1-host: #60a5fa;
-
-  --prompt-nav-inactive: #9ca3af;
-  --prompt-nav-hover: rgba(34, 197, 94, 0.7); /* gedämpftes Grün statt grellem Vollton */
-  --prompt-nav-active: #22d3ee;
-
-  --prompt-status-dim: #9ca3af;
-  --prompt-status-dot: #22c55e;
+.tech-chip--accent {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
 }
 
-.prompt-bar {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(94%, 1400px);
-  z-index: 1000;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
+/* ==========================================================================
+   Sticky Header & Navigation
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  background: var(--header-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.prompt-bar-inner {
+.nav-inner {
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 0.7rem 1.4rem;
-  background: var(--prompt-bar-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 10px;
-  border-bottom: 1px solid var(--prompt-bar-border);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  gap: 20px;
 }
 
-.prompt-bar-inner:hover {
-  border-bottom-color: var(--prompt-bar-border-hover);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(34, 211, 238, 0.15);
-}
-
-/* Links: PS1-Prompt-Label (dekorativ) + echtes Eingabefeld für Terminal-Befehle */
-.ps1-line {
-  position: relative;
-  display: flex;
+.brand {
+  display: inline-flex;
   align-items: center;
-  flex-shrink: 0;
+  gap: 12px;
   min-width: 0;
 }
 
-.ps1 {
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  background: linear-gradient(145deg, var(--accent-soft), rgba(var(--status-rgb), 0.08));
+  border: 1px solid var(--accent-border);
   flex-shrink: 0;
-  font-size: 0.9rem;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: default;
-  user-select: none;
-  color: #fff;
 }
 
-.ps1-user { color: var(--ps1-user); }
-.ps1-punct { color: var(--ps1-punct); }
-.ps1-host { color: var(--ps1-host); }
-
-.ps1-input {
-  flex: 1;
-  min-width: 6ch;
-  width: 10ch;
-  margin-left: 0.4em;
-  padding: 0;
-  border: none;
-  outline: none;
-  background: transparent;
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #fff;
-  caret-color: var(--accent);
-}
-
-.ps1-input::placeholder {
-  color: rgba(255, 255, 255, 0.35);
-}
-
-.ps1-input:focus {
-  outline: none;
-}
-
-.ps1-output {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  min-width: 260px;
-  max-width: 420px;
-  background: rgba(15, 15, 15, 0.94);
-  border: 1px solid var(--prompt-bar-border);
-  border-radius: 6px;
-  padding: 0.6rem 0.8rem;
+.brand-mark--sm {
+  width: 30px;
+  height: 30px;
   font-size: 0.78rem;
-  line-height: 1.6;
-  color: #d1d5db;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
-  z-index: 1050;
+  border-radius: 8px;
 }
 
-/* Mitte: Navigation als Pfade */
-.prompt-nav {
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.main-nav {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
 }
 
 .nav-link {
-  position: relative;
-  font-family: inherit;
-  font-size: 0.85rem;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
   font-weight: 500;
-  text-decoration: none;
-  color: var(--prompt-nav-inactive);
-  white-space: nowrap;
-  transition: color 0.2s ease, text-shadow 0.2s ease;
+  color: var(--text-secondary);
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-/* Ohne das übernimmt der Browser seine Standard-:visited-Farbe, sobald ein
-   Nav-Link einmal angeklickt wurde — dadurch blieb er dauerhaft (auch nach
-   dem Wegscrollen, unabhängig vom echten .active-Zustand) in einer
-   abweichenden Farbe (praktisch reine Textfarbe, also weiß im Dark Mode /
-   schwarz im Light Mode) hängen, statt wie ein nie angeklickter Link
-   auszusehen. */
-.nav-link:visited {
-  color: var(--prompt-nav-inactive);
-}
-
-.nav-link:hover,
-.nav-link:focus-visible {
-  color: var(--prompt-nav-hover);
-}
-
-.nav-link:focus-visible {
-  outline: 2px solid var(--prompt-nav-hover);
-  outline-offset: 3px;
-  border-radius: 3px;
-}
-
-.nav-link .nav-prefix {
-  display: inline-block;
-  width: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: width 0.2s ease, opacity 0.2s ease;
-  vertical-align: middle;
+.nav-link:hover {
+  color: var(--text);
 }
 
 .nav-link.active {
-  color: var(--prompt-nav-active);
-  text-shadow: 0 0 8px rgba(34, 211, 238, 0.65), 0 0 16px rgba(34, 211, 238, 0.35);
+  color: var(--text);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-sm);
 }
 
-.nav-link.active .nav-prefix {
-  width: 1.4em;
-  opacity: 1;
-  animation: nav-prefix-blink 1s steps(1) infinite;
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-@keyframes nav-prefix-blink {
-  50% { opacity: 0.15; }
+/* Theme Icon Visibility */
+[data-theme="dark"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; }
+[data-theme="light"] .icon-moon { display: block; }
+
+.mobile-menu-btn {
+  display: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .nav-link.active .nav-prefix {
-    animation: none;
+.mobile-menu-btn .icon-close { display: none; }
+.mobile-menu-btn[aria-expanded="true"] .icon-menu { display: none; }
+.mobile-menu-btn[aria-expanded="true"] .icon-close { display: block; }
+
+.mobile-drawer {
+  position: absolute;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  background: var(--surface-solid);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  padding: 14px 0 20px;
+}
+
+.mobile-drawer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  color: var(--text);
+  background: var(--surface-subtle);
+}
+
+.mobile-nav-cta {
+  margin-top: 6px;
+  justify-content: center;
+  background: var(--accent);
+  color: #061018;
+  font-weight: 600;
+}
+
+[data-theme="light"] .mobile-nav-cta {
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .main-nav,
+  .nav-cta {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+  }
+
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
   }
 }
 
-/* Rechts: Fake-System-Status */
-.prompt-status {
+/* ==========================================================================
+   Section Rhythm & Headers
+   ========================================================================== */
+
+.section {
+  padding: 96px 0;
+  position: relative;
+}
+
+.section-header {
+  max-width: 720px;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.section-header-row .section-header {
+  margin-bottom: 0;
+}
+
+.eyebrow-row {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.eyebrow-row .eyebrow {
+  margin-bottom: 0;
+}
+
+.org-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.section-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+  max-width: 64ch;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 68px 0;
+  }
+
+  .section-header-row {
+    margin-bottom: 28px;
+  }
+}
+
+/* ==========================================================================
+   HERO & Interaktive 3D-Digital-Visitenkarte
+   ========================================================================== */
+
+.hero-section {
+  padding: 68px 0 88px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--status);
+  background: var(--status-soft);
+  border: 1px solid var(--status-border);
+  margin-bottom: 22px;
 }
 
 .status-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--prompt-status-dot);
-  box-shadow: 0 0 6px var(--prompt-status-dot), 0 0 12px rgba(34, 197, 94, 0.5);
-  animation: status-pulse 1.8s ease-in-out infinite;
+  background: var(--status);
+  box-shadow: 0 0 0 0 rgba(var(--status-rgb), 0.7);
+  animation: pulse-dot 2.4s infinite;
+  flex-shrink: 0;
 }
 
-@keyframes status-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.5); opacity: 0.55; }
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgba(var(--status-rgb), 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(var(--status-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--status-rgb), 0); }
 }
 
-.status-text {
-  font-size: 0.7rem;
-  color: var(--prompt-status-dim);
-  white-space: nowrap;
+.hero-eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
 }
 
-.theme-toggle {
-  font-family: inherit;
-  font-size: 0.7rem;
-  color: var(--prompt-status-dim);
-  background: none;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
-  padding: 0.25rem 0.5rem;
-  margin: 0;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 0.2s ease, border-color 0.2s ease;
+.hero-title {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.6vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
 }
 
-.theme-toggle:hover,
-.theme-toggle:focus-visible {
-  background: none;
-  color: var(--prompt-nav-active);
-  border-color: rgba(34, 211, 238, 0.4);
+.hero-lead {
+  margin: 0 0 24px;
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+  max-width: 56ch;
 }
 
-/* Mobile: Burger + Dropdown */
-.burger-btn {
-  display: none;
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--prompt-nav-active);
-  background: none;
-  border: 1px solid rgba(34, 211, 238, 0.35);
-  border-radius: 4px;
-  padding: 0.3rem 0.6rem;
-  margin: 0;
-  cursor: pointer;
-  line-height: 1;
-  /* 44x44 Touch-Ziel (STYLEGUIDE Touch-Ziele) — vorher nur ~30x24px effektive
-     Klickfläche. min-width/min-height statt noch mehr Padding, damit die
-     sichtbare [=]-Glyphe optisch gleich groß bleibt, nur die Klickbox wächst. */
-  min-width: 44px;
-  min-height: 44px;
-  justify-content: center;
-}
-
-/* Überschreibt die generische, global auffällige button:hover-Regel (volle
-   Akzentfarben-Füllung) — hier soll die Umrandung dezent aufleuchten. */
-.burger-btn:hover {
-  color: var(--prompt-nav-active);
-  background-color: rgba(34, 211, 238, 0.1);
-  border-color: var(--prompt-nav-active);
-}
-
-.mobile-dropdown {
-  margin-top: 0.6rem;
-  padding: 1rem 1.2rem;
-  background: var(--prompt-bar-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 10px;
-  border: 1px solid var(--prompt-bar-border);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  /* Sicherheitsnetz gegen kurze Viewports (Landscape-Phones): Dropdown wächst
-     mit der Nav-Liste, .prompt-bar ist aber position:fixed und schneidet sonst
-     unten am Viewport-Rand hart ab, statt intern zu scrollen. */
-  max-height: calc(100vh - 90px);
-  overflow-y: auto;
-}
-
-.mobile-dropdown[hidden] { display: none; }
-
-.prompt-nav-mobile {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+.hero-highlights {
   list-style: none;
-  margin: 0 0 1rem;
+  margin: 0 0 32px;
   padding: 0;
-}
-
-/* Touch-Ziel (STYLEGUIDE Touch-Ziele, 44x44px): die geteilte .nav-link-Basis
-   hat hier keine eigene Padding/Höhe, effektive Klickfläche war nur die
-   Textzeile (~20px). Nur hier scoped (nicht auf der Desktop-.nav-link-Basis),
-   damit `.prompt-nav` (>768px) unangetastet bleibt. Gap oben entsprechend von
-   0.9rem auf 0.4rem reduziert, da die Links jetzt selbst Vertikalraum durch
-   min-height mitbringen — sonst würde die Liste unnötig in die Länge wachsen. */
-.prompt-nav-mobile .nav-link {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-.prompt-status-mobile {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--prompt-bar-border);
-}
-
-/* Touch-Ziel für den Theme-Toggle in der mobilen Status-Zeile — die geteilte
-   .theme-toggle-Basis (0.25rem/0.5rem Padding, 0.7rem Schrift) bleibt für die
-   Desktop-Leiste unangetastet, hier nur für den mobilen Dropdown-Kontext
-   vergrößert. */
-.prompt-status-mobile .theme-toggle {
-  padding: 0.6rem 0.8rem;
-  min-height: 44px;
-}
-
-@media (min-width: 769px) {
-  .mobile-dropdown { display: none !important; }
-}
-
-@media (max-width: 768px) {
-  .prompt-nav,
-  .prompt-status,
-  .ps1-input {
-    display: none;
-  }
-  .burger-btn { display: inline-flex; align-items: center; justify-content: center; }
-  .prompt-bar-inner { padding: 0.65rem 1rem; }
-  .ps1 { font-size: 0.76rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .status-dot { animation: none; }
-}
-
-
-
-
-/* ========================= */
-/* Technologie-Karten */
-/* ========================= */
-.tech-card {
-  background-color: var(--bg);
-  color: var(--text);
-  padding: 2rem;
-  text-align: center;
-  transition: transform 0.3s;
-  max-width: 300px;
-  margin: auto;
-  cursor: pointer;
-  height: 500px;
-  overflow-y: auto;
-}
-
-/* ========================= */
-/* Split-Pane-Timeline (Berufserfahrung) — "Git-Log & Terminal-Output" */
-/* ========================= */
-
-/* Reiner Layout-Wrapper ohne eigene Optik — .editor-container darunter ist
-   bereits ein vollständiges Fenster (Border/Radius/Hintergrund), der
-   zusätzliche Glass-Rahmen hier hätte nur ein "Fenster im Fenster" ergeben,
-   uneinheitlich zu Projects/Education. */
-.git-timeline-shell {
-  width: min(100%, 980px);
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-
-/* Editor-Fenster: links Sidebar (Git-Log), rechts Terminal-Output (Split-Pane) */
-.editor-container {
   display: grid;
-  grid-template-columns: minmax(200px, 30%) minmax(0, 1fr);
-  min-height: 380px;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid var(--ide-border);
-  background: var(--ide-bg);
-  /* Gleicher Schatten wie .terminal-window — fehlte hier, wodurch das
-     Experience-Fenster flacher wirkte als alle anderen Fenster der Seite. */
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  gap: 10px;
 }
 
-.editor-sidebar {
-  background: var(--ide-bg-elevated);
-  border-right: 1px solid var(--ide-border);
-  padding: 0.9rem 0;
-}
-
-.editor-sidebar-header {
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--ide-text-dim);
-  text-transform: uppercase;
-  padding: 0 1.1rem 0.7rem;
-}
-
-/* Burger-Toggle für die Git-Log-Liste — nur auf Mobile sichtbar (siehe
-   @media max-width:767px unten), auf Desktop nie gerendert. */
-.git-log-mobile-toggle {
-  display: none;
-}
-
-/* Schnurgerade, vertikale Git-Historie-Linie hinter den Commit-Punkten */
-.git-log-list {
-  position: relative;
-  list-style: none;
-  margin: 0;
-  padding: 0 1.1rem;
-}
-
-.git-log-list::before {
-  content: '';
-  position: absolute;
-  left: calc(1.1rem + 4px);
-  top: 0.9rem;
-  bottom: 0.9rem;
-  width: 2px;
-  background: var(--ide-border);
-}
-
-.git-commit {
-  position: relative;
+.hero-highlights li {
   display: flex;
-  flex-direction: column;
   align-items: flex-start;
-  gap: 0.15rem;
+  gap: 10px;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.hero-highlights svg {
+  color: var(--accent);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.hero-highlights strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 3D Business Card Stage */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.vcard-stage {
+  position: relative;
   width: 100%;
-  padding: 0.7rem 0 0.7rem 1.5rem;
-  margin: 0;
-  background: none;
-  border: none;
-  border-radius: 4px;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  max-width: 448px;
+  perspective: 1200px;
 }
 
-/* Höhere Spezifität als "body.dark button:hover" nötig (dieses Rule würde
-   sonst wegen zweier Element-Selektoren gewinnen und die grelle globale
-   Akzentfarben-Füllung statt der dezenten Cyan-Tönung zeigen). */
-.editor-sidebar .git-commit:hover {
-  background-color: rgba(var(--ide-cyan-rgb), 0.08);
-}
-
-.git-commit:focus-visible {
-  outline: 2px solid var(--ide-cyan);
-  outline-offset: 2px;
-}
-
-.git-commit-dot {
+.vcard-network-bg {
   position: absolute;
-  left: 0;
-  top: 1.05rem;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--ide-text-dim);
-  border: 2px solid var(--ide-bg-elevated);
-  transform: scale(1);
-  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  inset: -34px -38px;
+  width: calc(100% + 76px);
+  height: calc(100% + 68px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+.net-path {
+  animation: dash-flow 14s linear infinite;
+}
+
+.net-path--slow {
+  animation-duration: 20s;
+  animation-direction: reverse;
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -100; }
+}
+
+.vcard-tilt {
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+  transition: transform 0.25s var(--ease-out);
   will-change: transform;
 }
 
-.git-commit-date {
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-weight: 600;
-  font-size: 0.85rem;
-  color: var(--ide-text);
-  transition: color 0.2s ease;
+.vcard {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.72s var(--ease-out);
 }
 
-.git-commit-hash,
-.git-commit-file {
-  display: block;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.63rem;
-  color: var(--ide-text-dim);
-  line-height: 1.4;
-  white-space: nowrap;
+.vcard[data-flipped="true"] {
+  transform: rotateY(180deg);
 }
 
-.git-commit-file {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-}
-
-.git-commit.active .git-commit-dot {
-  background: var(--ide-cyan);
-  transform: scale(1.3);
-  box-shadow: 0 0 0 4px rgba(var(--ide-cyan-rgb), 0.2), 0 0 12px rgba(var(--ide-cyan-rgb), 0.65);
-}
-
-.git-commit.active .git-commit-date {
-  color: var(--ide-cyan);
-}
-
-.editor-main {
+.vcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  background:
+    linear-gradient(155deg, rgba(var(--accent-rgb), 0.09) 0%, transparent 45%),
+    var(--surface);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-glow);
   display: flex;
   flex-direction: column;
-  min-width: 0; /* erlaubt Textumbruch statt Überlauf */
+  overflow: hidden;
 }
 
-.editor-main .terminal-body {
+.vcard-front {
+  position: relative;
+}
+
+.vcard-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  background:
+    linear-gradient(215deg, rgba(var(--status-rgb), 0.08) 0%, transparent 45%),
+    var(--surface);
+}
+
+.vcard-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--mx, 70%) var(--my, 20%),
+    rgba(var(--accent-rgb), 0.14),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.vcard-tilt:hover .vcard-sheen {
+  opacity: 1;
+}
+
+.vcard-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.vcard-id {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.vcard-flip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.vcard-flip-btn:hover {
+  background: rgba(var(--accent-rgb), 0.20);
+}
+
+.vcard-profile {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.vcard-avatar-ring {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  border-radius: 18px;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--accent), var(--status));
+  flex-shrink: 0;
+}
+
+.vcard-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  image-orientation: from-image;
+  border-radius: 15px;
+  background: var(--bg-elevated);
+}
+
+.vcard-online-dot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--status);
+  border: 3px solid var(--surface-solid);
+}
+
+.vcard-identity {
+  min-width: 0;
+}
+
+.vcard-name {
+  margin: 0 0 3px;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.vcard-subtitle {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.vcard-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--status);
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--status-soft);
+  border: 1px solid var(--status-border);
+}
+
+.vcard-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 18px 0 14px;
+}
+
+.vcard-section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.vcard-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.vcard-meta-grid {
+  margin: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.vcard-meta-item dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.vcard-meta-item dd {
+  margin: 0;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Business Card Back Face */
+.vcard-back-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.vcard-metric {
+  padding: 12px 10px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.vcard-metric-val {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+
+.vcard-metric-lbl {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.25;
+}
+
+.vcard-back-focus {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.vcard-back-focus p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.vcard-back-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vcard-action-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+  font-size: 0.84rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.vcard-action-row:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.vcard-action-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vcard-copy-state {
+  font-size: 0.74rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.vcard-social-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vcard-mini-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.vcard-mini-link:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.vcard-mini-link--accent {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .hero-section {
+    padding: 40px 0 64px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .vcard-network-bg {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: min(100% - 32px, var(--container-max));
+  }
+
+  .brand-role {
+    font-size: 0.67rem;
+    white-space: nowrap;
+  }
+
+  .status-pill {
+    font-size: 0.78rem;
+    padding: 6px 12px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.95rem, 8.5vw, 2.35rem);
+  }
+
+  .section-title {
+    font-size: clamp(1.48rem, 6.6vw, 1.85rem);
+  }
+
+  .vcard-face {
+    padding: 20px;
+  }
+
+  .vcard-back {
+    overflow-y: auto;
+  }
+
+  .vcard-profile {
+    gap: 14px;
+  }
+
+  .vcard-avatar-ring {
+    width: 72px;
+    height: 72px;
+  }
+
+  .vcard-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .vcard-back-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .vcard-metric {
+    padding: 10px 6px;
+  }
+
+  .vcard-metric-val {
+    font-size: 0.86rem;
+  }
+
+  .vcard-social-row {
+    gap: 6px;
+  }
+
+  .vcard-mini-link {
+    font-size: 0.76rem;
+    padding: 8px 6px;
+  }
+}
+
+/* ==========================================================================
+   FLAGGSCHIFF — Interaktiver IHK-IaC-Pipeline-Simulator
+   ========================================================================== */
+
+.flagship-section {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.03) 0%, transparent 100%);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 36px 0 28px;
+}
+
+.kpi-card {
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.kpi-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.kpi-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 6px;
+}
+
+.kpi-arrow {
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-inline: 2px;
+}
+
+.kpi-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Pipeline Simulator Box */
+.pipeline-shell {
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-md);
+  padding: 26px;
+  margin-bottom: 32px;
+}
+
+.pipeline-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pipeline-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.pipeline-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.pipeline-live-badge.is-running {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.pipeline-live-badge.is-running .status-dot {
+  background: var(--accent);
+}
+
+.pipeline-live-badge.is-done {
+  color: var(--status);
+  background: var(--status-soft);
+  border-color: var(--status-border);
+}
+
+.pipeline-timer {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.pipeline-track-wrap {
+  position: relative;
+  margin: 26px 0 24px;
+}
+
+.pipeline-rail {
+  position: absolute;
+  top: 28px;
+  left: 8%;
+  right: 8%;
+  height: 3px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.pipeline-rail-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--status));
+  transition: width 0.35s var(--ease-out);
+}
+
+.pipeline-steps {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pipeline-step {
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.22s ease, transform 0.22s var(--ease-out), box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.pipeline-step:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.pipeline-step.active {
+  border-color: var(--accent);
+  background: linear-gradient(160deg, var(--accent-soft), var(--surface-solid) 70%);
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.25), var(--shadow-sm);
+}
+
+.pipeline-step.completed {
+  border-color: var(--status-border);
+}
+
+.pipeline-step.completed .step-num {
+  color: var(--status);
+  background: var(--status-soft);
+  border-color: var(--status-border);
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+
+.pipeline-step.active .step-num {
+  color: #061018;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+[data-theme="light"] .pipeline-step.active .step-num {
+  color: #ffffff;
+}
+
+.step-name {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.step-tool {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.step-time {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Stage Detail Inspector */
+.pipeline-inspector {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 24px;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.inspector-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.inspector-phase {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.inspector-duration {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.inspector-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.inspector-desc {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.inspector-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding-left: 24px;
+  border-left: 1px solid var(--border);
+}
+
+.inspector-side-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.inspector-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.inspector-output {
+  font-size: 0.8rem;
+  color: var(--status);
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--status-soft);
+  border: 1px solid var(--status-border);
+}
+
+/* Flagship Lower Details Grid */
+.flagship-details-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.flagship-cover-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 16px;
+}
+
+.flagship-cover-img {
+  width: 100%;
+  aspect-ratio: 1600 / 873;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.flagship-cover-btn:hover .flagship-cover-img {
+  transform: scale(1.025);
+}
+
+.flagship-cover-overlay {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #f1f5f9;
+  background: rgba(9, 11, 16, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.cloud-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+
+.cloud-callout svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cloud-callout p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.cloud-callout strong {
+  color: var(--text);
+}
+
+.flagship-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mini-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.clean-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 9px;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.clean-list li::marker {
+  color: var(--accent);
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.flagship-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+@media (max-width: 1080px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pipeline-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pipeline-rail {
+    display: none;
+  }
+
+  .flagship-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .pipeline-shell {
+    padding: 18px;
+  }
+
+  .pipeline-inspector {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .inspector-side {
+    padding-left: 0;
+    padding-top: 16px;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 560px) {
+  .kpi-grid,
+  .pipeline-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Filter Bar & Weitere Praxisprojekte
+   ========================================================================== */
+
+.filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 13px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text);
+}
+
+.filter-btn.active {
+  color: var(--text);
+  background: var(--surface-solid);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-count {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.filter-btn.active .filter-count {
+  color: var(--accent);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
+}
+
+.project-thumb-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9.5;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.project-card:hover .project-thumb {
+  transform: scale(1.04);
+}
+
+.project-cat {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  background: rgba(9, 11, 16, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+.project-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
   flex: 1;
 }
 
-/* Kurzer grüner Diff-Hinweis, der vor dem Typewriter-Text aufblitzt */
-.git-diff-flash {
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.78rem;
+.project-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
   font-weight: 600;
-  color: var(--ide-green);
-  min-height: 1.3em;
-  margin-bottom: 0.5rem;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  line-height: 1.32;
 }
 
-.git-diff-flash.is-visible {
+.project-excerpt {
+  margin: 0 0 16px;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.project-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0;
+  min-height: 36px;
+  background: transparent;
+  border: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: gap 0.2s var(--ease-out);
+}
+
+.project-link:hover {
+  gap: 11px;
+}
+
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Kompetenzen — 4 Bento Cluster Cards
+   ========================================================================== */
+
+.skills-clusters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.skill-cluster {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cluster-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cluster-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  flex-shrink: 0;
+}
+
+.cluster-title {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.cluster-sub {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-item {
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.skill-item.open {
+  border-color: var(--accent-border);
+}
+
+.skill-trigger {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 15px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.skill-trigger:hover {
+  background: var(--surface-subtle);
+}
+
+.skill-name {
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.skill-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.level-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.level-badge--core {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.level-badge--fluent {
+  color: var(--status);
+  background: var(--status-soft);
+  border-color: var(--status-border);
+}
+
+.level-badge--solid {
+  color: var(--text);
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+}
+
+.level-badge--base {
+  color: var(--text-secondary);
+  background: transparent;
+  border-color: var(--border);
+}
+
+.skill-chevron {
+  color: var(--text-muted);
+  transition: transform 0.28s var(--ease-out);
+}
+
+.skill-item.open .skill-chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.skill-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease-out);
+}
+
+.skill-item.open .skill-panel {
+  grid-template-rows: 1fr;
+}
+
+.skill-panel-inner {
+  overflow: hidden;
+}
+
+.skill-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0 15px 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skill-tags li {
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 900px) {
+  .skills-clusters {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Werdegang — Dual Timeline (Berufserfahrung & Bildung)
+   ========================================================================== */
+
+.career-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.career-grid[data-view="work"],
+.career-grid[data-view="edu"] {
+  grid-template-columns: minmax(0, 820px);
+}
+
+.career-grid[data-view="work"] [data-career-col="edu"],
+.career-grid[data-view="edu"] [data-career-col="work"] {
+  display: none;
+}
+
+.career-col-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.career-col-heading svg {
+  color: var(--accent);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 22px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 6px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--accent-border), var(--border) 60%, transparent);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -21px;
+  top: 22px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--surface-solid);
+  border: 2px solid var(--text-muted);
+}
+
+.timeline-item--highlight .timeline-marker {
+  background: var(--accent);
+  border-color: var(--bg);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.timeline-card {
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.timeline-item--highlight .timeline-card {
+  border-color: rgba(var(--accent-rgb), 0.22);
+}
+
+.timeline-card:hover {
+  border-color: var(--border-strong);
+  transform: translateX(3px);
+}
+
+.timeline-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.timeline-period {
+  font-size: 0.76rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.timeline-gain,
+.timeline-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: var(--status);
+  background: var(--status-soft);
+  border: 1px solid var(--status-border);
+}
+
+.timeline-title {
+  margin: 0 0 3px;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 600;
+}
+
+.timeline-org {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.timeline-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.58;
+}
+
+.timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+@media (max-width: 960px) {
+  .career-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* ==========================================================================
+   Kontakt & Footer
+   ========================================================================== */
+
+.contact-section {
+  padding-bottom: 112px;
+}
+
+.contact-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 40px;
+  padding: 36px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.contact-card--link:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
+
+.contact-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  flex-shrink: 0;
+}
+
+.contact-card-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.contact-card-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.contact-card-value {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-pill {
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.copy-pill:hover {
+  background: rgba(var(--accent-rgb), 0.22);
+}
+
+.contact-ext-arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-field label {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  font-size: 0.95rem;
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 128px;
+}
+
+.contact-submit-btn {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.form-msg {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  min-height: 1.4em;
+}
+
+.form-msg.is-success {
+  color: var(--status);
+}
+
+.form-msg.is-error {
+  color: var(--danger);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-copy {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .contact-shell {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
+  .contact-submit-btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Modals (Unified Accessible System)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(5, 7, 11, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-height: min(90vh, 920px);
+  border-radius: var(--radius-xl);
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.96) translateY(8px);
+  transition: transform 0.26s var(--ease-out);
+}
+
+.modal-backdrop.open .modal-dialog {
+  transform: scale(1) translateY(0);
+}
+
+.modal-dialog--project {
+  max-width: 780px;
+}
+
+.modal-dialog--wide {
+  max-width: 1040px;
+}
+
+.modal-dialog--iframe {
+  max-width: 1120px;
+  height: min(88vh, 880px);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.modal-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.modal-body {
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.modal-media-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.modal-figure {
+  margin: 0;
+}
+
+.modal-figure figcaption {
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.modal-figure img {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.modal-iframe-wrap {
+  flex: 1;
+  min-height: 0;
+  background: #ffffff;
+}
+
+.modal-iframe-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* Dynamic Project Modal Content */
+.pmodal-hero-img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.pmodal-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.pmodal-summary {
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.pmodal-section-title {
+  margin: 20px 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.pmodal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1200;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface-solid);
+  border: 1px solid var(--status-border);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(12px);
+  opacity: 0;
+  transition: opacity 0.22s ease, transform 0.22s var(--ease-out);
+}
+
+.toast.open {
   opacity: 1;
   transform: translateY(0);
 }
 
-.git-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 0 1rem;
-}
+@media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 10px;
+  }
 
-.git-badge {
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.72rem;
-  color: var(--ide-cyan);
-  border: 1px solid rgba(var(--ide-cyan-rgb), 0.4);
-  background: rgba(var(--ide-cyan-rgb), 0.08);
-  padding: 0.15rem 0.55rem;
-  border-radius: 4px;
-}
+  .modal-header {
+    padding: 14px 16px;
+  }
 
-.vtimeline-title {
-  font-family: 'Sora', 'Segoe UI', sans-serif;
-  font-weight: 700;
-  font-size: 1.3rem;
-  color: var(--ide-text);
-  margin-bottom: 0.25rem;
-}
-
-.vtimeline-org {
-  font-size: 0.85rem;
-  color: var(--ide-text-dim);
-  margin-bottom: 0.75rem;
-}
-
-.vtimeline-desc {
-  font-size: 0.85rem;
-  line-height: 1.7;
-  color: var(--ide-text);
-  margin: 0;
-  min-height: 4.8em; /* verhindert Höhensprung während der Typewriter-Animation */
-}
-
-/* Blinkende Schreibmarke während der Typewriter-Animation */
-.vtimeline-desc.is-typing::after {
-  content: '';
-  display: inline-block;
-  width: 7px;
-  height: 1em;
-  margin-left: 2px;
-  vertical-align: text-bottom;
-  background: var(--ide-cyan);
-  animation: vtimeline-caret-blink 0.8s steps(1) infinite;
-}
-
-@keyframes vtimeline-caret-blink {
-  50% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vtimeline-desc.is-typing::after {
-    animation: none;
+  .modal-body {
+    padding: 16px;
   }
 }
 
-/* Mobil: Sidebar und Terminal-Output untereinander statt nebeneinander */
-@media (max-width: 767px) {
-  .editor-container {
-    grid-template-columns: 1fr;
-  }
+/* ==========================================================================
+   Scroll Reveal & Reduced Motion
+   ========================================================================== */
 
-  /* Toggle-Leiste steht über dem Inhalt (natürliche DOM-Reihenfolge:
-     .editor-sidebar kommt vor .editor-main im HTML, kein order mehr nötig).
-     Die Liste selbst bleibt Standard eingeklappt und legt sich beim Öffnen
-     als Overlay über den Inhalt (position:absolute weiter unten), statt ihn
-     wie vorher nach unten zu verschieben — analog zum bestehenden
-     Burger-Menü (.mobile-dropdown) und dem IDE-Explorer-Overlay
-     (.ide-sidebar.mobile-open). */
-  .editor-sidebar {
-    position: relative;
-    border-right: none;
-    border-bottom: 1px solid var(--ide-border);
-  }
-
-  .vtimeline-title {
-    font-size: 1.05rem;
-  }
-
-  .vtimeline-org,
-  .vtimeline-desc {
-    font-size: 0.75rem;
-  }
-
-  /* Burger-Toggle: Git-Log-Liste ist standardmäßig eingeklappt, Klick auf den
-     Button (initializeGitLogMobileToggle() in script.js) blendet sie als
-     Overlay ein/aus, statt permanent Platz zu belegen oder den Inhalt
-     darunter zu verschieben. */
-  .git-log-mobile-toggle {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    width: 100%;
-    margin: 0 0 0.5rem;
-    padding: 0.7rem 1.1rem;
-    font-family: 'JetBrains Mono', 'Consolas', monospace;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--ide-text);
-    background: none;
-    border: none;
-    border-top: 1px solid var(--ide-border);
-    border-bottom: 1px solid var(--ide-border);
-    cursor: pointer;
-    min-height: 44px;
-    box-sizing: border-box;
-  }
-
-  .git-log-list {
-    display: none;
-  }
-
-  /* position:absolute statt nur display:block — dadurch wächst
-     .editor-sidebar beim Öffnen nicht in der Höhe und der Inhalt
-     (.editor-main) darunter bleibt an Ort und Stelle stehen, die Liste legt
-     sich stattdessen als schwebendes Panel darüber (gleiches Muster wie
-     .ide-sidebar.mobile-open). */
-  .editor-sidebar.mobile-open .git-log-list {
-    display: block;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    z-index: 20;
-    max-height: 60vh;
-    overflow-y: auto;
-    background: var(--ide-bg-elevated);
-    border: 1px solid var(--ide-border);
-    border-top: none;
-    border-radius: 0 0 8px 8px;
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
-  }
-
-  /* Kompaktere Commit-Zeile auf Mobile: Hash-Zeile weg (Dateiname rückt dadurch
-     automatisch direkt unter das Datum, da .git-commit ein Flex-Column ist),
-     Datumsbereich auf den Startwert gekürzt — Desktop bleibt unangetastet,
-     da .git-commit-hash/.git-commit-date-end nur hier ausgeblendet werden. */
-  .git-commit-hash,
-  .git-commit-date-end {
-    display: none;
-  }
-}
-
-
-
-#about {
-  display: block;
-  text-align: left;
-}
-
-/* Responsive adjustments */
-@media (max-width: 1200px) {
-  #skills {
-    max-width: 800px;
-    margin: 0 auto;
-  }
-}
-
-.skill-detail-item::before {
-  content: "🔹";
-  margin-right: 0.5rem;
-}
-
-/* Form Styles */
-#contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-#contact-form input,
-#contact-form textarea {
-  padding: 0.8rem;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  font-size: 1rem;
-  transition: border-color 0.3s ease;
-}
-
-#contact-form input:focus,
-#contact-form textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-
-#contact-form textarea {
-  min-height: 150px;
-  resize: vertical;
-}
-
-/* Terminal-/PowerShell-Befehlszeile statt vollflächigem Akzent-Button — soll
-   wie der Rest der Seite (launcher.sh "$ load projects?", .ide-prompt +
-   .ide-launch-cursor) wirken. margin:0 überschreibt explizit die generische
-   button{margin:0.5rem}-Regel — ohne das war der Button schmaler als
-   input/textarea darüber (die haben keinen Seiten-Margin, der Button per
-   globaler Regel schon, dadurch schrumpfte er relativ zu den Feldern). */
-#contact-form button {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: var(--ide-bg);
-  color: var(--ide-text);
-  border: 1px solid var(--ide-border);
-  border-radius: 6px;
-  padding: 1rem 1.1rem;
-  margin: 0;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-#contact-form button .ide-prompt {
-  color: var(--ide-green);
-}
-
-#contact-form button:hover {
-  border-color: var(--ide-cyan);
-  background: rgba(var(--ide-cyan-rgb), 0.08);
-}
-
-#contact-form button:focus-visible {
-  outline: 2px solid var(--ide-cyan);
-  outline-offset: 2px;
-}
-
-#contact-form button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-/* Dark Mode Adjustments */
-body.dark #contact-form input,
-body.dark #contact-form textarea {
-  background-color: #222;
-  border-color: #444;
-  color: white;
-}
-
-body.dark #contact-form input:focus,
-body.dark #contact-form textarea:focus {
-  border-color: var(--accent);
-}
-
-#contact h2 {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.75);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
+.reveal {
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transform: translateY(18px);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
 }
 
-.modal-overlay.open {
+.reveal.is-visible {
   opacity: 1;
-}
-
-.modal-overlay[hidden] {
-  display: none;
-}
-
-.modal-content {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: var(--bg) !important;
-  width: 90%;
-  height: 90%;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  transform: scale(0.9);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.modal-overlay.open .modal-content {
-  transform: scale(1);
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .modal-overlay,
-  .modal-content {
-    transition: none;
-  }
-}
-
-/* Eigene Fenster-Titelleiste (wie beim VS-Code-Projekt-Fenster) — die
-   Schließen-/Minimieren-/Maximieren-Buttons liegen jetzt oberhalb des
-   PDF-/Bild-/iframe-Bereichs statt darüber zu schweben. */
-.modal-titlebar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 0 0 1rem;
-  background: var(--ide-bg-elevated);
-  border-bottom: 1px solid var(--ide-border);
-  flex-shrink: 0;
-}
-
-.modal-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.78rem;
-  color: var(--ide-text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.modal-content iframe {
-  flex: 1;
-  width: 100%;
-  border: none;
-  display: block;
-}
-
-/* ========================= */
-/* Dark Mode Overrides */
-/* ========================= */
-body.dark .modal-content {
-  background: var(--bg) !important;
-}
-.ausbildung-section {
-  padding: 3rem 1rem;
-  /* Kein eigenes background mehr (war var(--bg), also blickdicht) — das
-     verdeckte die seitenweite Grid-Textur (body::before) genau in dieser
-     Section, während alle anderen Sections (kein eigenes background) sie
-     durchscheinen lassen. */
-  color: var(--text);
-}
-
-/* ========================= */
-/* Education — "Kubernetes Cluster Topology" */
-/* ========================= */
-.k8s-live-indicator {
-  text-align: left;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--ide-green);
-  margin: -1.5rem 0 2rem;
-}
-
-.k8s-live-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ide-green);
-  box-shadow: 0 0 6px var(--ide-green);
-  margin-right: 0.4rem;
-  animation: status-pulse 1.8s ease-in-out infinite;
-}
-
-.k8s-topology {
-  max-width: 980px;
-  margin: 0 auto;
-}
-
-.k8s-topology-body {
-  padding: 0;
-  overflow: hidden;
-}
-
-.k8s-node-chain {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 0;
-  list-style: none;
-  margin: 0;
-  padding: 2.5rem 1.5rem;
-  overflow-x: auto;
-}
-
-.k8s-node-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-  flex-shrink: 0;
-  width: 130px;
-}
-
-.k8s-node-connector {
-  flex: 1;
-  min-width: 32px;
-  height: 2px;
-  margin-top: 34px;
-  background-image: linear-gradient(90deg, var(--accent) 0%, rgba(var(--accent-rgb), 0.15) 50%, var(--accent) 100%);
-  background-size: 200% 100%;
-  animation: k8s-flow-horizontal 3s linear infinite;
-}
-
-@keyframes k8s-flow-horizontal {
-  0% { background-position: 0% 0; }
-  100% { background-position: -200% 0; }
-}
-
-.k8s-node {
-  position: relative;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
-  background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  margin: 0;
-  padding: 0;
-  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.45);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.k8s-node:hover,
-.k8s-node:focus-visible {
-  transform: scale(1.08);
-  box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.8);
-}
-
-.k8s-node:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.k8s-node-icon {
-  font-size: 1.35rem;
-  line-height: 1;
-}
-
-.k8s-node-year {
-  position: absolute;
-  bottom: -1.4rem;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: var(--ide-text-dim);
-}
-
-.k8s-node-item.active .k8s-node {
-  width: 74px;
-  height: 74px;
-  background: rgba(var(--accent-rgb), 0.18);
-  animation: k8s-node-pulse 2.2s ease-in-out infinite;
-}
-
-@keyframes k8s-node-pulse {
-  0%, 100% { box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.55); }
-  50% { box-shadow: 0 0 30px rgba(var(--accent-rgb), 0.95); }
-}
-
-.k8s-node-label {
-  margin-top: 1.2rem;
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.68rem;
-  color: var(--ide-text-dim);
-  text-align: center;
-  word-break: break-word;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .k8s-node-connector,
-  .k8s-node-item.active .k8s-node,
-  .k8s-live-dot {
-    animation: none;
-  }
-}
-
-@media (max-width: 700px) {
-  .k8s-node-chain {
-    flex-direction: column;
-    align-items: center;
-    padding: 2rem 1rem;
+  html {
+    scroll-behavior: auto;
   }
 
-  .k8s-node-connector {
-    width: 2px;
-    height: 28px;
-    min-width: 0;
-    margin: 0.6rem 0;
-    background-image: linear-gradient(180deg, var(--accent) 0%, rgba(var(--accent-rgb), 0.15) 50%, var(--accent) 100%);
-    background-size: 100% 200%;
-    animation: k8s-flow-vertical 3s linear infinite;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 
-  @keyframes k8s-flow-vertical {
-    0% { background-position: 0 0%; }
-    100% { background-position: 0 -200%; }
-  }
-}
-
-/* Pod Inspector HUD: schwebendes Terminal-Fenster mit den Node-Details */
-.k8s-hud-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  z-index: 900;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-.k8s-hud-backdrop.open {
-  opacity: 1;
-}
-
-.k8s-hud-backdrop[hidden] {
-  display: none;
-}
-
-.k8s-hud {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  width: min(92%, 520px);
-  max-height: 80vh;
-  z-index: 950;
-  transform: translate(-50%, -50%) scale(0.88);
-  opacity: 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
-}
-
-.k8s-hud.open {
-  transform: translate(-50%, -50%) scale(1);
-  opacity: 1;
-}
-
-.k8s-hud[hidden] {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .k8s-hud-backdrop,
-  .k8s-hud {
-    transition: none;
-  }
-}
-
-.k8s-hud .terminal-body {
-  overflow-y: auto;
-}
-
-/* Fenstersteuerung des Pod-Inspector-HUD: dieselbe Größe/Abstand wie beim
-   VS-Code-Projekt-Fenster (.ide-win-btn, siehe oben), aber theme-reaktiv
-   eingefärbt statt fest schwarz/weiß — dieser HUD ist kein High-Contrast-
-   Fenster. Dark Mode: graue Icons (die Cyan-Akzentfarbe steckt hier
-   bewusst nicht doppelt in Icon UND Hover). Light Mode: dunkle Icons,
-   Hover in der hellblauen Akzentfarbe. Schließen bleibt in beiden Modi rot
-   beim Hover (siehe .ide-win-btn.ide-win-close:hover, unverändert). */
-.k8s-hud-titlebar {
-  background: #f7f7f7;
-}
-
-body.dark .k8s-hud-titlebar {
-  background: var(--ide-bg-elevated);
-}
-
-.k8s-hud .ide-win-btn {
-  color: var(--ide-text);
-}
-
-body.dark .k8s-hud .ide-win-btn {
-  color: var(--ide-cyan);
-}
-
-.k8s-hud .ide-win-btn:not(.ide-win-close):hover {
-  background: rgba(var(--accent-rgb), 0.18);
-  color: var(--ide-text);
-}
-
-body.dark .k8s-hud .ide-win-btn:not(.ide-win-close):hover {
-  background: rgba(127, 127, 127, 0.2);
-  color: var(--ide-cyan);
-}
-
-.k8s-hud-yaml {
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 0.82rem;
-  line-height: 1.75;
-}
-
-/* Kopfzeile: Titel/Institution/Zeitraum sollen sofort ins Auge springen,
-   statt in derselben Optik wie apiVersion/kind/metadata unterzugehen. */
-.k8s-hud-headline {
-  margin-bottom: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--ide-border);
-}
-
-.k8s-hud-headline-title {
-  font-family: 'Sora', 'Segoe UI', sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--ide-text);
-  margin-bottom: 0.5rem;
-}
-
-.k8s-hud-headline-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--accent);
-}
-
-.k8s-hud-headline-meta i {
-  margin-right: 0.15rem;
-}
-
-.k8s-yaml-line.indent {
-  padding-left: 1.4rem;
-}
-
-.k8s-status-value {
-  color: var(--ide-green);
-  font-weight: 600;
-}
-
-.k8s-log-line {
-  margin-top: 1rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--ide-border);
-  color: var(--ide-text-dim);
-}
-
-/* ========================= */
-/* Bild-Modal (Architektur & Timeline) */
-/* ========================= */
-.image-modal-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.image-modal-scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 2rem;
-  box-sizing: border-box;
-}
-
-.image-modal-scroll h3 {
-  color: var(--accent);
-  margin: 0 0 1rem 0;
-}
-
-.image-modal-scroll img {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-}
-
-@media (max-width: 768px) {
-  /* Architektur-/Timeline-Bilder wirkten auf Mobile winzig: .modal-content
-     ist 90% der Viewport-Breite, davon fraß .image-modal-scrolls 2rem
-     Padding auf jeder Seite (64px von z.B. 337px bei 375px Breite) einen
-     großen Teil weg — für ein Detail-Diagramm zu wenig Platz. Modal auf
-     Mobile fast bildschirmfüllend, Innenpadding reduziert, damit die Bilder
-     so groß wie möglich dargestellt werden. */
-  .modal-content {
-    width: 97%;
-    height: 94%;
-  }
-
-  .image-modal-scroll {
-    padding: 1rem;
-  }
-}
-
-/* ========================= */
-/* CRT-Monitor / "Live-Pentest" Easter Egg */
-/* Eigener, bewusst NICHT theme-reaktiver Token-Satz (physische Hardware-Optik) */
-/* ========================= */
-:root {
-  --crt-bezel: #2a2723;
-  --crt-bezel-edge: #3d3833;
-  --crt-screen: #120c04;
-  --crt-phosphor: #4ade80;
-  --crt-phosphor-dim: #34a25c;
-  --crt-phosphor-mut: #245e38;
-  --crt-error: #d4574a;
-}
-
-.crt-monitor-outer {
-  /* Perspective/3D-Tilt entfernt (war perspective:1400px) — in Kombination mit
-     .crt-bezels 3D-rotate + .crt-screens overflow:hidden führte das dazu, dass
-     der Klick-Hit-Test der Menü-Buttons in .crt-screen-content gegenüber ihrer
-     sichtbaren Position nach rechts verschoben war (linke Bildschirmhälfte
-     nicht klickbar). Seit die Röhre auf 600px Höhe vergrößert wurde, war der
-     Effekt deutlich stärker sichtbar als vorher bei 300px. */
-}
-
-.crt-monitor--inline {
-  width: min(100%, 820px);
-  /* Bewusst kein margin:auto (war zentriert) — soll linksbündig an der
-     Spalten-/Padding-Kante hängen, sonst wäre der Abstand zum linken Rand
-     größer als der zum Quick-Facts-Rand rechts, sobald die Spalte breiter
-     als der gedeckelte Monitor ist. */
-  margin: 0;
-}
-
-@media (min-width: 1560px) {
-  /* Röhrenmonitor-Optik: 4:3 statt breitem Widescreen, doppelte Bildhöhe
-     (300px -> 600px). 844px = exakt 800px-Screen (600px * 4/3) + die 2x22px
-     Bezel-Innenabstand von .crt-bezel, damit das Gehäuse eng am Screen
-     anliegt statt an der alten 820px-Breitenkappe zu hängen. Erst ab 1560px
-     (== .header-content-Breitendeckel, siehe dort) statt 961px oder 1480px —
-     beide früheren Werte reichten nicht, die Spalte quetschte den Monitor
-     noch bei 966px bzw. 1496px zusammen (verzerrt, mit der Card
-     überlappend). Im gestapelten Layout darunter bleibt die alte
-     300px/16:9-artige Optik, siehe Basis-Regeln oben/unten. */
-  .crt-monitor--inline {
-    width: min(100%, 844px);
-  }
-}
-
-.crt-bezel {
-  background: linear-gradient(155deg, #33302a 0%, var(--crt-bezel) 45%, #221f1b 100%);
-  border: 1px solid var(--crt-bezel-edge);
-  border-radius: 18px;
-  padding: 22px 22px 14px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
-}
-
-.crt-screen {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: var(--crt-screen);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow:
-    inset 0 0 90px 20px rgba(0, 0, 0, 0.85),
-    inset 0 0 40px 4px rgba(74, 222, 128, 0.08);
-  height: 300px;
-}
-
-@media (min-width: 1560px) {
-  .crt-screen {
-    height: 600px;
-    aspect-ratio: 4 / 3; /* Röhrenmonitor-Seitenverhältnis; hält die Breite mit,
-      falls die Höhe hier künftig nochmal angepasst wird. */
-  }
-}
-
-.crt-sheen {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 70% 45% at 28% 18%, rgba(255, 255, 255, 0.06) 0%, transparent 60%);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.crt-scanlines {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.32) 0 1px, transparent 1px 3px);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.crt-vignette {
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 120px 40px rgba(0, 0, 0, 0.85);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.crt-power-flash {
-  position: absolute;
-  inset: 0;
-  background: #fff;
-  opacity: 0;
-  transform: scaleX(0) scaleY(0.006);
-  transform-origin: center;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.crt-monitor-outer.powering-on .crt-power-flash {
-  animation: crt-power-on 620ms steps(1, end) forwards;
-}
-
-@keyframes crt-power-on {
-  0% { opacity: 1; transform: scaleX(0) scaleY(0.006); }
-  22% { opacity: 1; transform: scaleX(1) scaleY(0.006); }
-  38% { opacity: 1; transform: scaleX(1) scaleY(1); }
-  46% { opacity: 0.15; transform: scaleX(1) scaleY(1); }
-  54% { opacity: 0.75; }
-  62% { opacity: 0.1; }
-  70% { opacity: 0.55; }
-  100% { opacity: 0; }
-}
-
-.crt-monitor-outer.powering-off .crt-power-flash {
-  animation: crt-power-off 520ms steps(1, end) forwards;
-}
-
-/* Klassischer Röhrenmonitor-Ausschaltstoß: Bild kollabiert erst zu einer
-   waagrechten hellen Linie, dann zu einem Punkt in der Mitte, dann schwarz. */
-@keyframes crt-power-off {
-  0% { opacity: 0.9; transform: scaleX(1) scaleY(1); }
-  35% { opacity: 1; transform: scaleX(1) scaleY(0.006); }
-  70% { opacity: 1; transform: scaleX(0.04) scaleY(0.006); }
-  100% { opacity: 0; transform: scaleX(0) scaleY(0.006); }
-}
-
-.crt-monitor-outer.powered-off .crt-screen-content,
-.crt-monitor-outer.powered-off .crt-input-row {
-  visibility: hidden;
-}
-
-.crt-monitor-outer.powered-off .crt-led {
-  opacity: 0.15;
-  box-shadow: none;
-}
-
-.crt-monitor-outer.powered-off .crt-power-btn {
-  color: var(--crt-phosphor);
-  border-color: var(--crt-phosphor);
-}
-
-.crt-screen-content {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  min-height: 0;
-  padding: 1.5rem 1.8rem 1rem;
-  font-family: 'JetBrains Mono', monospace;
-  color: var(--crt-phosphor);
-  line-height: 1.85;
-  font-size: 0.92rem;
-  overflow-y: auto;
-}
-
-/* Profilfoto, das renderAbout() unter "$ cat about.txt" einfügt — kleines,
-   gerahmtes Thumbnail statt großem Bild, damit es wie ein eingebetteter
-   Dateianhang im Terminal wirkt statt den Screen zu sprengen. Leichter
-   Grayscale/Kontrast-Filter für den monochromen Phosphor-Look, Foto bleibt
-   aber erkennbar (kein volles Duotone). */
-.crt-about-photo {
-  display: block;
-  width: 96px;
-  height: 96px;
-  object-fit: cover;
-  border: 1px solid var(--crt-phosphor-mut);
-  border-radius: 4px;
-  margin: 0.4rem 0 0.9rem;
-  filter: grayscale(0.35) contrast(1.05) sepia(0.15) hue-rotate(60deg);
-}
-
-.crt-input-row {
-  position: relative;
-  z-index: 1;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1.8rem 0.9rem;
-  border-top: 1px solid rgba(74, 222, 128, 0.15);
-  /* Eigene, leicht angehobene Fläche für die Eingabezeile — vorher optisch
-     nicht von einer normalen Ausgabezeile zu unterscheiden, dadurch war
-     unklar, dass man hier tippen kann. */
-  background: rgba(74, 222, 128, 0.05);
-}
-
-.crt-input-prompt {
-  color: var(--crt-phosphor);
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 700;
-  animation: crt-prompt-pulse 1.6s ease-in-out infinite;
-}
-
-@keyframes crt-prompt-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .crt-input-prompt { animation: none; }
-}
-
-.crt-terminal-input {
-  flex: 1;
-  min-width: 0;
-  background: transparent;
-  border: none;
-  outline: none;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.92rem;
-  color: var(--crt-phosphor);
-  caret-color: var(--crt-phosphor);
-}
-
-.crt-terminal-input::placeholder {
-  color: var(--crt-phosphor-mut);
-  opacity: 1;
-}
-
-.crt-menu-item {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: none;
-  padding: 0.15rem 0.4rem;
-  margin: 0 -0.4rem;
-  font-family: inherit;
-  font-size: inherit;
-  color: var(--crt-phosphor);
-  border-radius: 3px;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.crt-menu-item:hover,
-.crt-menu-item:focus-visible {
-  background: rgba(74, 222, 128, 0.12);
-}
-
-/* .reveal-line: gemeinsame Zeilen-Reinflug-Optik, geteilt zwischen CRT-Screen
-   (.crt-line, JS-getaktetes Nacheinander-Anhängen) und der Status-Card
-   (initializeStatusCardReveal(), alle Kinder gleichzeitig im DOM, Staffelung
-   nur über animation-delay) — ein Keyframe, zwei Nutzungsarten. */
-.crt-line,
-.reveal-line {
-  opacity: 0;
-  animation: crt-line-fade-in 200ms ease forwards;
-}
-
-@keyframes crt-line-fade-in {
-  from { opacity: 0; transform: translateY(2px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.crt-dim {
-  color: var(--crt-phosphor-dim);
-}
-
-.crt-mut {
-  color: var(--crt-phosphor-mut);
-}
-
-.crt-finding {
-  color: var(--crt-phosphor);
-  padding-left: 1.4rem;
-}
-
-.crt-error {
-  color: var(--crt-error);
-}
-
-.crt-cv-link {
-  display: inline-block;
-  margin: 0.3rem 0 0.2rem;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid var(--crt-phosphor-mut);
-  border-radius: 4px;
-  color: var(--crt-phosphor);
-  text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.crt-cv-link:hover,
-.crt-cv-link:focus-visible {
-  background: rgba(74, 222, 128, 0.12);
-  border-color: var(--crt-phosphor);
-}
-
-.crt-msg-line {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.4rem;
-}
-
-.crt-msg-input {
-  flex: 1;
-  min-width: 0;
-  background: transparent;
-  border: none;
-  outline: none;
-  font-family: inherit;
-  font-size: inherit;
-  color: var(--crt-phosphor);
-  caret-color: var(--crt-phosphor);
-}
-
-.crt-msg-input::placeholder {
-  color: var(--crt-phosphor-mut);
-}
-
-.crt-nameplate-row {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 10px 4px 2px;
-  color: #7a7570;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-}
-
-.crt-led {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 6px 1px rgba(74, 222, 128, 0.8);
-}
-
-.crt-nameplate {
-  text-transform: uppercase;
-}
-
-.crt-statusbar {
-  margin-left: auto;
-  text-transform: none;
-  letter-spacing: normal;
-}
-
-.crt-power-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  /* Ohne das schrumpfte der Button in der engen .crt-nameplate-row auf
-     schmalen Mobile-Breiten mit (Flex-Items sind standardmäßig
-     flex-shrink:1), bis er praktisch verschwand. .crt-nameplate/
-     .crt-statusbar dürfen dafür schrumpfen (siehe deren min-width:0 +
-     Ellipsis weiter unten), der Power-Button soll immer in voller Größe
-     auftauchen. */
-  flex-shrink: 0;
-  padding: 0;
-  margin-left: 0.4rem;
-  background: none;
-  border: 1px solid rgba(74, 222, 128, 0.3);
-  border-radius: 50%;
-  color: var(--crt-phosphor-dim);
-  font-size: 0.85rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.crt-power-btn:hover,
-.crt-power-btn:focus-visible {
-  color: var(--crt-phosphor);
-  border-color: var(--crt-phosphor);
-  background: rgba(74, 222, 128, 0.12);
-}
-
-@media (max-width: 768px) {
-  .crt-monitor--inline {
-    width: 100%;
-  }
-  .crt-bezel {
-    border-radius: 12px;
-    padding: 14px 14px 10px;
-  }
-  .crt-screen {
-    border-radius: 8px;
-    height: 400px;
-  }
-  .crt-screen-content {
-    padding: 1.1rem 1.2rem 0.8rem;
-    font-size: 0.72rem;
-  }
-  .crt-input-row {
-    padding: 0.45rem 1.2rem 0.75rem;
-  }
-  .crt-terminal-input {
-    font-size: 0.72rem;
-  }
-  /* Nameplate-Zeile (LED + "BERTZ-IAC 1284" + Statusbar + Power-Button) sitzt
-     in der schmalen .crt-bezel-Innenbreite (bei 375px Viewport nur noch
-     ~259px) knapp am Rand ihres Platzbedarfs — ohne Fallback würde das auf
-     sehr schmalen Phones (320-375px) über den Bezel-Rand hinaus umbrechen/
-     überlaufen. Kleinerer Gap + Ellipsis-Fallback statt hartem Clip. */
-  .crt-nameplate-row {
-    gap: 0.4rem;
-  }
-  .crt-nameplate,
-  .crt-statusbar {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .crt-monitor-outer.powering-on .crt-power-flash,
-  .crt-monitor-outer.powering-off .crt-power-flash {
-    animation: none;
-    opacity: 0;
-  }
-  .crt-line,
-  .reveal-line {
-    animation: none;
+  .reveal {
     opacity: 1;
     transform: none;
-  }
-  .crt-led {
-    animation: none;
   }
 }
