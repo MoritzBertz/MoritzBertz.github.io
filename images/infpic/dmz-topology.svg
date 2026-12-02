@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 475" width="800" height="475" role="img" aria-label="DMZ-Netzwerkarchitektur mit drei Zonen: Intern 192.168.10.0/24, DMZ 192.168.20.0/24 und Extern 203.0.113.0/24">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1019" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1e293b" stroke-width="0.7" />
+    </pattern>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#34d399" />
+    </marker>
+  </defs>
+
+  <rect width="800" height="475" fill="url(#bgGrad)" />
+  <rect width="800" height="475" fill="url(#grid)" opacity="0.6" />
+
+  <!-- Header -->
+  <text x="26" y="34" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="1">DMZ-NETZWERKSEGMENTIERUNG // CISCO PACKET TRACER · 3 ZONEN + ACLs</text>
+  <rect x="646" y="18" width="128" height="22" rx="11" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.4)" />
+  <text x="710" y="33" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">/24 · 255.255.255.0</text>
+
+  <!-- ZONE 1: INTERN -->
+  <rect x="24" y="60" width="224" height="352" rx="14" fill="rgba(56,189,248,0.06)" stroke="rgba(56,189,248,0.32)" stroke-width="1.4" stroke-dasharray="5 4" />
+  <text x="40" y="86" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">ZONE 1 · INTERN</text>
+  <text x="40" y="104" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">192.168.10.0/24</text>
+
+  <!-- Internal Router -->
+  <rect x="44" y="124" width="184" height="62" rx="10" fill="#131b2b" stroke="#38bdf8" stroke-width="1.4" />
+  <text x="136" y="148" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">Internal Router</text>
+  <text x="136" y="168" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">GW: 192.168.10.1 · ACL</text>
+
+  <!-- L3 Switch -->
+  <line x1="136" y1="186" x2="136" y2="216" stroke="#38bdf8" stroke-width="1.8" />
+  <rect x="44" y="216" width="184" height="54" rx="10" fill="#131b2b" stroke="rgba(148,163,184,0.32)" stroke-width="1.2" />
+  <text x="136" y="240" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Layer-3 Switch</text>
+  <text x="136" y="258" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Statisches Routing</text>
+
+  <!-- Internal Hosts -->
+  <line x1="88" y1="270" x2="88" y2="304" stroke="#38bdf8" stroke-width="1.5" />
+  <line x1="184" y1="270" x2="184" y2="304" stroke="#38bdf8" stroke-width="1.5" />
+
+  <rect x="38" y="304" width="96" height="86" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.28)" />
+  <text x="86" y="330" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12" font-weight="600">AD / File</text>
+  <text x="86" y="350" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">.10.10</text>
+  <text x="86" y="372" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="9.5">Geschützt</text>
+
+  <rect x="142" y="304" width="92" height="86" rx="9" fill="#0f172a" stroke="rgba(148,163,184,0.28)" />
+  <text x="188" y="330" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Clients</text>
+  <text x="188" y="350" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">.10.100+</text>
+  <text x="188" y="372" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="9.5">LAN-Host</text>
+
+  <!-- ZONE 2: DMZ -->
+  <rect x="288" y="60" width="224" height="352" rx="14" fill="rgba(245,158,11,0.07)" stroke="rgba(245,158,11,0.42)" stroke-width="1.4" stroke-dasharray="5 4" />
+  <text x="304" y="86" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">ZONE 2 · DMZ</text>
+  <text x="304" y="104" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">192.168.20.0/24</text>
+
+  <!-- ACL Bridge Intern <-> DMZ -->
+  <line x1="228" y1="155" x2="306" y2="155" stroke="#34d399" stroke-width="2" marker-end="url(#arrGreen)" marker-start="url(#arrGreen)" />
+  <rect x="242" y="130" width="54" height="18" rx="4" fill="#0b1019" stroke="rgba(52,211,153,0.45)" />
+  <text x="269" y="142" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="9.5">ACL</text>
+
+  <!-- DMZ Switch -->
+  <rect x="308" y="124" width="184" height="62" rx="10" fill="#131b2b" stroke="rgba(251,191,36,0.55)" stroke-width="1.4" />
+  <text x="400" y="148" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">DMZ Segment</text>
+  <text x="400" y="168" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10.5">GW: 192.168.20.1</text>
+
+  <!-- DMZ Services -->
+  <line x1="354" y1="186" x2="354" y2="232" stroke="#fbbf24" stroke-width="1.5" />
+  <line x1="446" y1="186" x2="446" y2="232" stroke="#fbbf24" stroke-width="1.5" />
+
+  <rect x="304" y="232" width="92" height="96" rx="9" fill="#0f172a" stroke="rgba(251,191,36,0.35)" />
+  <text x="350" y="258" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Webserver</text>
+  <text x="350" y="278" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10">.20.10</text>
+  <text x="350" y="302" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="9.5">TCP 80/443</text>
+
+  <rect x="404" y="232" width="92" height="96" rx="9" fill="#0f172a" stroke="rgba(251,191,36,0.35)" />
+  <text x="450" y="258" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Mail / DNS</text>
+  <text x="450" y="278" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10">.20.20</text>
+  <text x="450" y="302" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="9.5">TCP 25/53</text>
+
+  <!-- Policy Box in DMZ -->
+  <rect x="304" y="346" width="192" height="48" rx="8" fill="rgba(248,113,113,0.1)" stroke="rgba(248,113,113,0.38)" />
+  <text x="400" y="366" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10" font-weight="600">DENY: Extern → Intern</text>
+  <text x="400" y="383" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9.5">PERMIT: Extern → DMZ (80/443)</text>
+
+  <!-- ZONE 3: EXTERN -->
+  <rect x="552" y="60" width="224" height="352" rx="14" fill="rgba(148,163,184,0.06)" stroke="rgba(148,163,184,0.3)" stroke-width="1.4" stroke-dasharray="5 4" />
+  <text x="568" y="86" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">ZONE 3 · EXTERN</text>
+  <text x="568" y="104" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">203.0.113.0/24</text>
+
+  <!-- ACL Bridge DMZ <-> Edge Router -->
+  <line x1="492" y1="155" x2="570" y2="155" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrBlue)" marker-start="url(#arrBlue)" />
+  <rect x="506" y="130" width="54" height="18" rx="4" fill="#0b1019" stroke="rgba(56,189,248,0.45)" />
+  <text x="533" y="142" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="9.5">ACL</text>
+
+  <!-- Edge Router -->
+  <rect x="572" y="124" width="184" height="62" rx="10" fill="#131b2b" stroke="#38bdf8" stroke-width="1.4" />
+  <text x="664" y="148" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Edge Router</text>
+  <text x="664" y="168" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10.5">WAN: 203.0.113.1 · ACL</text>
+
+  <line x1="664" y1="186" x2="664" y2="236" stroke="#94a3b8" stroke-width="1.8" />
+
+  <!-- External Cloud / Client -->
+  <rect x="572" y="236" width="184" height="114" rx="12" fill="#0f172a" stroke="rgba(148,163,184,0.3)" />
+  <text x="664" y="268" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Internet / Extern</text>
+  <text x="664" y="290" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">203.0.113.10</text>
+  <text x="664" y="314" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Zugriff nur auf freigegebene</text>
+  <text x="664" y="330" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">DMZ-Dienste (kein LAN-Zugang)</text>
+
+  <!-- Footer -->
+  <text x="26" y="448" fill="#8b9cb3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Statisches Routing · Access Control Lists (Extended ACLs) · RFC-konforme Testnetze</text>
+</svg>

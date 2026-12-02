@@ -79,8 +79,8 @@ const PROJECTS_DATA = {
   'dmz-netzwerk': {
     category: 'Netzwerk & Sicherheit',
     title: 'DMZ-Netzwerk mit Cisco Packet Tracer',
-    image: 'images/infpic/DMZ.png',
-    alt: 'DMZ-Netzwerk Topologie',
+    image: 'images/infpic/dmz-topology.svg',
+    alt: 'DMZ-Netzwerk Topologie (Intern, DMZ, Extern)',
     summary: 'Ein komplexes Netzwerk-Setup mit DMZ (Demilitarized Zone) zur sicheren Trennung von internen und externen Diensten.',
     highlights: [
       'Netzwerksegmentierung in drei Zonen (Intern, DMZ, Extern)',
@@ -162,8 +162,8 @@ const PROJECTS_DATA = {
   'powershell-automation': {
     category: 'Automatisierung & Web',
     title: 'Automatisierung von Benutzeranlagen mit PowerShell-Skripten',
-    image: 'images/infpic/New_AD_Users_w_PS_5.png',
-    alt: 'PowerShell Skript zur AD-Benutzeranlage',
+    image: 'images/infpic/powershell-ad-automation.svg',
+    alt: 'PowerShell-Skript zur CSV-basierten AD-Benutzeranlage',
     summary: 'Entwicklung von PowerShell-Skripten zur Automatisierung von Benutzeranlagen.',
     highlights: [
       'Erstellung von Benutzerkonten in Active Directory',
@@ -180,17 +180,17 @@ const PROJECTS_DATA = {
     ],
   },
   'portfolio-website': {
-    category: 'Automatisierung & Web',
-    title: 'Portfolio Website',
-    image: 'images/infpic/website.png',
-    alt: 'Portfolio Website Vorschau',
-    summary: 'Eine responsive Portfolio-Website, die meine Fähigkeiten und Projekte präsentiert.',
+    category: 'Web & Eigenentwicklung',
+    title: 'Portfolio Website (GitHub Pages)',
+    image: 'images/infpic/website.png?v=3',
+    alt: 'Aktuelle Portfolio-Website von Moritz Bertz',
+    summary: 'Eine responsive, ohne Frameworks entwickelte Bewerbungs-Website, die meine Fähigkeiten und Projekte präsentiert.',
     highlights: [
-      'HTML5 & CSS3 für modernes, responsives Design',
-      'JavaScript für interaktive Elemente',
-      'Komplett ohne Frameworks / Build-Step direkt auf GitHub Pages',
-      'Dark/Light Mode Toggle mit Persistenz',
-      'Animierte UI-Elemente & interaktiver Pipeline-Simulator',
+      'Semantisches HTML5 & modernes CSS3 für responsives Design inkl. Druckansicht',
+      'Vanilla JavaScript für interaktive Komponenten ohne Build-Step',
+      'Interaktive 3D-Digital-Visitenkarte & 5-Phasen-IaC-Pipeline-Simulator',
+      'Dark/Light Mode Toggle mit Persistenz & Barrierefreiheit (Focus-Trap, Reduced Motion)',
+      'Direktes Static-Hosting auf GitHub Pages',
     ],
     stackLabel: 'Tech-Stack',
     stack: [
@@ -309,7 +309,6 @@ function initNavigation() {
     });
   });
 
-  // Scroll-Spy
   const sections = document.querySelectorAll('section[id]');
   if (!sections.length) return;
 
@@ -340,7 +339,7 @@ function initNavigation() {
 }
 
 /* ==========================================================================
-   3. Interactive 3D Digital Business Card (Tilt + Spotlight + Flip)
+   3. Interactive 3D Digital Business Card (Tilt + Spotlight + Flip + inert)
    ========================================================================== */
 function initBusinessCard() {
   const stage = document.getElementById('vcardStage');
@@ -352,20 +351,35 @@ function initBusinessCard() {
   const backFace = card.querySelector('.vcard-back');
   const flipButtons = card.querySelectorAll('[data-flip-card]');
 
-  function setFlipped(flipped) {
+  function setFlipped(flipped, { moveFocus = false } = {}) {
     card.setAttribute('data-flipped', flipped ? 'true' : 'false');
-    if (frontFace) frontFace.setAttribute('aria-hidden', flipped ? 'true' : 'false');
-    if (backFace) backFace.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+    if (frontFace) {
+      frontFace.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+      frontFace.inert = flipped;
+    }
+    if (backFace) {
+      backFace.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+      backFace.inert = !flipped;
+    }
+    if (moveFocus) {
+      const targetFace = flipped ? backFace : frontFace;
+      const targetBtn = targetFace ? targetFace.querySelector('[data-flip-card]') : null;
+      if (targetBtn) {
+        setTimeout(() => targetBtn.focus({ preventScroll: true }), prefersReducedMotion() ? 0 : 120);
+      }
+    }
   }
 
   flipButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const isFlipped = card.getAttribute('data-flipped') === 'true';
-      setFlipped(!isFlipped);
+      setFlipped(!isFlipped, { moveFocus: true });
     });
   });
 
-  // Subtle 3D tilt only on devices with fine hover pointer & motion enabled
+  // Initial sync
+  setFlipped(false);
+
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!canHover || prefersReducedMotion()) return;
 
@@ -389,13 +403,14 @@ function initBusinessCard() {
 }
 
 /* ==========================================================================
-   4. Interactive 5-Stage IHK IaC Pipeline Simulator
+   4. Interactive 5-Stage IHK IaC Pipeline Simulator (inkl. Tastaturnavigation)
    ========================================================================== */
 function initPipelineSimulator() {
   const root = document.getElementById('pipelineSimulator');
   if (!root) return;
 
   const stepButtons = Array.from(root.querySelectorAll('.pipeline-step'));
+  const inspector = document.getElementById('pipelineInspector');
   const railFill = document.getElementById('pipelineRailFill');
   const runBtn = document.getElementById('pipelineRunBtn');
   const runLabel = document.getElementById('pipelineRunLabel');
@@ -410,7 +425,6 @@ function initPipelineSimulator() {
   const tagsEl = document.getElementById('inspectorTags');
   const outputEl = document.getElementById('inspectorOutput');
 
-  let activeStage = 0;
   let simRaf = null;
   let isRunning = false;
 
@@ -418,8 +432,7 @@ function initPipelineSimulator() {
     return `${String(Math.round(sec)).padStart(3, '0')} s / 145 s`;
   }
 
-  function renderStage(index, { markCompletedUpTo = -1 } = {}) {
-    activeStage = index;
+  function renderStage(index, { markCompletedUpTo = -1, focusTab = false } = {}) {
     const stage = PIPELINE_STAGES[index];
     if (!stage) return;
 
@@ -428,7 +441,12 @@ function initPipelineSimulator() {
       btn.classList.toggle('active', isCurrent);
       btn.classList.toggle('completed', i <= markCompletedUpTo);
       btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      btn.setAttribute('tabindex', isCurrent ? '0' : '-1');
     });
+
+    if (inspector && stepButtons[index]) {
+      inspector.setAttribute('aria-labelledby', stepButtons[index].id);
+    }
 
     const pct = (index / (PIPELINE_STAGES.length - 1)) * 100;
     if (railFill) railFill.style.width = `${pct}%`;
@@ -448,6 +466,10 @@ function initPipelineSimulator() {
         tagsEl.appendChild(span);
       });
     }
+
+    if (focusTab && stepButtons[index]) {
+      stepButtons[index].focus({ preventScroll: true });
+    }
   }
 
   function stopSimulation() {
@@ -459,14 +481,30 @@ function initPipelineSimulator() {
     if (runLabel) runLabel.textContent = 'Deployment simulieren';
   }
 
-  stepButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = parseInt(btn.dataset.stage, 10);
-      stopSimulation();
-      statusBadge.classList.remove('is-running', 'is-done');
-      statusText.textContent = `Phase ${idx + 1} von 5 ausgewählt`;
-      timerEl.textContent = formatSeconds(PIPELINE_STAGES[idx].endSeconds);
-      renderStage(idx, { markCompletedUpTo: idx - 1 });
+  function selectManualStage(idx, { focusTab = false } = {}) {
+    stopSimulation();
+    statusBadge.classList.remove('is-running', 'is-done');
+    statusText.textContent = `Phase ${idx + 1} von 5 ausgewählt`;
+    timerEl.textContent = formatSeconds(PIPELINE_STAGES[idx].endSeconds);
+    renderStage(idx, { markCompletedUpTo: idx - 1, focusTab });
+  }
+
+  stepButtons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => selectManualStage(idx));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectManualStage((idx + 1) % stepButtons.length, { focusTab: true });
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectManualStage((idx - 1 + stepButtons.length) % stepButtons.length, { focusTab: true });
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        selectManualStage(0, { focusTab: true });
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        selectManualStage(stepButtons.length - 1, { focusTab: true });
+      }
     });
   });
 
@@ -536,12 +574,39 @@ function initPipelineSimulator() {
 }
 
 /* ==========================================================================
-   5. Unified Accessible Modal Manager
+   5. Unified Accessible Modal Manager (mit Focus-Trap & Background inert)
    ========================================================================== */
 const ModalManager = (function () {
   let activeModal = null;
   let lastTrigger = null;
   const closeTimers = new Map();
+  const FOCUSABLE = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function setBackgroundInert(isInert) {
+    ['#siteHeader', '#main-content', '.site-footer'].forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (el) el.inert = isInert;
+    });
+  }
+
+  function handleTabTrap(e) {
+    if (e.key !== 'Tab' || !activeModal) return;
+    const focusables = Array.from(activeModal.querySelectorAll(FOCUSABLE)).filter(
+      (el) => el.offsetParent !== null
+    );
+    if (!focusables.length) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
 
   function open(id, triggerEl) {
     const modal = document.getElementById(id);
@@ -555,7 +620,6 @@ const ModalManager = (function () {
     lastTrigger = triggerEl || document.activeElement;
     activeModal = modal;
 
-    // Lazy-load iframes on first open
     modal.querySelectorAll('iframe[data-src]').forEach((frame) => {
       if (!frame.getAttribute('src')) {
         frame.setAttribute('src', frame.dataset.src);
@@ -564,6 +628,7 @@ const ModalManager = (function () {
 
     modal.hidden = false;
     document.body.classList.add('modal-open');
+    setBackgroundInert(true);
     void modal.offsetWidth;
     requestAnimationFrame(() => modal.classList.add('open'));
 
@@ -580,6 +645,7 @@ const ModalManager = (function () {
 
     if (!activeModal) {
       document.body.classList.remove('modal-open');
+      setBackgroundInert(false);
     }
 
     const delay = prefersReducedMotion() ? 0 : 240;
@@ -609,8 +675,11 @@ const ModalManager = (function () {
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && activeModal) {
+      if (!activeModal) return;
+      if (e.key === 'Escape') {
         close(activeModal.id);
+      } else if (e.key === 'Tab') {
+        handleTabTrap(e);
       }
     });
   }
@@ -625,6 +694,7 @@ function initProjects() {
   const grid = document.getElementById('projectsGrid');
   const filterButtons = document.querySelectorAll('.filter-btn[data-filter]');
   const modalCat = document.getElementById('projectModalCat');
+  const modalTitle = document.getElementById('projectModalTitle');
   const modalBody = document.getElementById('projectModalBody');
   if (!grid) return;
 
@@ -633,6 +703,7 @@ function initProjects() {
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const filter = btn.dataset.filter;
+      grid.setAttribute('data-active-filter', filter);
       filterButtons.forEach((b) => {
         const isActive = b === btn;
         b.classList.toggle('active', isActive);
@@ -651,6 +722,7 @@ function initProjects() {
     if (!data || !modalBody) return;
 
     if (modalCat) modalCat.textContent = data.category.toUpperCase();
+    if (modalTitle) modalTitle.textContent = data.title;
     modalBody.innerHTML = '';
 
     const img = document.createElement('img');
@@ -658,12 +730,6 @@ function initProjects() {
     img.src = data.image;
     img.alt = data.alt;
     modalBody.appendChild(img);
-
-    const h3 = document.createElement('h3');
-    h3.className = 'pmodal-title';
-    h3.id = 'projectModalTitle';
-    h3.textContent = data.title;
-    modalBody.appendChild(h3);
 
     const p = document.createElement('p');
     p.className = 'pmodal-summary';
@@ -727,18 +793,9 @@ function initProjects() {
     ModalManager.open('projectDetailModal', triggerEl);
   }
 
-  cards.forEach((card) => {
-    const projectId = card.dataset.projectId;
-    const triggerBtn = card.querySelector('[data-open-project]');
-    if (triggerBtn) {
-      triggerBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openProjectDetail(projectId, triggerBtn);
-      });
-    }
-    card.style.cursor = 'pointer';
-    card.addEventListener('click', () => {
-      openProjectDetail(projectId, triggerBtn || card);
+  grid.querySelectorAll('[data-open-project]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openProjectDetail(btn.dataset.openProject, btn);
     });
   });
 }
@@ -807,7 +864,7 @@ function initCareerFilter() {
 }
 
 /* ==========================================================================
-   9. One-Click Email Copy
+   9. One-Click Email Copy & Prefill Contact CTAs
    ========================================================================== */
 function initCopyEmail() {
   const copyButtons = document.querySelectorAll('[data-copy-email]');
@@ -846,6 +903,29 @@ function initCopyEmail() {
         showToast('Bitte direkt per E-Mail-Link kopieren');
       }
     });
+  });
+}
+
+function initPrefillContact() {
+  const messageField = document.getElementById('message');
+  const nameField = document.getElementById('name');
+  if (!messageField) return;
+
+  document.querySelectorAll('[data-prefill-contact]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const text = link.dataset.prefillContact;
+      if (text && (!messageField.value.trim() || messageField.dataset.prefilled === 'true')) {
+        messageField.value = text;
+        messageField.dataset.prefilled = 'true';
+      }
+      if (nameField) {
+        setTimeout(() => nameField.focus({ preventScroll: true }), 420);
+      }
+    });
+  });
+
+  messageField.addEventListener('input', () => {
+    messageField.dataset.prefilled = 'false';
   });
 }
 
@@ -918,6 +998,12 @@ function initScrollReveal() {
   nodes.forEach((el) => observer.observe(el));
 }
 
+function initPrintButton() {
+  document.querySelectorAll('[data-print-page]').forEach((btn) => {
+    btn.addEventListener('click', () => window.print());
+  });
+}
+
 /* ==========================================================================
    Bootstrap
    ========================================================================== */
@@ -931,6 +1017,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initSkills();
   initCareerFilter();
   initCopyEmail();
+  initPrefillContact();
+  initPrintButton();
   initContactForm();
   initScrollReveal();
 });

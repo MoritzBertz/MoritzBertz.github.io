@@ -14,7 +14,7 @@
 
   --text: #f1f5f9;
   --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-muted: #8b9cb3;
 
   --border: rgba(148, 163, 184, 0.14);
   --border-strong: rgba(148, 163, 184, 0.26);
@@ -692,11 +692,36 @@ code {
   100% { box-shadow: 0 0 0 0 rgba(var(--status-rgb), 0); }
 }
 
+.hero-mobile-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.hero-mobile-avatar {
+  display: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: center 20%;
+  image-orientation: from-image;
+  border: 2px solid var(--accent-border);
+  flex-shrink: 0;
+}
+
 .hero-eyebrow {
-  margin: 0 0 10px;
+  margin: 0 0 4px;
   font-family: var(--font-mono);
   font-size: 0.84rem;
   color: var(--text-secondary);
+}
+
+.hero-target-role {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--accent);
 }
 
 .hero-title {
@@ -1126,6 +1151,10 @@ code {
     gap: 44px;
   }
 
+  .hero-mobile-avatar {
+    display: block;
+  }
+
   .vcard-network-bg {
     display: none;
   }
@@ -1532,15 +1561,38 @@ code {
   margin-bottom: 16px;
 }
 
-.flagship-cover-img {
+.arch-svg {
+  display: block;
   width: 100%;
-  aspect-ratio: 1600 / 873;
-  object-fit: cover;
-  transition: transform 0.45s var(--ease-out);
+  height: auto;
 }
 
-.flagship-cover-btn:hover .flagship-cover-img {
-  transform: scale(1.025);
+.svg-on-accent {
+  fill: #061018;
+}
+
+[data-theme="light"] .svg-on-accent {
+  fill: #ffffff;
+}
+
+.arch-svg--modal {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.flagship-cover-btn:hover .arch-svg--preview {
+  transform: scale(1.012);
+}
+
+.arch-svg--preview {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.flagship-privacy-note {
+  margin: -8px 0 0;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.5;
 }
 
 .flagship-cover-overlay {
@@ -1661,6 +1713,20 @@ code {
   }
 }
 
+@media (max-width: 640px) {
+  .flagship-cover-overlay {
+    position: static;
+    width: 100%;
+    justify-content: center;
+    border-radius: 0;
+    border: none;
+    border-top: 1px solid var(--border);
+    padding: 11px 14px;
+    background: var(--surface-solid);
+    color: var(--accent);
+  }
+}
+
 @media (max-width: 560px) {
   .kpi-grid,
   .pipeline-steps {
@@ -1724,6 +1790,7 @@ code {
 }
 
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   border-radius: var(--radius-lg);
@@ -1759,18 +1826,18 @@ code {
   transform: scale(1.04);
 }
 
-.project-cat {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 4px 10px;
-  border-radius: 7px;
+.project-cat-inline {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 10px;
+  padding: 3px 9px;
+  border-radius: 6px;
   font-size: 0.7rem;
   font-weight: 600;
-  color: #f1f5f9;
-  background: rgba(9, 11, 16, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
 }
 
 .project-body {
@@ -1822,8 +1889,35 @@ code {
   transition: gap 0.2s var(--ease-out);
 }
 
+.project-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
 .project-link:hover {
   gap: 11px;
+}
+
+@media (min-width: 1025px) {
+  .projects-grid[data-active-filter="all"] .project-card--featured-wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .projects-grid[data-active-filter="all"] .project-card--featured-wide .project-thumb-wrap {
+    aspect-ratio: auto;
+    min-height: 250px;
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+  }
+
+  .projects-grid[data-active-filter="all"] .project-card--featured-wide .project-body {
+    padding: 28px;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -1846,6 +1940,7 @@ code {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  align-items: start;
 }
 
 .skill-cluster {
@@ -2328,6 +2423,19 @@ code {
   margin-top: 4px;
 }
 
+.form-privacy-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.form-privacy-note a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .form-msg {
   margin: 0;
   font-size: 0.88rem;
@@ -2376,8 +2484,17 @@ code {
   color: var(--text-secondary);
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-print-btn:hover {
   color: var(--accent);
+}
+
+.footer-print-btn {
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-size: inherit;
+  color: inherit;
 }
 
 @media (max-width: 900px) {
@@ -2520,11 +2637,13 @@ code {
 /* Dynamic Project Modal Content */
 .pmodal-hero-img {
   width: 100%;
-  max-height: 360px;
-  object-fit: cover;
+  max-height: 210px;
+  object-fit: contain;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  margin-bottom: 20px;
+  background: var(--bg-elevated);
+  padding: 8px;
+  margin-bottom: 18px;
 }
 
 .pmodal-title {
@@ -2628,5 +2747,102 @@ code {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ==========================================================================
+   Print Stylesheet (HR PDF-Export / Ausdruck)
+   ========================================================================== */
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    --bg: #ffffff;
+    --bg-elevated: #f8fafc;
+    --surface: #ffffff;
+    --surface-solid: #ffffff;
+    --text: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --border-strong: #94a3b8;
+    --accent: #0369a1;
+    --accent-soft: #e0f2fe;
+    --accent-border: #7dd3fc;
+    --status: #047857;
+    --status-soft: #d1fae5;
+    --status-border: #6ee7b7;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt;
+  }
+
+  .ambient-bg,
+  .site-header,
+  .hero-actions,
+  .vcard-flip-btn,
+  .vcard-network-bg,
+  .vcard-back,
+  .pipeline-controls,
+  .filter-bar,
+  #toggleAllSkillsBtn,
+  .flagship-actions,
+  .flagship-cover-overlay,
+  .project-footer,
+  .contact-form,
+  .copy-pill,
+  .footer-print-btn,
+  .footer-top,
+  .modal-backdrop,
+  .toast {
+    display: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .section,
+  .hero-section {
+    padding: 18pt 0 !important;
+    border: none !important;
+  }
+
+  .skill-panel {
+    grid-template-rows: 1fr !important;
+  }
+
+  .skill-chevron {
+    display: none !important;
+  }
+
+  .career-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 18pt !important;
+  }
+
+  .career-grid [data-career-col] {
+    display: block !important;
+  }
+
+  .kpi-card,
+  .project-card,
+  .skill-cluster,
+  .timeline-card,
+  .vcard-face,
+  .pipeline-shell,
+  .contact-shell {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    break-inside: avoid;
   }
 }

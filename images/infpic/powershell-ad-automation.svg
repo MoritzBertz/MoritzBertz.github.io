@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 475" width="800" height="475" role="img" aria-label="PowerShell-Skript zur CSV-basierten Automatisierung von Active-Directory-Benutzeranlagen">
+  <defs>
+    <linearGradient id="psBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0e17" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="475" fill="url(#psBg)" />
+
+  <!-- Window Frame -->
+  <rect x="24" y="24" width="752" height="427" rx="14" fill="#0f1522" stroke="rgba(148,163,184,0.24)" stroke-width="1.2" />
+
+  <!-- Titlebar -->
+  <rect x="24" y="24" width="752" height="40" rx="14" fill="#151d2e" />
+  <rect x="24" y="50" width="752" height="14" fill="#151d2e" />
+  <line x1="24" y1="64" x2="776" y2="64" stroke="rgba(148,163,184,0.16)" />
+
+  <circle cx="48" cy="44" r="5" fill="#475569" />
+  <circle cx="66" cy="44" r="5" fill="#475569" />
+  <circle cx="84" cy="44" r="5" fill="#475569" />
+  <text x="108" y="48" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">New-ADBulkUsers.ps1 — PowerShell · ActiveDirectory Module</text>
+  <rect x="652" y="34" width="108" height="20" rx="10" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.38)" />
+  <text x="706" y="48" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="10" font-weight="600">CSV → AD Bulk</text>
+
+  <!-- Line Numbers Gutter -->
+  <rect x="25" y="65" width="44" height="330" fill="rgba(148,163,184,0.03)" />
+  <line x1="69" y1="65" x2="69" y2="395" stroke="rgba(148,163,184,0.1)" />
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#64748b" text-anchor="end">
+    <text x="58" y="92">01</text>
+    <text x="58" y="114">02</text>
+    <text x="58" y="136">03</text>
+    <text x="58" y="158">04</text>
+    <text x="58" y="180">05</text>
+    <text x="58" y="202">06</text>
+    <text x="58" y="224">07</text>
+    <text x="58" y="246">08</text>
+    <text x="58" y="268">09</text>
+    <text x="58" y="290">10</text>
+    <text x="58" y="312">11</text>
+    <text x="58" y="334">12</text>
+    <text x="58" y="356">13</text>
+    <text x="58" y="378">14</text>
+  </g>
+
+  <!-- PowerShell Code -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">
+    <text x="84" y="92"><tspan fill="#38bdf8">Import-Module</tspan><tspan fill="#e2e8f0"> ActiveDirectory</tspan></text>
+    <text x="84" y="114"><tspan fill="#94a3b8">$users</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#38bdf8">Import-Csv</tspan><tspan fill="#e2e8f0"> -Path </tspan><tspan fill="#34d399">".\onboarding.csv"</tspan><tspan fill="#e2e8f0"> -Delimiter </tspan><tspan fill="#34d399">";"</tspan></text>
+
+    <text x="84" y="158"><tspan fill="#c084fc">foreach</tspan><tspan fill="#e2e8f0"> (</tspan><tspan fill="#94a3b8">$u</tspan><tspan fill="#c084fc"> in </tspan><tspan fill="#94a3b8">$users</tspan><tspan fill="#e2e8f0">) {</tspan></text>
+    <text x="102" y="180"><tspan fill="#94a3b8">$pw</tspan><tspan fill="#e2e8f0">   = </tspan><tspan fill="#38bdf8">New-RandomSecurePassword</tspan><tspan fill="#e2e8f0"> -Length </tspan><tspan fill="#fbbf24">16</tspan></text>
+    <text x="102" y="202"><tspan fill="#94a3b8">$home</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#34d399">"\\fileserver\home\$($u.SamAccountName)"</tspan></text>
+
+    <text x="102" y="224"><tspan fill="#38bdf8">New-ADUser</tspan><tspan fill="#e2e8f0"> -Name </tspan><tspan fill="#94a3b8">$u.DisplayName</tspan><tspan fill="#e2e8f0"> -SamAccountName </tspan><tspan fill="#94a3b8">$u.SamAccountName</tspan><tspan fill="#e2e8f0"> `</tspan></text>
+    <text x="120" y="246"><tspan fill="#e2e8f0">-Path </tspan><tspan fill="#94a3b8">$u.TargetOU</tspan><tspan fill="#e2e8f0"> -AccountPassword </tspan><tspan fill="#94a3b8">$pw</tspan><tspan fill="#e2e8f0"> -ChangePasswordAtLogon </tspan><tspan fill="#fbbf24">$true</tspan><tspan fill="#e2e8f0"> `</tspan></text>
+    <text x="120" y="268"><tspan fill="#e2e8f0">-HomeDirectory </tspan><tspan fill="#94a3b8">$home</tspan><tspan fill="#e2e8f0"> -HomeDrive </tspan><tspan fill="#34d399">"H:"</tspan><tspan fill="#e2e8f0"> -Enabled </tspan><tspan fill="#fbbf24">$true</tspan></text>
+
+    <text x="102" y="290"><tspan fill="#38bdf8">New-Item</tspan><tspan fill="#e2e8f0"> -Path </tspan><tspan fill="#94a3b8">$home</tspan><tspan fill="#e2e8f0"> -ItemType Directory -Force | </tspan><tspan fill="#38bdf8">Set-HomeAcl</tspan><tspan fill="#e2e8f0"> -User </tspan><tspan fill="#94a3b8">$u.SamAccountName</tspan></text>
+    <text x="102" y="312"><tspan fill="#38bdf8">Add-ADGroupMember</tspan><tspan fill="#e2e8f0"> -Identity </tspan><tspan fill="#94a3b8">$u.DepartmentGroup</tspan><tspan fill="#e2e8f0"> -Members </tspan><tspan fill="#94a3b8">$u.SamAccountName</tspan></text>
+    <text x="102" y="334"><tspan fill="#38bdf8">Write-AuditLog</tspan><tspan fill="#e2e8f0"> -Message </tspan><tspan fill="#34d399">"[OK] $($u.SamAccountName) angelegt &amp; zugeordnet"</tspan></text>
+    <text x="84" y="356"><tspan fill="#e2e8f0">}</tspan></text>
+  </g>
+
+  <!-- Terminal Output Strip -->
+  <rect x="25" y="395" width="750" height="55" fill="#0b101b" />
+  <line x1="25" y1="395" x2="775" y2="395" stroke="rgba(148,163,184,0.16)" />
+  <text x="44" y="418" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">✓ 24 Benutzerkonten aus onboarding.csv erstellt · Homeverzeichnisse &amp; NTFS-ACLs gesetzt</text>
+  <text x="44" y="437" fill="#8b9cb3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Abteilungsgruppen zugewiesen · Passwortwechsel bei Erstanmeldung erzwungen · 0 Fehler</text>
+</svg>

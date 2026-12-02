@@ -4,10 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="description" content="Moritz Bertz – Fachinformatiker für Systemintegration. Fokus auf Netzwerke, Automatisierung, Infrastructure as Code (OpenTofu/Terraform, PowerShell, Active Directory, Proxmox VE, GitLab CI/CD)." />
+  <meta name="description" content="Moritz Bertz – Fachinformatiker für Systemintegration (IHK). Fokus auf Netzwerke, Windows-Server, Active Directory, Virtualisierung und Automatisierung mit OpenTofu/Terraform, PowerShell &amp; GitLab CI/CD." />
   <meta property="og:title" content="Moritz Bertz — Fachinformatiker für Systemintegration" />
-  <meta property="og:description" content="Digitale Visitenkarte & Portfolio: Automatisierte Windows-Server-IaC-Pipelines, Netzwerke, Active Directory & Virtualisierung." />
+  <meta property="og:description" content="Digitale Bewerbungs-Visitenkarte &amp; Portfolio: Zero-Touch Windows-Server-IaC-Pipelines (145 s), Netzwerke, Active Directory &amp; Virtualisierung." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://moritzbertz.github.io/" />
+  <meta property="og:image" content="https://moritzbertz.github.io/images/infpic/website.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://moritzbertz.github.io/" />
   <title>Moritz Bertz — Fachinformatiker für Systemintegration</title>
 
   <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
@@ -29,8 +33,8 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="stylesheet.css?v=21" />
-  <script defer src="script.js?v=21"></script>
+  <link rel="stylesheet" href="stylesheet.css?v=23" />
+  <script defer src="script.js?v=23"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
@@ -106,10 +110,17 @@
         <div class="hero-copy">
           <div class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>Verfügbar ab sofort · Remote (DE) / Ludwigshafen</span>
+            <span>Verfügbar ab sofort · Remote (DE) &amp; Rhein-Neckar</span>
           </div>
 
-          <p class="hero-eyebrow">Moritz Bertz · Fachinformatiker für Systemintegration (IHK)</p>
+          <!-- Kompakte Profil-Zeile auf Mobile direkt Above-the-Fold -->
+          <div class="hero-mobile-id">
+            <img src="images/profile-pic.jpg" alt="Porträtfoto von Moritz Bertz" class="hero-mobile-avatar" width="48" height="48" />
+            <div>
+              <p class="hero-eyebrow">Moritz Bertz · Fachinformatiker für Systemintegration (IHK)</p>
+              <p class="hero-target-role mono">Zielrolle: Junior Systemadministrator · IT-Systemintegration &amp; Automatisierung</p>
+            </div>
+          </div>
 
           <h1 class="hero-title">
             Infrastruktur, die sich <span class="text-gradient">sicher automatisiert.</span>
@@ -143,18 +154,16 @@
               <span>IHK-Projekt ansehen</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
             </a>
-            <a href="assets/cv/Moritz_Bertz_CV.pdf" download class="btn btn-secondary">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              <span>Lebenslauf (PDF)</span>
+            <a href="#contact" class="btn btn-secondary" data-prefill-contact="Guten Tag Herr Bertz, bitte senden Sie mir Ihren aktuellen Lebenslauf sowie Ihre IHK- und Praktikumszeugnisse zu.">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              <span>Lebenslauf &amp; Zeugnisse anfordern</span>
             </a>
-            <a href="#contact" class="btn btn-ghost">Kontakt</a>
           </div>
         </div>
 
         <!-- Rechte Spalte: Interaktive 3D-Digital-Visitenkarte -->
         <div class="hero-visual">
           <div class="vcard-stage" id="vcardStage">
-            <!-- Subtiles animiertes Netzwerk-Node-Backdrop -->
             <svg class="vcard-network-bg" viewBox="0 0 460 420" fill="none" aria-hidden="true">
               <defs>
                 <linearGradient id="netLine" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -178,7 +187,7 @@
                   <div class="vcard-sheen" aria-hidden="true"></div>
                   <div class="vcard-topbar">
                     <span class="vcard-id mono">CARD // FISI-2026</span>
-                    <button type="button" class="vcard-flip-btn" data-flip-card aria-label="Rückseite der Visitenkarte anzeigen">
+                    <button type="button" class="vcard-flip-btn" data-flip-card aria-label="Rückseite der Visitenkarte mit Recruiter-Fakten anzeigen">
                       <span>Quick-Specs</span>
                       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
                     </button>
@@ -187,7 +196,7 @@
                   <div class="vcard-profile">
                     <div class="vcard-avatar-ring">
                       <img src="images/profile-pic.jpg" alt="Porträtfoto von Moritz Bertz" class="vcard-avatar" width="88" height="88" />
-                      <span class="vcard-online-dot" title="Open to Work" aria-hidden="true"></span>
+                      <span class="vcard-online-dot" title="Offen für neue Positionen" aria-hidden="true"></span>
                     </div>
                     <div class="vcard-identity">
                       <h2 class="vcard-name">Moritz Bertz</h2>
@@ -213,8 +222,8 @@
 
                   <dl class="vcard-meta-grid">
                     <div class="vcard-meta-item">
-                      <dt class="mono">STANDORT</dt>
-                      <dd>Remote (DE) / Ludwigshafen</dd>
+                      <dt class="mono">ARBEITSMODELL</dt>
+                      <dd>Remote (DE) · Hybrid / Vor-Ort (Rhein-Neckar)</dd>
                     </div>
                     <div class="vcard-meta-item">
                       <dt class="mono">VERFÜGBAR</dt>
@@ -222,17 +231,17 @@
                     </div>
                     <div class="vcard-meta-item">
                       <dt class="mono">SPRACHEN</dt>
-                      <dd>DE (Native) · EN (Fluent)</dd>
+                      <dd>DE (Muttersprache) · EN (Fließend C1)</dd>
                     </div>
                     <div class="vcard-meta-item">
                       <dt class="mono">SCRIPTING</dt>
-                      <dd>PowerShell · Python</dd>
+                      <dd>PowerShell · Bash</dd>
                     </div>
                   </dl>
                 </div>
 
                 <!-- RÜCKSEITE -->
-                <div class="vcard-face vcard-back" aria-hidden="true">
+                <div class="vcard-face vcard-back" aria-hidden="true" inert>
                   <div class="vcard-sheen" aria-hidden="true"></div>
                   <div class="vcard-topbar">
                     <span class="vcard-id mono">RECRUITER // QUICK-SPECS</span>
@@ -252,14 +261,14 @@
                       <span class="vcard-metric-lbl">FISI abgeschlossen</span>
                     </div>
                     <div class="vcard-metric">
-                      <span class="vcard-metric-val mono">8</span>
-                      <span class="vcard-metric-lbl">Praxisprojekte</span>
+                      <span class="vcard-metric-val mono">1 + 7</span>
+                      <span class="vcard-metric-lbl">IHK- &amp; Praxisprojekte</span>
                     </div>
                   </div>
 
                   <div class="vcard-back-focus">
-                    <div class="vcard-section-label mono">SCHWERPUNKTE</div>
-                    <p>Windows-Server, Active Directory, Virtualisierung (Proxmox/Hyper-V), Netzwerksegmentierung (VLAN/DMZ) &amp; GitOps-Automatisierung.</p>
+                    <div class="vcard-section-label mono">UNTERLAGEN &amp; SCHWERPUNKTE</div>
+                    <p>Windows-Server, Active Directory, Virtualisierung (Proxmox/Hyper-V), VLAN/DMZ &amp; GitOps-Automatisierung. IHK- &amp; Praktikumszeugnisse (WIIT AG, Mindnet) gern auf Anfrage.</p>
                   </div>
 
                   <div class="vcard-back-actions">
@@ -280,9 +289,9 @@
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
                         <span>LinkedIn</span>
                       </a>
-                      <a href="assets/cv/Moritz_Bertz_CV.pdf" download class="vcard-mini-link vcard-mini-link--accent">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
-                        <span>CV PDF</span>
+                      <a href="#contact" class="vcard-mini-link vcard-mini-link--accent" data-prefill-contact="Guten Tag Herr Bertz, bitte senden Sie mir Ihren aktuellen Lebenslauf sowie Ihre Zeugnisse zu.">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                        <span>CV anfragen</span>
                       </a>
                     </div>
                   </div>
@@ -338,11 +347,11 @@
         <div class="pipeline-shell reveal" id="pipelineSimulator">
           <div class="pipeline-header">
             <div class="pipeline-title-group">
-              <span class="pipeline-live-badge" id="pipelineStatusBadge">
+              <span class="pipeline-live-badge" id="pipelineStatusBadge" role="status" aria-live="polite">
                 <span class="status-dot" aria-hidden="true"></span>
-                <span id="pipelineStatusText">Pipeline bereit · Phase anklicken oder simulieren</span>
+                <span id="pipelineStatusText">Pipeline bereit · Phase auswählen oder simulieren</span>
               </span>
-              <span class="pipeline-timer mono" id="pipelineTimer" aria-live="polite">000 s / 145 s</span>
+              <span class="pipeline-timer mono" id="pipelineTimer" aria-label="Simulierte Laufzeit">000 s / 145 s</span>
             </div>
 
             <div class="pipeline-controls">
@@ -353,47 +362,47 @@
             </div>
           </div>
 
-          <!-- 5 klickbare Phasen -->
+          <!-- 5 klickbare & per Pfeiltasten steuerbare Phasen -->
           <div class="pipeline-track-wrap">
             <div class="pipeline-rail" aria-hidden="true">
               <div class="pipeline-rail-fill" id="pipelineRailFill"></div>
             </div>
 
             <ol class="pipeline-steps" role="tablist" aria-label="Phasen der IaC-Bereitstellungspipeline">
-              <li class="pipeline-step-item">
-                <button type="button" class="pipeline-step active" role="tab" aria-selected="true" data-stage="0">
+              <li class="pipeline-step-item" role="presentation">
+                <button type="button" class="pipeline-step active" id="stageTab0" role="tab" aria-selected="true" aria-controls="pipelineInspector" tabindex="0" data-stage="0">
                   <span class="step-num mono">01</span>
                   <span class="step-name">GitOps Trigger</span>
                   <span class="step-tool mono">GitLab CI/CD</span>
                   <span class="step-time mono">0 – 15 s</span>
                 </button>
               </li>
-              <li class="pipeline-step-item">
-                <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-stage="1">
+              <li class="pipeline-step-item" role="presentation">
+                <button type="button" class="pipeline-step" id="stageTab1" role="tab" aria-selected="false" aria-controls="pipelineInspector" tabindex="-1" data-stage="1">
                   <span class="step-num mono">02</span>
                   <span class="step-name">IaC Provisioning</span>
                   <span class="step-tool mono">OpenTofu · Proxmox</span>
                   <span class="step-time mono">15 – 55 s</span>
                 </button>
               </li>
-              <li class="pipeline-step-item">
-                <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-stage="2">
+              <li class="pipeline-step-item" role="presentation">
+                <button type="button" class="pipeline-step" id="stageTab2" role="tab" aria-selected="false" aria-controls="pipelineInspector" tabindex="-1" data-stage="2">
                   <span class="step-num mono">03</span>
                   <span class="step-name">Golden Image</span>
                   <span class="step-tool mono">Sysprep Template</span>
                   <span class="step-time mono">55 – 90 s</span>
                 </button>
               </li>
-              <li class="pipeline-step-item">
-                <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-stage="3">
+              <li class="pipeline-step-item" role="presentation">
+                <button type="button" class="pipeline-step" id="stageTab3" role="tab" aria-selected="false" aria-controls="pipelineInspector" tabindex="-1" data-stage="3">
                   <span class="step-num mono">04</span>
                   <span class="step-name">Zero-Touch Init</span>
                   <span class="step-tool mono">Cloudbase-Init</span>
                   <span class="step-time mono">90 – 125 s</span>
                 </button>
               </li>
-              <li class="pipeline-step-item">
-                <button type="button" class="pipeline-step" role="tab" aria-selected="false" data-stage="4">
+              <li class="pipeline-step-item" role="presentation">
+                <button type="button" class="pipeline-step" id="stageTab4" role="tab" aria-selected="false" aria-controls="pipelineInspector" tabindex="-1" data-stage="4">
                   <span class="step-num mono">05</span>
                   <span class="step-name">Domain Join &amp; Live</span>
                   <span class="step-tool mono">PowerShell · AD</span>
@@ -404,7 +413,7 @@
           </div>
 
           <!-- Phasen-Detail-Inspector -->
-          <div class="pipeline-inspector" id="pipelineInspector" aria-live="polite">
+          <div class="pipeline-inspector" id="pipelineInspector" role="tabpanel" aria-labelledby="stageTab0">
             <div class="inspector-main">
               <div class="inspector-meta">
                 <span class="inspector-phase mono" id="inspectorPhase">PHASE 01 / 05</span>
@@ -427,14 +436,98 @@
           </div>
         </div>
 
-        <!-- Visuelle Übersicht, Details & Downloads -->
+        <!-- Visuelle Architektur-Übersicht (Vektor-SVG), Details & Aktionen -->
         <div class="flagship-details-grid reveal">
           <div class="flagship-media-col">
-            <button type="button" class="flagship-cover-btn" data-open-modal="architectureModal" aria-label="Architekturdiagramm und Projekt-Timeline vergrößert ansehen">
-              <img src="images/infpic/Abschlussprojekt-cover.png" alt="Automatisierte Bereitstellungspipeline für Windows-Server – Übersichtsgrafik" class="flagship-cover-img" decoding="async" />
+            <button type="button" class="flagship-cover-btn" data-open-modal="architectureModal" aria-label="Technisches Architekturdiagramm und 40h-Projekt-Timeline vergrößert öffnen">
+              <!-- Gestochen scharfes, wasserzeichenfreies Architektur-Vektordiagramm -->
+              <svg class="arch-svg arch-svg--preview" viewBox="0 0 800 440" role="img" aria-label="Übersichtsdiagramm: Automatisierte IaC-Bereitstellungspipeline von GitLab CI/CD über OpenTofu und Proxmox VE bis zum Windows Server mit Active Directory">
+                <defs>
+                  <pattern id="bpGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+                    <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--border)" stroke-width="0.7" />
+                  </pattern>
+                  <marker id="arrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--accent)" />
+                  </marker>
+                  <marker id="arrowStatus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--status)" />
+                  </marker>
+                </defs>
+
+                <rect width="800" height="440" fill="var(--bg-elevated)" />
+                <rect width="800" height="440" fill="url(#bpGrid)" opacity="0.7" />
+
+                <!-- Kopfzeile Blueprint -->
+                <text x="28" y="34" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" letter-spacing="1.2">ARCHITEKTUR-ÜBERSICHT // ZERO-TOUCH WINDOWS SERVER PIPELINE</text>
+                <rect x="652" y="18" width="120" height="24" rx="12" fill="var(--status-soft)" stroke="var(--status-border)" />
+                <text x="712" y="34" text-anchor="middle" fill="var(--status)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">145 s · GitOps</text>
+
+                <!-- Node 1: GitLab CI/CD -->
+                <rect x="28" y="72" width="196" height="106" rx="14" fill="var(--surface-solid)" stroke="var(--accent-border)" stroke-width="1.5" />
+                <text x="46" y="98" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">01 · ORCHESTRIERUNG</text>
+                <text x="46" y="122" fill="var(--text)" font-family="Sora, sans-serif" font-size="16" font-weight="700">GitLab CI/CD</text>
+                <text x="46" y="143" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="12">Versionskontrollierter</text>
+                <text x="46" y="160" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="12">Code-Push &amp; Gate-Freigabe</text>
+
+                <!-- Pfeil 1 -> 2 -->
+                <line x1="224" y1="125" x2="294" y2="125" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrowAccent)" />
+                <text x="259" y="114" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10">HTTPS API</text>
+
+                <!-- Node 2: OpenTofu -->
+                <rect x="302" y="72" width="196" height="106" rx="14" fill="var(--surface-solid)" stroke="var(--accent-border)" stroke-width="1.5" />
+                <text x="320" y="98" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">02 · IAC ENGINE</text>
+                <text x="320" y="122" fill="var(--text)" font-family="Sora, sans-serif" font-size="16" font-weight="700">OpenTofu</text>
+                <text x="320" y="143" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="12">Deklarative State-Steuerung</text>
+                <text x="320" y="160" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11">bpg/proxmox Provider</text>
+
+                <!-- Pfeil 2 -> 3 -->
+                <line x1="498" y1="125" x2="568" y2="125" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrowAccent)" />
+                <text x="533" y="114" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10">Clone + ISO</text>
+
+                <!-- Node 3: Proxmox VE -->
+                <rect x="576" y="72" width="196" height="106" rx="14" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="1.5" />
+                <text x="594" y="98" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">03 · HYPERVISOR</text>
+                <text x="594" y="122" fill="var(--text)" font-family="Sora, sans-serif" font-size="16" font-weight="700">Proxmox VE</text>
+                <text x="594" y="143" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="12">Golden Image (Sysprep)</text>
+                <text x="594" y="160" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="12">+ Cloudbase-Init Medium</text>
+
+                <!-- Isoliertes VLAN Container unten -->
+                <rect x="28" y="226" width="744" height="148" rx="16" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1.2" stroke-dasharray="6 5" />
+                <text x="48" y="250" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">ISOLIERTES DEDIZIERTES VLAN · NETZWERKSEGMENTIERUNG</text>
+
+                <!-- Pfeil 3 -> 4 (herunter ins VLAN) -->
+                <path d="M 674 178 L 674 202 L 154 202 L 154 264" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arrowAccent)" />
+
+                <!-- Node 4: Cloudbase-Init -->
+                <rect x="48" y="272" width="214" height="84" rx="12" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="1.2" />
+                <text x="66" y="295" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">04 · BOOTSTRAPPING</text>
+                <text x="66" y="317" fill="var(--text)" font-family="Sora, sans-serif" font-size="14.5" font-weight="700">Cloudbase-Init</text>
+                <text x="66" y="338" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">Hostname · Netzwerk · Skripte</text>
+
+                <!-- Pfeil 4 -> 5 -->
+                <line x1="262" y1="314" x2="318" y2="314" stroke="var(--status)" stroke-width="2" marker-end="url(#arrowStatus)" />
+
+                <!-- Node 5: PowerShell AD-Join -->
+                <rect x="326" y="272" width="204" height="84" rx="12" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="1.2" />
+                <text x="344" y="295" fill="var(--status)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">05 · AUTOMATISIERUNG</text>
+                <text x="344" y="317" fill="var(--text)" font-family="Sora, sans-serif" font-size="14.5" font-weight="700">PowerShell AD-Join</text>
+                <text x="344" y="338" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">Automatischer Domänenbeitritt</text>
+
+                <!-- Pfeil 5 -> 6 -->
+                <line x1="530" y1="314" x2="578" y2="314" stroke="var(--status)" stroke-width="2" marker-end="url(#arrowStatus)" />
+
+                <!-- Node 6: Ready Windows Server -->
+                <rect x="586" y="272" width="166" height="84" rx="12" fill="var(--status-soft)" stroke="var(--status-border)" stroke-width="1.5" />
+                <text x="604" y="295" fill="var(--status)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">PRODUCTION READY</text>
+                <text x="604" y="317" fill="var(--text)" font-family="Sora, sans-serif" font-size="14.5" font-weight="700">Windows Server</text>
+                <text x="604" y="338" fill="var(--status)" font-family="JetBrains Mono, monospace" font-size="11.5">✓ Live nach 145 s</text>
+
+                <!-- Fußzeile -->
+                <text x="28" y="410" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10.5">Rollback: &lt; 2 Min. · Break-Even: 15 Server</text>
+              </svg>
               <span class="flagship-cover-overlay">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                <span>Architektur &amp; Timeline öffnen</span>
+                <span>Detail-Architektur &amp; 40h-Timeline öffnen</span>
               </span>
             </button>
 
@@ -448,7 +541,7 @@
             <div class="flagship-list-block">
               <h3 class="mini-heading">Architektur &amp; Umsetzung</h3>
               <ul class="clean-list">
-                <li>Proxmox VE als Virtualisierungsplattform, netzwerkseitig isoliert über dediziertes VLAN</li>
+                <li>Proxmox VE als Virtualisierungsplattform, netzwerkseitig isoliert über ein dediziertes VLAN</li>
                 <li>Golden Image via Sysprep, Zero-Touch-Bootstrapping mit Cloudbase-Init</li>
                 <li>Deklarative Infrastruktur mit OpenTofu/Terraform (<code>bpg/proxmox</code>-Provider)</li>
                 <li>GitLab CI/CD-Pipeline mit versionskontrollierten Skripten (GitOps)</li>
@@ -472,17 +565,16 @@
             <div class="flagship-actions">
               <button type="button" class="btn btn-primary" data-open-modal="architectureModal">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                <span>Architektur &amp; Timeline</span>
+                <span>Architektur &amp; 40h-Timeline</span>
               </button>
-              <button type="button" class="btn btn-secondary" data-open-modal="pdfModal">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                <span>Projektdokumentation (PDF)</span>
-              </button>
-              <a href="assets/abschlussprojekt/Praesentation.pptx" download class="btn btn-ghost">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                <span>Präsentation (.pptx)</span>
+              <a href="#contact" class="btn btn-secondary" data-prefill-contact="Guten Tag Herr Bertz, ich interessiere mich für die anonymisierte IHK-Projektdokumentation und Präsentation Ihres Abschlussprojekts.">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <span>Anonymisierte Doku auf Anfrage</span>
               </a>
             </div>
+            <p class="flagship-privacy-note">
+              Aus Vertraulichkeitsgründen gegenüber dem Praktikumsbetrieb werden vollständige Projektdokumentation &amp; Präsentation ausschließlich anonymisiert im direkten Bewerbungsgespräch oder auf Anfrage bereitgestellt.
+            </p>
           </div>
         </div>
       </div>
@@ -510,14 +602,14 @@
           </div>
         </div>
 
-        <div class="projects-grid reveal" id="projectsGrid">
+        <div class="projects-grid reveal" id="projectsGrid" data-active-filter="all">
           <!-- 1. Active Directory -->
           <article class="project-card" data-category="infra" data-project-id="active-directory">
             <div class="project-thumb-wrap">
               <img src="images/infpic/ad.png" alt="Active Directory Infrastruktur" class="project-thumb" decoding="async" />
-              <span class="project-cat mono">Infrastruktur</span>
             </div>
             <div class="project-body">
+              <span class="project-cat-inline mono">Infrastruktur</span>
               <h3 class="project-title">Zentrale Benutzer- &amp; Rechteverwaltung mit Active Directory</h3>
               <p class="project-excerpt">Domänencontroller unter Windows Server 2022 mit strukturierter OU-Architektur, GPOs und automatisierter Ressourcen-Zuweisung.</p>
               <div class="project-tags">
@@ -537,10 +629,10 @@
           <!-- 2. DMZ-Netzwerk -->
           <article class="project-card" data-category="network" data-project-id="dmz-netzwerk">
             <div class="project-thumb-wrap">
-              <img src="images/infpic/DMZ.png" alt="DMZ-Netzwerk Topologie" class="project-thumb" decoding="async" />
-              <span class="project-cat mono">Netzwerk</span>
+              <img src="images/infpic/dmz-topology.svg" alt="DMZ-Netzwerk Topologie (Intern, DMZ, Extern)" class="project-thumb" decoding="async" />
             </div>
             <div class="project-body">
+              <span class="project-cat-inline mono">Netzwerk</span>
               <h3 class="project-title">DMZ-Netzwerk mit Cisco Packet Tracer</h3>
               <p class="project-excerpt">Drei-Zonen-Segmentierung (Intern, DMZ, Extern) mit Edge-/Internal-Routern, Layer-3-Switch, ACLs und Subnetting.</p>
               <div class="project-tags">
@@ -561,9 +653,9 @@
           <article class="project-card" data-category="network" data-project-id="vlan-segmentierung">
             <div class="project-thumb-wrap">
               <img src="images/infpic/vlan.png" alt="VLAN-Segmentierung" class="project-thumb" decoding="async" />
-              <span class="project-cat mono">Netzwerk</span>
             </div>
             <div class="project-body">
+              <span class="project-cat-inline mono">Netzwerk</span>
               <h3 class="project-title">VLAN-Segmentierung &amp; Layer-3-Routing</h3>
               <p class="project-excerpt">Abteilungsbezogenes VLAN-Konzept mit Trunk-/Access-Ports, Inter-VLAN-Routing und zonenspezifischen Sicherheitsrichtlinien.</p>
               <div class="project-tags">
@@ -584,9 +676,9 @@
           <article class="project-card" data-category="infra" data-project-id="windows-deployment">
             <div class="project-thumb-wrap">
               <img src="images/infpic/wds.png" alt="Windows Deployment Services" class="project-thumb" decoding="async" />
-              <span class="project-cat mono">Infrastruktur</span>
             </div>
             <div class="project-body">
+              <span class="project-cat-inline mono">Infrastruktur</span>
               <h3 class="project-title">Automatisierte Windows-Installation via PXE &amp; WDS</h3>
               <p class="project-excerpt">WDS-Server für automatisierte Betriebssystem-Rollouts über PXE-Boot, angepasste Bootimages und Antwortdateien.</p>
               <div class="project-tags">
@@ -607,9 +699,9 @@
           <article class="project-card" data-category="infra" data-project-id="hyperv-virtualisierung">
             <div class="project-thumb-wrap">
               <img src="images/infpic/hyper-v-1.webp" alt="Hyper-V Virtualisierung" class="project-thumb" decoding="async" />
-              <span class="project-cat mono">Infrastruktur</span>
             </div>
             <div class="project-body">
+              <span class="project-cat-inline mono">Infrastruktur</span>
               <h3 class="project-title">Servervirtualisierung mit Hyper-V &amp; VHDX-Snapshots</h3>
               <p class="project-excerpt">Aufbau eines Hyper-V-Hosts inklusive virtueller Netzwerke, VM-Lifecycle, VHDX-Snapshots und Performance-Tuning.</p>
               <div class="project-tags">
@@ -629,10 +721,10 @@
           <!-- 6. PowerShell Automation -->
           <article class="project-card" data-category="automation" data-project-id="powershell-automation">
             <div class="project-thumb-wrap">
-              <img src="images/infpic/New_AD_Users_w_PS_5.png" alt="PowerShell Automation Skripte" class="project-thumb" decoding="async" />
-              <span class="project-cat mono">Automatisierung</span>
+              <img src="images/infpic/powershell-ad-automation.svg" alt="PowerShell-Skript zur CSV-basierten AD-Benutzeranlage" class="project-thumb" decoding="async" />
             </div>
             <div class="project-body">
+              <span class="project-cat-inline mono">Automatisierung</span>
               <h3 class="project-title">Automatisierung von Benutzeranlagen mit PowerShell</h3>
               <p class="project-excerpt">CSV-basierte Massenverarbeitung für AD-Konten, automatische Homeverzeichnisse, Gruppenmitgliedschaften und Passwort-Policies.</p>
               <div class="project-tags">
@@ -649,19 +741,20 @@
             </div>
           </article>
 
-          <!-- 7. Portfolio Website -->
-          <article class="project-card" data-category="automation" data-project-id="portfolio-website">
+          <!-- 7. Portfolio Website (breiter Abschluss im 3er-Grid bei 'Alle') -->
+          <article class="project-card project-card--featured-wide" data-category="automation" data-project-id="portfolio-website">
             <div class="project-thumb-wrap">
-              <img src="images/infpic/website.png" alt="Portfolio Website" class="project-thumb" decoding="async" />
-              <span class="project-cat mono">Web</span>
+              <img src="images/infpic/website.png?v=3" alt="Aktuelle Portfolio-Website von Moritz Bertz" class="project-thumb" decoding="async" />
             </div>
             <div class="project-body">
+              <span class="project-cat-inline mono">Web &amp; Eigenentwicklung</span>
               <h3 class="project-title">Portfolio Website (GitHub Pages)</h3>
-              <p class="project-excerpt">Responsive, ohne Frameworks entwickelte Bewerbungs-Website mit Dark/Light Mode, interaktiven Komponenten und eigenem Designsystem.</p>
+              <p class="project-excerpt">Responsive, ohne Frameworks entwickelte Bewerbungs-Website mit eigenem Designsystem, Dark/Light Mode, interaktiver 3D-Visitenkarte und 5-Phasen-IaC-Pipeline-Simulator.</p>
               <div class="project-tags">
-                <span class="tech-chip">HTML5 &amp; CSS3</span>
+                <span class="tech-chip">Semantic HTML5</span>
+                <span class="tech-chip">Modern CSS3</span>
                 <span class="tech-chip">Vanilla JS</span>
-                <span class="tech-chip">Responsive UI</span>
+                <span class="tech-chip">GitHub Pages</span>
               </div>
               <div class="project-footer">
                 <button type="button" class="project-link" data-open-project="portfolio-website">
@@ -676,7 +769,7 @@
     </section>
 
     <!-- ============================================================
-         KOMPETENZEN — 4 Themen-Cluster statt willkürlicher Prozentbalken
+         KOMPETENZEN — 4 ausbalancierte Themen-Cluster auf einheitlichem Deutsch
          ============================================================ -->
     <section id="skills" class="section">
       <div class="container">
@@ -685,14 +778,14 @@
             <span class="eyebrow mono">03 // KOMPETENZEN</span>
             <h2 class="section-title">Technisches Profil &amp; Stärken</h2>
             <p class="section-subtitle">
-              Gegliedert nach Praxis-Tiefe statt abstrakter Prozentzahlen – klicke auf einen Bereich, um alle konkreten Themen einzusehen.
+              Gegliedert nach Praxis-Tiefe statt abstrakter Prozentzahlen – wählen Sie einen Bereich, um alle konkreten Themen einzusehen.
             </p>
           </div>
           <button type="button" class="btn btn-sm btn-ghost" id="toggleAllSkillsBtn" aria-expanded="false">Alle Details öffnen</button>
         </div>
 
         <div class="skills-clusters reveal">
-          <!-- Cluster 1: Infrastruktur, Automatisierung & Cloud -->
+          <!-- Cluster 1: Infrastruktur, Automatisierung & Active Directory -->
           <div class="skill-cluster">
             <div class="cluster-head">
               <div class="cluster-icon" aria-hidden="true">
@@ -728,6 +821,27 @@
 
               <div class="skill-item">
                 <button type="button" class="skill-trigger" aria-expanded="false">
+                  <span class="skill-name">Windows Server &amp; Active Directory</span>
+                  <span class="skill-right">
+                    <span class="level-badge level-badge--core">Schwerpunkt</span>
+                    <svg class="skill-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </span>
+                </button>
+                <div class="skill-panel">
+                  <div class="skill-panel-inner">
+                    <ul class="skill-tags">
+                      <li>Windows Server 2022/2025</li>
+                      <li>Active Directory &amp; OU-Strukturen</li>
+                      <li>Gruppenrichtlinien (GPOs / GPMC)</li>
+                      <li>Automatisierte Benutzeranlage per PowerShell</li>
+                      <li>PXE/WDS &amp; Golden Images (Sysprep)</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="skill-item">
+                <button type="button" class="skill-trigger" aria-expanded="false">
                   <span class="skill-name">Netzwerktechnik</span>
                   <span class="skill-right">
                     <span class="level-badge level-badge--core">Schwerpunkt</span>
@@ -739,9 +853,9 @@
                     <ul class="skill-tags">
                       <li>TCP/IP &amp; OSI-Modell</li>
                       <li>VLAN-Konfiguration (Cisco / pfSense / OPNsense)</li>
-                      <li>Router &amp; Switch Setup</li>
+                      <li>Router-, Switch- &amp; DMZ-Setup (ACLs)</li>
                       <li>Monitoring &amp; Analyse (PRTG, Wireshark, Syslog)</li>
-                      <li>Network Troubleshooting</li>
+                      <li>Systematische Netzwerk-Fehleranalyse</li>
                     </ul>
                   </div>
                 </div>
@@ -749,7 +863,7 @@
 
               <div class="skill-item">
                 <button type="button" class="skill-trigger" aria-expanded="false">
-                  <span class="skill-name">Cloud &amp; Virtualisierung</span>
+                  <span class="skill-name">Virtualisierung &amp; Container</span>
                   <span class="skill-right">
                     <span class="level-badge level-badge--core">Schwerpunkt</span>
                     <svg class="skill-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -758,18 +872,33 @@
                 <div class="skill-panel">
                   <div class="skill-panel-inner">
                     <ul class="skill-tags">
-                      <li>Proxmox VE, Hyper-V, VMware</li>
-                      <li>Windows Server 2022/2025</li>
-                      <li>Golden Images &amp; Template-Verwaltung (Sysprep)</li>
-                      <li>Docker</li>
+                      <li>Proxmox VE, Hyper-V &amp; VMware</li>
+                      <li>Template-Verwaltung &amp; VHDX-Snapshots</li>
+                      <li>Docker-Containerisierung</li>
+                      <li>On-Premises-Infrastruktur &amp; NAS-Anbindung</li>
                     </ul>
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
 
-              <div class="skill-item">
-                <button type="button" class="skill-trigger" aria-expanded="false">
-                  <span class="skill-name">Linux</span>
+          <!-- Cluster 2: Betriebssysteme, Hardware & Datensicherheit -->
+          <div class="skill-cluster">
+            <div class="cluster-head">
+              <div class="cluster-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+              </div>
+              <div>
+                <h3 class="cluster-title">Linux, Hardware &amp; Datensicherheit</h3>
+                <p class="cluster-sub">Hands-on Systembetrieb, Rollout &amp; Wartung</p>
+              </div>
+            </div>
+
+            <div class="skill-list">
+              <div class="skill-item open">
+                <button type="button" class="skill-trigger" aria-expanded="true">
+                  <span class="skill-name">Linux-Administration</span>
                   <span class="skill-right">
                     <span class="level-badge level-badge--solid">Praxis-erprobt</span>
                     <svg class="skill-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -778,31 +907,16 @@
                 <div class="skill-panel">
                   <div class="skill-panel-inner">
                     <ul class="skill-tags">
-                      <li>System Administration</li>
-                      <li>Shell Scripting</li>
-                      <li>Package Management</li>
-                      <li>User Management</li>
-                      <li>Network Configuration</li>
+                      <li>Systemadministration &amp; Dienste</li>
+                      <li>Bash / Shell-Skripting</li>
+                      <li>Paket- &amp; Update-Verwaltung</li>
+                      <li>Benutzer- &amp; Rechteverwaltung</li>
+                      <li>Netzwerkkonfiguration</li>
                     </ul>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <!-- Cluster 2: Hardware, Support & Datenrettung -->
-          <div class="skill-cluster">
-            <div class="cluster-head">
-              <div class="cluster-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
-              </div>
-              <div>
-                <h3 class="cluster-title">Hardware, Diagnose &amp; Datenrettung</h3>
-                <p class="cluster-sub">Hands-on Systembetrieb &amp; Wartung</p>
-              </div>
-            </div>
-
-            <div class="skill-list">
               <div class="skill-item">
                 <button type="button" class="skill-trigger" aria-expanded="false">
                   <span class="skill-name">Diagnose &amp; Reparatur</span>
@@ -814,11 +928,11 @@
                 <div class="skill-panel">
                   <div class="skill-panel-inner">
                     <ul class="skill-tags">
-                      <li>Component Testing</li>
-                      <li>System Assembly</li>
-                      <li>Hardware Upgrades</li>
-                      <li>Performance Optimization</li>
-                      <li>Diagnostic Tools</li>
+                      <li>Komponententests &amp; Fehlerdiagnose</li>
+                      <li>Systemaufbau &amp; Client-Rollouts</li>
+                      <li>Hardware-Upgrades</li>
+                      <li>Performance-Optimierung</li>
+                      <li>Diagnose-Werkzeuge</li>
                     </ul>
                   </div>
                 </div>
@@ -826,7 +940,7 @@
 
               <div class="skill-item">
                 <button type="button" class="skill-trigger" aria-expanded="false">
-                  <span class="skill-name">Datenrettung</span>
+                  <span class="skill-name">Backup &amp; Datenrettung</span>
                   <span class="skill-right">
                     <span class="level-badge level-badge--solid">Praxis-erprobt</span>
                     <svg class="skill-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -835,11 +949,10 @@
                 <div class="skill-panel">
                   <div class="skill-panel-inner">
                     <ul class="skill-tags">
-                      <li>File Recovery</li>
-                      <li>Partition Recovery</li>
-                      <li>Data Backup Solutions</li>
-                      <li>Recovery Software</li>
-                      <li>Data Security</li>
+                      <li>Backup-Konzepte &amp; NAS-Storage</li>
+                      <li>Datei- &amp; Partitionswiederherstellung</li>
+                      <li>Recovery-Werkzeuge</li>
+                      <li>Datensicherheit &amp; Integritätsprüfung</li>
                     </ul>
                   </div>
                 </div>
@@ -864,18 +977,18 @@
                 <button type="button" class="skill-trigger" aria-expanded="false">
                   <span class="skill-name">HTML &amp; CSS</span>
                   <span class="skill-right">
-                    <span class="level-badge level-badge--core">Schwerpunkt</span>
+                    <span class="level-badge level-badge--solid">Praxis-erprobt</span>
                     <svg class="skill-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
                   </span>
                 </button>
                 <div class="skill-panel">
                   <div class="skill-panel-inner">
                     <ul class="skill-tags">
-                      <li>Responsive Web Design</li>
+                      <li>Responsives Webdesign</li>
                       <li>CSS Grid &amp; Flexbox</li>
-                      <li>CSS Animations &amp; Transitions</li>
-                      <li>Semantic HTML5</li>
-                      <li>Cross-browser Compatibility</li>
+                      <li>Animationen &amp; Übergänge</li>
+                      <li>Semantisches HTML5</li>
+                      <li>Browser-Kompatibilität</li>
                     </ul>
                   </div>
                 </div>
@@ -892,11 +1005,11 @@
                 <div class="skill-panel">
                   <div class="skill-panel-inner">
                     <ul class="skill-tags">
-                      <li>WordPress Development</li>
-                      <li>Database Integration</li>
-                      <li>Form Processing</li>
-                      <li>Basic Security Practices</li>
-                      <li>Template Systems</li>
+                      <li>WordPress-Entwicklung</li>
+                      <li>Datenbankanbindung</li>
+                      <li>Formularverarbeitung</li>
+                      <li>Sicherheitsgrundlagen</li>
+                      <li>Template-Systeme</li>
                     </ul>
                   </div>
                 </div>
@@ -913,11 +1026,11 @@
                 <div class="skill-panel">
                   <div class="skill-panel-inner">
                     <ul class="skill-tags">
-                      <li>DOM Manipulation</li>
-                      <li>Event Handling</li>
-                      <li>ES6+ Features</li>
-                      <li>Async Programming</li>
-                      <li>Basic API Integration</li>
+                      <li>DOM-Manipulation</li>
+                      <li>Event-Handling</li>
+                      <li>ES6+-Grundlagen</li>
+                      <li>Asynchrone Anfragen (Fetch)</li>
+                      <li>Einfache API-Integration</li>
                     </ul>
                   </div>
                 </div>
@@ -934,11 +1047,10 @@
                 <div class="skill-panel">
                   <div class="skill-panel-inner">
                     <ul class="skill-tags">
-                      <li>Image Retouching</li>
-                      <li>Layer Management</li>
-                      <li>Color Correction</li>
-                      <li>Basic Design</li>
-                      <li>Photo Manipulation</li>
+                      <li>Bildretusche &amp; Zuschnitt</li>
+                      <li>Ebenenverwaltung</li>
+                      <li>Farbkorrektur</li>
+                      <li>Grafische Grundlagen</li>
                     </ul>
                   </div>
                 </div>
@@ -961,7 +1073,7 @@
             <div class="skill-list">
               <div class="skill-item">
                 <button type="button" class="skill-trigger" aria-expanded="false">
-                  <span class="skill-name">Kundenkommunikation</span>
+                  <span class="skill-name">Kundenkommunikation &amp; Support</span>
                   <span class="skill-right">
                     <span class="level-badge level-badge--core">Schwerpunkt</span>
                     <svg class="skill-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -970,11 +1082,11 @@
                 <div class="skill-panel">
                   <div class="skill-panel-inner">
                     <ul class="skill-tags">
-                      <li>Technical Support</li>
-                      <li>Problem Resolution</li>
-                      <li>Documentation</li>
-                      <li>Training &amp; Guidance</li>
-                      <li>Customer Service</li>
+                      <li>1st-/2nd-Level-Support</li>
+                      <li>Strukturierte Problemlösung</li>
+                      <li>Technische Dokumentation</li>
+                      <li>Anwender-Einweisung &amp; Beratung</li>
+                      <li>Serviceorientierte Kommunikation</li>
                     </ul>
                   </div>
                 </div>
@@ -984,18 +1096,17 @@
                 <button type="button" class="skill-trigger" aria-expanded="false">
                   <span class="skill-name">Englisch</span>
                   <span class="skill-right">
-                    <span class="level-badge level-badge--fluent">Verhandlungssicher</span>
+                    <span class="level-badge level-badge--fluent">Fließend (C1)</span>
                     <svg class="skill-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
                   </span>
                 </button>
                 <div class="skill-panel">
                   <div class="skill-panel-inner">
                     <ul class="skill-tags">
-                      <li>Technical Documentation</li>
-                      <li>International Communication</li>
-                      <li>Business Negotiations</li>
-                      <li>Project Management</li>
-                      <li>Cross-cultural Collaboration</li>
+                      <li>Technische Dokumentation</li>
+                      <li>Internationale Kommunikation</li>
+                      <li>Abstimmung im Projektkontext</li>
+                      <li>Zusammenarbeit in englischsprachigen Teams</li>
                     </ul>
                   </div>
                 </div>
@@ -1007,7 +1118,7 @@
     </section>
 
     <!-- ============================================================
-         WERDEGANG — Berufserfahrung (6) & Bildung (4)
+         WERDEGANG — Berufserfahrung (5) & Bildung (4), ohne Doppelung
          ============================================================ -->
     <section id="experience" class="section">
       <div class="container">
@@ -1022,7 +1133,7 @@
 
           <div class="filter-bar" role="group" aria-label="Werdegang filtern">
             <button type="button" class="filter-btn active" data-career-view="both" aria-pressed="true">Komplett</button>
-            <button type="button" class="filter-btn" data-career-view="work" aria-pressed="false">Berufserfahrung <span class="filter-count mono">6</span></button>
+            <button type="button" class="filter-btn" data-career-view="work" aria-pressed="false">Berufserfahrung <span class="filter-count mono">5</span></button>
             <button type="button" class="filter-btn" data-career-view="edu" aria-pressed="false">Bildung <span class="filter-count mono">4</span></button>
           </div>
         </div>
@@ -1041,7 +1152,7 @@
                 <div class="timeline-card">
                   <div class="timeline-meta">
                     <span class="timeline-period mono">02/2026 – 07/2026</span>
-                    <span class="timeline-gain">Active-Directory-Support Skills</span>
+                    <span class="timeline-gain">Enterprise-Support &amp; IaC</span>
                   </div>
                   <h4 class="timeline-title">Praktikum (IHK-Umschulung)</h4>
                   <p class="timeline-org">WIIT AG · Limburgerhof</p>
@@ -1061,7 +1172,7 @@
                 <div class="timeline-card">
                   <div class="timeline-meta">
                     <span class="timeline-period mono">10/2025 – 01/2026</span>
-                    <span class="timeline-gain">Hardware-Rollout &amp; NAS-Skills</span>
+                    <span class="timeline-gain">Rollout &amp; On-Premises</span>
                   </div>
                   <h4 class="timeline-title">Praktikum (IHK-Umschulung)</h4>
                   <p class="timeline-org">Mindnet · Speyer</p>
@@ -1077,38 +1188,17 @@
                 </div>
               </li>
 
-              <li class="timeline-item timeline-item--highlight">
-                <div class="timeline-marker" aria-hidden="true"></div>
-                <div class="timeline-card">
-                  <div class="timeline-meta">
-                    <span class="timeline-period mono">07/2024 – 07/2026</span>
-                    <span class="timeline-gain">IHK-Abschluss bestanden</span>
-                  </div>
-                  <h4 class="timeline-title">Umschulung zum Fachinformatiker Systemintegration</h4>
-                  <p class="timeline-org">GFN · Mannheim</p>
-                  <p class="timeline-desc">
-                    Netzwerkadministration, IT-Sicherheit, Azure, Linux u.v.m. Am 07.07.2026 erfolgreich abgeschlossen (IHK-Abschluss bestanden).
-                  </p>
-                  <div class="timeline-tags">
-                    <span class="tech-chip">Netzwerktechnik</span>
-                    <span class="tech-chip">IT-Sicherheit</span>
-                    <span class="tech-chip">Azure</span>
-                    <span class="tech-chip">Linux</span>
-                  </div>
-                </div>
-              </li>
-
               <li class="timeline-item">
                 <div class="timeline-marker" aria-hidden="true"></div>
                 <div class="timeline-card">
                   <div class="timeline-meta">
                     <span class="timeline-period mono">2022 – 2023</span>
-                    <span class="timeline-gain">Hardware-Diagnose-Skills</span>
+                    <span class="timeline-gain">Hardware-Diagnose</span>
                   </div>
                   <h4 class="timeline-title">EDV-Kleingeräte-Reparateur</h4>
                   <p class="timeline-org">Express Handy Reparatur · Ludwigshafen</p>
                   <p class="timeline-desc">
-                    Reparaturen, Kundenberatung, Inventarverwaltung, IT-Service für Kleingeräte.
+                    Fehlerdiagnose, Reparaturen, Kundenberatung, Inventarverwaltung und IT-Service für Kleingeräte.
                   </p>
                   <div class="timeline-tags">
                     <span class="tech-chip">Reparatur</span>
@@ -1123,11 +1213,13 @@
                 <div class="timeline-card">
                   <div class="timeline-meta">
                     <span class="timeline-period mono">2022</span>
-                    <span class="timeline-gain">Service-Erfahrung</span>
+                    <span class="timeline-gain">Service &amp; Teamarbeit</span>
                   </div>
                   <h4 class="timeline-title">Servicekraft / Kellner / Barkeeper</h4>
                   <p class="timeline-org">Alex · Ludwigshafen</p>
-                  <p class="timeline-desc">Servicekraft, Kellner und Barkeeper im Alex Ludwigshafen.</p>
+                  <p class="timeline-desc">
+                    Souveräner Kundenumgang, strukturierte Abläufe und enge Teamabstimmung im täglichen Servicebetrieb.
+                  </p>
                   <div class="timeline-tags">
                     <span class="tech-chip">Kundenservice</span>
                     <span class="tech-chip">Teamarbeit</span>
@@ -1144,7 +1236,9 @@
                   </div>
                   <h4 class="timeline-title">Servicekraft / Kellner / Barkeeper</h4>
                   <p class="timeline-org">O'Reilly's Irish Pub</p>
-                  <p class="timeline-desc">Servicekraft, Kellner und Barkeeper im O'Reilly's Irish Pub.</p>
+                  <p class="timeline-desc">
+                    Ruhe, Verlässlichkeit und direkte Kommunikation auch bei hoher Auslastung – eine starke Basis für den technischen Support.
+                  </p>
                   <div class="timeline-tags">
                     <span class="tech-chip">Kundenservice</span>
                     <span class="tech-chip">Belastbarkeit</span>
@@ -1166,14 +1260,20 @@
                 <div class="timeline-marker" aria-hidden="true"></div>
                 <div class="timeline-card">
                   <div class="timeline-meta">
-                    <span class="timeline-period mono">08.07.2024 – 07.07.2026</span>
-                    <span class="timeline-status">Erfolgreich abgeschlossen</span>
+                    <span class="timeline-period mono">07/2024 – 07/2026</span>
+                    <span class="timeline-status">IHK-Abschluss bestanden</span>
                   </div>
                   <h4 class="timeline-title">Umschulung zum Fachinformatiker für Systemintegration (IHK)</h4>
-                  <p class="timeline-org">GFN Standort Mannheim</p>
+                  <p class="timeline-org">GFN · Standort Mannheim</p>
                   <p class="timeline-desc">
-                    Vollständiger IHK-Abschluss im Systemintegrations-Umfeld, Schwerpunkt auf Cloud, Active Directory, PowerShell und Infrastructure as Code (IaC).
+                    Vollständiger IHK-Abschluss am 07.07.2026 im Systemintegrations-Umfeld mit Schwerpunkten auf Netzwerkadministration, IT-Sicherheit, Cloud/Azure, Linux, Active Directory, PowerShell und Infrastructure as Code (IaC).
                   </p>
+                  <div class="timeline-tags">
+                    <span class="tech-chip tech-chip--accent">Netzwerktechnik</span>
+                    <span class="tech-chip">IT-Sicherheit</span>
+                    <span class="tech-chip">Azure</span>
+                    <span class="tech-chip">Linux</span>
+                  </div>
                 </div>
               </li>
 
@@ -1184,7 +1284,7 @@
                     <span class="timeline-period mono">08/2017 – 09/2018</span>
                   </div>
                   <h4 class="timeline-title">Ausbildung zum Game und Multimedia Designer</h4>
-                  <p class="timeline-org">SRH Heidelberg</p>
+                  <p class="timeline-org">SRH · Heidelberg</p>
                   <p class="timeline-desc">
                     Webentwicklung (HTML, CSS, JavaScript), objektorientiertes Programmieren, Design-Ästhetik, Farbenlehre, Level-Design und Teamprojekte.
                   </p>
@@ -1198,7 +1298,7 @@
                     <span class="timeline-period mono">07/2016 – 05/2017</span>
                   </div>
                   <h4 class="timeline-title">Berufsvorbereitende Bildungsmaßnahme (BVB)</h4>
-                  <p class="timeline-org">Wichern Institut Ludwigshafen</p>
+                  <p class="timeline-org">Wichern Institut · Ludwigshafen</p>
                   <p class="timeline-desc">
                     Berufsbezogener Unterricht, M-IT (Mathematik, Informationstechnologie), erste Programmier-Grundlagen und eigenständige Webseiten-Umsetzung (PHP/HTML/CSS).
                   </p>
@@ -1212,9 +1312,9 @@
                     <span class="timeline-period mono">2007</span>
                   </div>
                   <h4 class="timeline-title">Hauptschulabschluss / Qualifizierender Abschluss</h4>
-                  <p class="timeline-org">Geschwister-Scholl-Schule Bensheim</p>
+                  <p class="timeline-org">Geschwister-Scholl-Schule · Bensheim</p>
                   <p class="timeline-desc">
-                    Solide schulische Grundsteinlegung und Kernfächer.
+                    Schulischer Abschluss an der Geschwister-Scholl-Schule in Bensheim.
                   </p>
                 </div>
               </li>
@@ -1225,7 +1325,7 @@
     </section>
 
     <!-- ============================================================
-         KONTAKT — Direkt-Kanäle + Formspree-Formular
+         KONTAKT — Direkt-Kanäle + Formspree-Formular mit Datenschutzhinweis
          ============================================================ -->
     <section id="contact" class="section contact-section">
       <div class="container">
@@ -1234,7 +1334,7 @@
             <span class="eyebrow mono">05 // KONTAKT</span>
             <h2 class="section-title">Lassen Sie uns sprechen.</h2>
             <p class="section-subtitle">
-              Sie suchen einen motivierten Fachinformatiker für Systemintegration mit Praxis in Automatisierung, Active Directory und Netzwerktechnik? Ich freue mich auf den Austausch.
+              Sie suchen einen motivierten Fachinformatiker für Systemintegration mit Praxis in Automatisierung, Active Directory und Netzwerktechnik? Lebenslauf, IHK- und Praktikumszeugnisse (WIIT AG, Mindnet) sende ich Ihnen gern auf Anfrage zu.
             </p>
 
             <div class="contact-cards">
@@ -1274,6 +1374,8 @@
           </div>
 
           <form id="contact-form" class="contact-form" action="https://formspree.io/f/xanoovvn" method="POST">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden aria-hidden="true" />
+
             <div class="form-field">
               <label for="name">Name</label>
               <input type="text" name="name" id="name" placeholder="Ihr Name oder Unternehmen" autocomplete="name" required />
@@ -1294,6 +1396,10 @@
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
             </button>
 
+            <p class="form-privacy-note">
+              Datenschutzhinweis: Das Formular nutzt Formspree (USA) zur Übermittlung Ihrer Nachricht. Alternativ erreichen Sie mich direkt per <a href="mailto:moritzbertz@gmail.com">E-Mail</a>.
+            </p>
+
             <p id="form-msg" class="form-msg" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -1308,6 +1414,7 @@
         <span class="footer-copy">&copy; 2026 Moritz Bertz · Fachinformatiker für Systemintegration</span>
       </div>
       <div class="footer-links">
+        <button type="button" class="footer-print-btn" data-print-page>Als PDF drucken</button>
         <a href="https://github.com/MoritzBertz" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/moritz-bertz-6b0208141/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="mailto:moritzbertz@gmail.com">E-Mail</a>
@@ -1317,14 +1424,17 @@
   </footer>
 
   <!-- ============================================================
-       MODALS — Projekt-Details, Architektur, PDF-Doku & AD-Doku
+       MODALS — Projekt-Details, Architektur/Timeline (SVG) & AD-Doku
        ============================================================ -->
 
   <!-- 1. Dynamisches Projekt-Detail-Modal -->
   <div id="projectDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden>
     <div class="modal-dialog modal-dialog--project">
       <div class="modal-header">
-        <span class="modal-eyebrow mono" id="projectModalCat">PROJEKT</span>
+        <div>
+          <span class="modal-eyebrow mono" id="projectModalCat">PROJEKT</span>
+          <h3 class="modal-title" id="projectModalTitle">Projektdetails</h3>
+        </div>
         <button type="button" class="icon-btn modal-close-btn" data-close-modal aria-label="Dialog schließen">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
         </button>
@@ -1333,13 +1443,13 @@
     </div>
   </div>
 
-  <!-- 2. Architekturdiagramm & Projekt-Timeline (IHK-Abschlussprojekt) -->
+  <!-- 2. Architekturdiagramm & 40h-Projekt-Timeline (saubere technische Vektor-SVGs) -->
   <div id="architectureModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="archModalTitle" hidden>
     <div class="modal-dialog modal-dialog--wide">
       <div class="modal-header">
         <div>
           <span class="modal-eyebrow mono">IHK-ABSCHLUSSPROJEKT · WIIT AG</span>
-          <h3 class="modal-title" id="archModalTitle">Architekturdiagramm &amp; Projekt-Timeline</h3>
+          <h3 class="modal-title" id="archModalTitle">Technisches Architekturdiagramm &amp; 40h-Projekt-Timeline</h3>
         </div>
         <button type="button" class="icon-btn modal-close-btn" data-close-modal aria-label="Dialog schließen">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -1347,45 +1457,152 @@
       </div>
       <div class="modal-body modal-media-stack">
         <figure class="modal-figure">
-          <figcaption class="mono">01 // ARCHITEKTURDIAGRAMM DER IAC-BEREITSTELLUNGSPIPELINE</figcaption>
-          <img src="images/infpic/Architekturdiagramm.png" alt="Architekturdiagramm der IaC-Bereitstellungspipeline" loading="lazy" />
+          <figcaption class="mono">01 // ARCHITEKTURDIAGRAMM DER IAC-BEREITSTELLUNGSPIPELINE (ANONYMISIERT)</figcaption>
+          <svg class="arch-svg arch-svg--modal" viewBox="0 0 920 430" role="img" aria-label="Technisches Architekturdiagramm der Server-Provisionierungs-Pipeline mit manueller Freigabe">
+            <defs>
+              <marker id="mArrowA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--accent)" />
+              </marker>
+              <marker id="mArrowS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--status)" />
+              </marker>
+            </defs>
+            <rect width="920" height="430" rx="12" fill="var(--bg-elevated)" />
+
+            <!-- Spalte 1: Admin -->
+            <rect x="24" y="138" width="134" height="114" rx="12" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="1.4" />
+            <text x="91" y="166" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">TRIGGER</text>
+            <text x="91" y="192" text-anchor="middle" fill="var(--text)" font-family="Sora, sans-serif" font-size="14" font-weight="700">Administrator</text>
+            <text x="91" y="214" text-anchor="middle" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">Git Commit / Push</text>
+            <text x="91" y="232" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10">*.tf / Variablen</text>
+
+            <line x1="158" y1="195" x2="196" y2="195" stroke="var(--accent)" stroke-width="2" marker-end="url(#mArrowA)" />
+
+            <!-- Spalte 2: GitLab CI/CD -->
+            <rect x="204" y="42" width="186" height="132" rx="12" fill="var(--surface-solid)" stroke="var(--accent-border)" stroke-width="1.5" />
+            <text x="222" y="68" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">STAGE 1 · GITOPS</text>
+            <text x="222" y="92" fill="var(--text)" font-family="Sora, sans-serif" font-size="15" font-weight="700">GitLab Repository</text>
+            <text x="222" y="114" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">• OpenTofu-Konfiguration</text>
+            <text x="222" y="132" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">• PowerShell AD-Skripte</text>
+            <text x="222" y="150" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">• Git-Rollback (&lt; 2 Min.)</text>
+
+            <rect x="204" y="206" width="186" height="148" rx="12" fill="var(--surface-solid)" stroke="var(--accent-border)" stroke-width="1.5" />
+            <text x="222" y="232" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">STAGE 2 · ORCHESTRATOR</text>
+            <text x="222" y="256" fill="var(--text)" font-family="Sora, sans-serif" font-size="15" font-weight="700">GitLab CI/CD</text>
+            <text x="222" y="278" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">1. tofu validate &amp; plan</text>
+            <text x="222" y="296" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">2. Manuelle Freigabe (Gate)</text>
+            <text x="222" y="314" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">3. tofu apply (bpg/proxmox)</text>
+            <text x="222" y="336" fill="var(--status)" font-family="JetBrains Mono, monospace" font-size="10.5">✓ Geschützte CI-Variablen</text>
+
+            <line x1="297" y1="174" x2="297" y2="198" stroke="var(--accent)" stroke-width="2" marker-end="url(#mArrowA)" />
+
+            <!-- Pfeile zu Proxmox -->
+            <path d="M 390 250 L 434 250 L 434 114 L 466 114" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#mArrowA)" />
+            <path d="M 390 296 L 466 296" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#mArrowA)" />
+
+            <!-- Spalte 3: Proxmox VE Host -->
+            <rect x="474" y="34" width="422" height="362" rx="16" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1.4" stroke-dasharray="6 5" />
+            <text x="494" y="60" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">PROXMOX VE HOST · ISOLIERTES DEDIZIERTES VLAN</text>
+
+            <!-- Box 3a: Template Clone -->
+            <rect x="494" y="78" width="184" height="104" rx="12" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="1.2" />
+            <text x="510" y="102" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">1. API-KLON</text>
+            <text x="510" y="124" fill="var(--text)" font-family="Sora, sans-serif" font-size="14" font-weight="700">Golden Image</text>
+            <text x="510" y="144" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">Sysprep Master-Template</text>
+            <text x="510" y="162" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">Windows Server 2022/2025</text>
+
+            <!-- Box 3b: Cloud-Init ISO -->
+            <rect x="494" y="216" width="184" height="104" rx="12" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="1.2" />
+            <text x="510" y="240" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">2. KONFIG-MEDIUM</text>
+            <text x="510" y="262" fill="var(--text)" font-family="Sora, sans-serif" font-size="14" font-weight="700">Cloudbase-Init ISO</text>
+            <text x="510" y="282" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">Hostname, Netzwerk, DNS</text>
+            <text x="510" y="300" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">&amp; First-Boot-Skripte</text>
+
+            <!-- Pfeile zusammen auf fertige VM -->
+            <path d="M 678 130 L 704 130 L 704 190 L 718 190" fill="none" stroke="var(--status)" stroke-width="2" marker-end="url(#mArrowS)" />
+            <path d="M 678 268 L 704 268 L 704 214 L 718 214" fill="none" stroke="var(--status)" stroke-width="2" marker-end="url(#mArrowS)" />
+
+            <!-- Box 3c: Ziel-Instanz + AD Join -->
+            <rect x="726" y="114" width="150" height="176" rx="12" fill="var(--surface-solid)" stroke="var(--status-border)" stroke-width="1.6" />
+            <text x="742" y="140" fill="var(--status)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">ERGEBNIS</text>
+            <text x="742" y="164" fill="var(--text)" font-family="Sora, sans-serif" font-size="14.5" font-weight="700">Windows-VM</text>
+            <text x="742" y="186" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">• Zero-Touch Boot</text>
+            <text x="742" y="206" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">• PowerShell AD-Join</text>
+            <text x="742" y="226" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11.5">• Im VLAN erreichbar</text>
+            <rect x="742" y="254" width="118" height="22" rx="6" fill="var(--status-soft)" stroke="var(--status-border)" />
+            <text x="801" y="269" text-anchor="middle" fill="var(--status)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">✓ 145 Sekunden</text>
+
+            <text x="494" y="368" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10">Deklarativ &amp; Cloud-agnostisch (übertragbar auf AWS, Azure, GCP)</text>
+          </svg>
         </figure>
+
         <figure class="modal-figure">
-          <figcaption class="mono">02 // PROJEKT-TIMELINE (40 H ZEITBUDGET)</figcaption>
-          <img src="images/infpic/Abschlussprojekt-timeline.png" alt="Projekt-Timeline des Abschlussprojekts" loading="lazy" />
+          <figcaption class="mono">02 // PROJEKT-TIMELINE &amp; ZEITBUDGET (EXAKT 40,0 H · 100 % ZIELERREICHUNG)</figcaption>
+          <svg class="arch-svg arch-svg--modal" viewBox="0 0 920 310" role="img" aria-label="Projekt-Timeline über exakt 40 Stunden aufgeteilt in 6 Projektphasen">
+            <rect width="920" height="310" rx="12" fill="var(--bg-elevated)" />
+
+            <!-- Achsen-Kopf -->
+            <text x="28" y="34" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">PROJEKTPHASE</text>
+            <text x="320" y="34" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10.5">0 h</text>
+            <text x="455" y="34" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10.5">10 h</text>
+            <text x="590" y="34" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10.5">20 h</text>
+            <text x="725" y="34" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10.5">30 h</text>
+            <text x="855" y="34" fill="var(--status)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">40 h</text>
+
+            <!-- Vertikale Hilfslinien (320px bis 860px = 540px für 40h -> 13.5px/h) -->
+            <line x1="320" y1="44" x2="320" y2="262" stroke="var(--border)" stroke-width="1" />
+            <line x1="455" y1="44" x2="455" y2="262" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4" />
+            <line x1="590" y1="44" x2="590" y2="262" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4" />
+            <line x1="725" y1="44" x2="725" y2="262" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4" />
+            <line x1="860" y1="44" x2="860" y2="262" stroke="var(--status-border)" stroke-width="1.2" />
+
+            <!-- Phase 1: 0-6h (6h -> 81px) -->
+            <text x="28" y="72" fill="var(--text)" font-family="Inter, sans-serif" font-size="13" font-weight="500">1. Ist-Analyse &amp; Soll-Konzept</text>
+            <rect x="320" y="55" width="81" height="24" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" />
+            <text x="360" y="71" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">6 h</text>
+
+            <!-- Phase 2: 6-14h (8h -> 108px) -->
+            <text x="28" y="108" fill="var(--text)" font-family="Inter, sans-serif" font-size="13" font-weight="500">2. Proxmox-VLAN &amp; Golden Image</text>
+            <rect x="401" y="91" width="108" height="24" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" />
+            <text x="455" y="107" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">8 h</text>
+
+            <!-- Phase 3: 14-26h (12h -> 162px) -->
+            <text x="28" y="144" fill="var(--text)" font-family="Inter, sans-serif" font-size="13" font-weight="500">3. OpenTofu &amp; GitLab CI/CD</text>
+            <rect x="509" y="127" width="162" height="24" rx="6" fill="var(--accent)" />
+            <text x="590" y="143" text-anchor="middle" class="svg-on-accent" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">12 h</text>
+
+            <!-- Phase 4: 26-32h (6h -> 81px) -->
+            <text x="28" y="180" fill="var(--text)" font-family="Inter, sans-serif" font-size="13" font-weight="500">4. Cloudbase-Init &amp; AD-Join</text>
+            <rect x="671" y="163" width="81" height="24" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" />
+            <text x="711" y="179" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">6 h</text>
+
+            <!-- Phase 5: 32-36h (4h -> 54px) -->
+            <text x="28" y="216" fill="var(--text)" font-family="Inter, sans-serif" font-size="13" font-weight="500">5. Testphase &amp; Rollback-Prüfung</text>
+            <rect x="752" y="199" width="54" height="24" rx="6" fill="var(--status-soft)" stroke="var(--status)" />
+            <text x="779" y="215" text-anchor="middle" fill="var(--status)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">4 h</text>
+
+            <!-- Phase 6: 36-40h (4h -> 54px) -->
+            <text x="28" y="252" fill="var(--text)" font-family="Inter, sans-serif" font-size="13" font-weight="500">6. Projektdokumentation &amp; Abnahme</text>
+            <rect x="806" y="235" width="54" height="24" rx="6" fill="var(--status-soft)" stroke="var(--status)" />
+            <text x="833" y="251" text-anchor="middle" fill="var(--status)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">4 h</text>
+
+            <!-- Summenzeile -->
+            <line x1="28" y1="274" x2="892" y2="274" stroke="var(--border)" stroke-width="1" />
+            <text x="28" y="296" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="11">Gesamtaufwand: 6 + 8 + 12 + 6 + 4 + 4 = 40,0 h (IHK-Vorgabe exakt eingehalten)</text>
+            <text x="892" y="296" text-anchor="end" fill="var(--status)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">✓ 100 % Zielerreichung</text>
+          </svg>
         </figure>
       </div>
     </div>
   </div>
 
-  <!-- 3. IHK-Projektdokumentation (PDF) -->
-  <div id="pdfModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle" hidden>
-    <div class="modal-dialog modal-dialog--iframe">
-      <div class="modal-header">
-        <div>
-          <span class="modal-eyebrow mono">IHK-ABSCHLUSSPROJEKT · DOKUMENTATION</span>
-          <h3 class="modal-title" id="pdfModalTitle">Projektdokumentation.pdf</h3>
-        </div>
-        <div class="modal-header-actions">
-          <a href="assets/abschlussprojekt/Projektdokumentation.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">Neu öffnen / Download</a>
-          <button type="button" class="icon-btn modal-close-btn" data-close-modal aria-label="Dialog schließen">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-          </button>
-        </div>
-      </div>
-      <div class="modal-iframe-wrap">
-        <iframe data-src="assets/abschlussprojekt/Projektdokumentation.pdf" title="IHK-Projektdokumentation PDF"></iframe>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. Active Directory OU-Dokumentation -->
+  <!-- 3. Active Directory OU-Dokumentation -->
   <div id="adDocModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adDocModalTitle" hidden>
     <div class="modal-dialog modal-dialog--iframe">
       <div class="modal-header">
         <div>
-          <span class="modal-eyebrow mono">ACTIVE DIRECTORY · OU-DOKUMENTATION</span>
-          <h3 class="modal-title" id="adDocModalTitle">AD Documentation.html</h3>
+          <span class="modal-eyebrow mono">ACTIVE DIRECTORY · OU- &amp; GPO-DOKUMENTATION</span>
+          <h3 class="modal-title" id="adDocModalTitle">Active Directory – OU- &amp; GPO-Struktur</h3>
         </div>
         <div class="modal-header-actions">
           <a href="AD Documentation.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">In neuem Tab öffnen</a>
@@ -1395,12 +1612,12 @@
         </div>
       </div>
       <div class="modal-iframe-wrap">
-        <iframe data-src="AD Documentation.html" title="Active Directory OU-Dokumentation"></iframe>
+        <iframe data-src="AD Documentation.html" title="Active Directory OU- und GPO-Dokumentation"></iframe>
       </div>
     </div>
   </div>
 
-  <!-- Toast-Benachrichtigung (z. B. E-Mail kopiert) -->
+  <!-- Toast-Benachrichtigung -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
