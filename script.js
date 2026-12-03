@@ -54,8 +54,8 @@ const PROJECTS_DATA = {
   'active-directory': {
     category: 'Infrastruktur & Virtualisierung',
     title: 'Zentrale Benutzer- und Rechteverwaltung mit Active Directory',
-    image: 'images/infpic/ad.png',
-    alt: 'Active Directory Struktur',
+    image: 'images/infpic/active-directory-arch.svg',
+    alt: 'Active Directory Infrastruktur mit OU- und GPO-Architektur',
     summary: 'Einrichtung und Konfiguration einer Active-Directory-Infrastruktur mit Gruppenrichtlinien.',
     highlights: [
       'Einrichtung eines Domänencontrollers unter Windows Server 2022',
@@ -101,8 +101,8 @@ const PROJECTS_DATA = {
   'vlan-segmentierung': {
     category: 'Netzwerk & Sicherheit',
     title: 'Segmentierung eines Netzwerks mit VLANs und Layer-3-Routing',
-    image: 'images/infpic/vlan.png',
-    alt: 'VLAN Netzwerk-Diagramm',
+    image: 'images/infpic/vlan-routing.svg',
+    alt: 'VLAN-Segmentierung mit 802.1Q Trunking und Layer-3-Routing',
     summary: 'Implementierung einer VLAN-basierten Netzwerksegmentierung mit Inter-VLAN-Routing.',
     highlights: [
       'Entwicklung eines VLAN-Konzepts für verschiedene Abteilungen',
@@ -121,8 +121,8 @@ const PROJECTS_DATA = {
   'windows-deployment': {
     category: 'Infrastruktur & Virtualisierung',
     title: 'Automatisierte Windows-Installation via PXE und WDS',
-    image: 'images/infpic/wds.png',
-    alt: 'Windows Deployment Services',
+    image: 'images/infpic/wds-pxe-deploy.svg',
+    alt: 'Windows Deployment Services mit PXE-Boot und unattended.xml',
     summary: 'Einrichtung eines Windows Deployment Services Servers für automatisierte Systeminstallationen.',
     highlights: [
       'Konfiguration eines WDS-Servers',
@@ -141,8 +141,8 @@ const PROJECTS_DATA = {
   'hyperv-virtualisierung': {
     category: 'Infrastruktur & Virtualisierung',
     title: 'Servervirtualisierung mit Hyper-V und VHDX-Snapshots',
-    image: 'images/infpic/hyper-v-1.webp',
-    alt: 'Microsoft Hyper-V Virtualisierung',
+    image: 'images/infpic/hyperv-virtualization.svg',
+    alt: 'Microsoft Hyper-V Servervirtualisierung und VHDX-Snapshots',
     summary: 'Implementierung einer Hyper-V-basierten Virtualisierungsinfrastruktur.',
     highlights: [
       'Einrichtung eines Hyper-V-Hosts',
@@ -182,7 +182,7 @@ const PROJECTS_DATA = {
   'portfolio-website': {
     category: 'Web & Eigenentwicklung',
     title: 'Portfolio Website (GitHub Pages)',
-    image: 'images/infpic/website.png?v=3',
+    image: 'images/infpic/website.png?v=4',
     alt: 'Aktuelle Portfolio-Website von Moritz Bertz',
     summary: 'Eine responsive, ohne Frameworks entwickelte Bewerbungs-Website, die meine Fähigkeiten und Projekte präsentiert.',
     highlights: [
@@ -459,9 +459,9 @@ function initPipelineSimulator() {
 
     if (tagsEl) {
       tagsEl.innerHTML = '';
-      stage.tags.forEach((tag, idx) => {
+      stage.tags.forEach((tag) => {
         const span = document.createElement('span');
-        span.className = idx === 0 ? 'tech-chip tech-chip--accent' : 'tech-chip';
+        span.className = 'tech-chip tech-chip--accent';
         span.textContent = tag;
         tagsEl.appendChild(span);
       });
@@ -757,9 +757,9 @@ function initProjects() {
 
     const tags = document.createElement('div');
     tags.className = 'tag-cloud';
-    data.stack.forEach((s, i) => {
+    data.stack.forEach((s) => {
       const chip = document.createElement('span');
-      chip.className = i === 0 ? 'tech-chip tech-chip--accent' : 'tech-chip';
+      chip.className = 'tech-chip tech-chip--accent';
       chip.textContent = s;
       tags.appendChild(chip);
     });

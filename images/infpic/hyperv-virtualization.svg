@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" role="img" aria-label="Servervirtualisierung mit Microsoft Hyper-V Host, virtuellen Switches, VMs und VHDX-Snapshots">
+  <defs>
+    <linearGradient id="hvBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1019" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <pattern id="hvGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1e293b" stroke-width="0.7" />
+    </pattern>
+  </defs>
+
+  <rect width="880" height="500" fill="url(#hvBg)" />
+  <rect width="880" height="500" fill="url(#hvGrid)" opacity="0.6" />
+
+  <!-- Header -->
+  <text x="28" y="36" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="0.8">SERVERVIRTUALISIERUNG // HYPER-V HOST &amp; VHDX-SNAPSHOTS</text>
+  <rect x="640" y="18" width="212" height="26" rx="13" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.42)" />
+  <text x="746" y="35" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">Hyper-V · PowerShell · WAC</text>
+
+  <!-- Outer Host Frame -->
+  <rect x="28" y="64" width="824" height="328" rx="16" fill="rgba(56,189,248,0.05)" stroke="rgba(56,189,248,0.36)" stroke-width="1.5" stroke-dasharray="6 4" />
+  <text x="48" y="92" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">MICROSOFT HYPER-V HOST · WINDOWS ADMIN CENTER &amp; POWERSHELL</text>
+
+  <!-- 3 Virtual Machines -->
+  <rect x="48" y="112" width="244" height="122" rx="12" fill="#131b2b" stroke="#38bdf8" stroke-width="1.4" />
+  <text x="66" y="138" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">VM 01 · INFRASTRUKTUR</text>
+  <text x="66" y="164" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Domain Controller</text>
+  <text x="66" y="188" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">Gen 2 · Dynamic Memory</text>
+  <text x="66" y="212" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5">● Running · VHDX + Checkpoint</text>
+
+  <rect x="318" y="112" width="244" height="122" rx="12" fill="#131b2b" stroke="#38bdf8" stroke-width="1.4" />
+  <text x="336" y="138" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">VM 02 · APPLIKATION</text>
+  <text x="336" y="164" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="16" font-weight="700">App- &amp; Fileserver</text>
+  <text x="336" y="188" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">Gen 2 · 4 vCPU · 8 GB RAM</text>
+  <text x="336" y="212" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5">● Running · VHDX + Checkpoint</text>
+
+  <rect x="588" y="112" width="244" height="122" rx="12" fill="#131b2b" stroke="rgba(148,163,184,0.4)" stroke-width="1.4" />
+  <text x="606" y="138" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">VM 03 · TEST &amp; STAGING</text>
+  <text x="606" y="164" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Test-Umgebung</text>
+  <text x="606" y="188" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">Isoliertes Internes vSwitch</text>
+  <text x="606" y="212" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11.5">● Snapshot-Rollback bereit</text>
+
+  <!-- Virtual Switch + VHDX Storage Layer -->
+  <rect x="48" y="256" width="380" height="114" rx="12" fill="#0f172a" stroke="rgba(56,189,248,0.38)" />
+  <text x="66" y="284" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">VIRTUELLE NETZWERKE (vSWITCH)</text>
+  <text x="66" y="310" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13.5">• Externer vSwitch (Uplink ins Produktiv-LAN)</text>
+  <text x="66" y="334" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13.5">• Interner / Privater vSwitch für Test-Netze</text>
+  <text x="66" y="356" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">VLAN-ID Tagging · Bandbreiten-QoS</text>
+
+  <rect x="452" y="256" width="380" height="114" rx="12" fill="#0f172a" stroke="rgba(52,211,153,0.4)" />
+  <text x="470" y="284" fill="#34d399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">STORAGE &amp; VHDX-SNAPSHOTS</text>
+  <text x="470" y="310" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13.5">• Dynamisch wachsende VHDX-Dateien</text>
+  <text x="470" y="334" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13.5">• Produktions-Checkpoints vor Updates</text>
+  <text x="470" y="356" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5">✓ Schneller Rollback · Performance-Tuning</text>
+
+  <!-- Footer -->
+  <rect x="28" y="412" width="824" height="58" rx="12" fill="#131b2b" stroke="rgba(148,163,184,0.24)" />
+  <text x="48" y="437" fill="#34d399" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">✓ ZENTRALE VM-VERWALTUNG VIA WINDOWS ADMIN CENTER &amp; POWERSHELL</text>
+  <text x="48" y="457" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">Ressourcen-Optimierung · Automatisierter VM-Lifecycle · Sichere Patch-Tests über Snapshots</text>
+</svg>

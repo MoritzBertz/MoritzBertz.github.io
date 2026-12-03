@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" role="img" aria-label="Automatisierte Windows-Installation über PXE-Boot, WDS-Server, DISM und unattended.xml">
+  <defs>
+    <linearGradient id="wdsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1019" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <pattern id="wdsGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1e293b" stroke-width="0.7" />
+    </pattern>
+    <marker id="wdsArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38bdf8" />
+    </marker>
+    <marker id="wdsArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#34d399" />
+    </marker>
+  </defs>
+
+  <rect width="880" height="500" fill="url(#wdsBg)" />
+  <rect width="880" height="500" fill="url(#wdsGrid)" opacity="0.6" />
+
+  <!-- Header -->
+  <text x="28" y="36" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="0.8">WINDOWS DEPLOYMENT SERVICES // PXE-BOOT &amp; UNATTENDED SETUP</text>
+  <rect x="676" y="18" width="176" height="26" rx="13" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.42)" />
+  <text x="764" y="35" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">WDS · DISM · PXE</text>
+
+  <!-- Step 1: Bare-Metal Client -->
+  <rect x="28" y="84" width="240" height="126" rx="14" fill="#131b2b" stroke="#38bdf8" stroke-width="1.6" />
+  <text x="48" y="112" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">01 · NETZWERK-START</text>
+  <text x="48" y="138" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="17" font-weight="700">PXE-Boot Client</text>
+  <text x="48" y="162" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">DHCP-IP &amp; Boot-Optionen</text>
+  <text x="48" y="184" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">TFTP Boot-Anfrage (WinPE)</text>
+
+  <line x1="268" y1="147" x2="314" y2="147" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#wdsArr)" />
+
+  <!-- Step 2: WDS Server -->
+  <rect x="322" y="84" width="240" height="126" rx="14" fill="#131b2b" stroke="#38bdf8" stroke-width="1.6" />
+  <text x="342" y="112" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">02 · IMAGE-SERVER</text>
+  <text x="342" y="138" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="17" font-weight="700">WDS-Server</text>
+  <text x="342" y="162" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Angepasste Boot- &amp; Install-</text>
+  <text x="342" y="184" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">Images (boot.wim / install.wim)</text>
+
+  <line x1="562" y1="147" x2="608" y2="147" stroke="#34d399" stroke-width="2.2" marker-end="url(#wdsArrG)" />
+
+  <!-- Step 3: Ready System -->
+  <rect x="616" y="84" width="236" height="126" rx="14" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="1.6" />
+  <text x="636" y="112" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">03 · ERGEBNIS</text>
+  <text x="636" y="138" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="17" font-weight="700">Fertiger Client</text>
+  <text x="636" y="162" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">Vollautomatisch installiert</text>
+  <text x="636" y="184" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5">✓ Treiber, Updates &amp; Setup</text>
+
+  <!-- Lower Layer: Build Components feeding WDS -->
+  <line x1="442" y1="248" x2="442" y2="216" stroke="#38bdf8" stroke-width="2" marker-end="url(#wdsArr)" />
+
+  <rect x="28" y="252" width="824" height="134" rx="14" fill="rgba(56,189,248,0.06)" stroke="rgba(56,189,248,0.34)" stroke-dasharray="5 4" />
+  <text x="48" y="280" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">AUTOMATISIERUNGS-BAUSTEINE AUF DEM WDS-SERVER</text>
+
+  <rect x="48" y="298" width="244" height="68" rx="10" fill="#0f172a" stroke="rgba(148,163,184,0.3)" />
+  <text x="64" y="324" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="14" font-weight="700">unattended.xml</text>
+  <text x="64" y="347" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">Partitionierung · Sprache · OOBE</text>
+
+  <rect x="318" y="298" width="244" height="68" rx="10" fill="#0f172a" stroke="rgba(148,163,184,0.3)" />
+  <text x="334" y="324" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="14" font-weight="700">DISM Image Servicing</text>
+  <text x="334" y="347" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">Treiber- &amp; Update-Integration</text>
+
+  <rect x="588" y="298" width="244" height="68" rx="10" fill="#0f172a" stroke="rgba(148,163,184,0.3)" />
+  <text x="604" y="324" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Multicast-Rollout</text>
+  <text x="604" y="347" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">Parallele Client-Betankung</text>
+
+  <!-- Footer -->
+  <rect x="28" y="410" width="824" height="60" rx="12" fill="#131b2b" stroke="rgba(148,163,184,0.24)" />
+  <text x="48" y="435" fill="#34d399" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">✓ REPRODUZIERBARE OS-ROLLOUTS OHNE USB-STICKS ODER MANUELLE KLICKS</text>
+  <text x="48" y="456" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">Windows Server Core / GUI · DISM Treiberpakete · Antwortdateien für Standard-Arbeitsplätze</text>
+</svg>

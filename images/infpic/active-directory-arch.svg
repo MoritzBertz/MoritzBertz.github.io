@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" role="img" aria-label="Active Directory Infrastruktur mit Windows Server 2022 Domänencontroller, OU-Struktur und Gruppenrichtlinien (GPOs)">
+  <defs>
+    <linearGradient id="adBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1019" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <pattern id="adGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1e293b" stroke-width="0.7" />
+    </pattern>
+    <marker id="adArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38bdf8" />
+    </marker>
+    <marker id="adArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#34d399" />
+    </marker>
+  </defs>
+
+  <rect width="880" height="500" fill="url(#adBg)" />
+  <rect width="880" height="500" fill="url(#adGrid)" opacity="0.6" />
+
+  <!-- Header -->
+  <text x="28" y="36" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="0.8">ACTIVE DIRECTORY // BENUTZER-, OU- &amp; GPO-ARCHITEKTUR</text>
+  <rect x="692" y="18" width="160" height="26" rx="13" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.42)" />
+  <text x="772" y="35" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">Windows Server 2022</text>
+
+  <!-- Root: Domain Controller -->
+  <rect x="260" y="64" width="360" height="84" rx="14" fill="#131b2b" stroke="#38bdf8" stroke-width="1.8" />
+  <text x="440" y="90" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">PRIMARY DOMAIN CONTROLLER · AD DS + DNS</text>
+  <text x="440" y="114" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">corp.example.local</text>
+  <text x="440" y="135" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">GPMC · RSAT · Kerberos · Zentrale Authentifizierung</text>
+
+  <!-- Branch Lines to 3 OU Pillars -->
+  <line x1="440" y1="148" x2="440" y2="180" stroke="#38bdf8" stroke-width="2" />
+  <line x1="154" y1="180" x2="726" y2="180" stroke="#38bdf8" stroke-width="2" />
+  <line x1="154" y1="180" x2="154" y2="208" stroke="#38bdf8" stroke-width="2" marker-end="url(#adArr)" />
+  <line x1="440" y1="180" x2="440" y2="208" stroke="#38bdf8" stroke-width="2" marker-end="url(#adArr)" />
+  <line x1="726" y1="180" x2="726" y2="208" stroke="#38bdf8" stroke-width="2" marker-end="url(#adArr)" />
+
+  <!-- OU 1: Benutzer & Abteilungen -->
+  <rect x="28" y="214" width="252" height="164" rx="14" fill="rgba(56,189,248,0.06)" stroke="rgba(56,189,248,0.34)" stroke-width="1.4" />
+  <text x="46" y="242" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">OU=Benutzer</text>
+  <text x="46" y="266" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Abteilungsstruktur &amp; Gruppen</text>
+  <rect x="44" y="282" width="220" height="34" rx="8" fill="#0f172a" stroke="rgba(148,163,184,0.28)" />
+  <text x="56" y="304" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">• OU=IT · Verwaltung · Vertrieb</text>
+  <rect x="44" y="326" width="220" height="34" rx="8" fill="#0f172a" stroke="rgba(148,163,184,0.28)" />
+  <text x="56" y="348" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5">• AGDLP Rollen- &amp; Rechtekonzept</text>
+
+  <!-- OU 2: Clients & Arbeitsplätze -->
+  <rect x="314" y="214" width="252" height="164" rx="14" fill="rgba(56,189,248,0.06)" stroke="rgba(56,189,248,0.34)" stroke-width="1.4" />
+  <text x="332" y="242" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">OU=Clients</text>
+  <text x="332" y="266" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Automatisierte Zuweisung</text>
+  <rect x="330" y="282" width="220" height="34" rx="8" fill="#0f172a" stroke="rgba(148,163,184,0.28)" />
+  <text x="342" y="304" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">• Netzlaufwerke (H: / Abteilungen)</text>
+  <rect x="330" y="326" width="220" height="34" rx="8" fill="#0f172a" stroke="rgba(148,163,184,0.28)" />
+  <text x="342" y="348" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5">• Druckerzuweisung per GPO</text>
+
+  <!-- OU 3: Server & Sicherheit -->
+  <rect x="600" y="214" width="252" height="164" rx="14" fill="rgba(52,211,153,0.06)" stroke="rgba(52,211,153,0.38)" stroke-width="1.4" />
+  <text x="618" y="242" fill="#34d399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">OU=Server &amp; Security</text>
+  <text x="618" y="266" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Härtung &amp; Richtlinien</text>
+  <rect x="616" y="282" width="220" height="34" rx="8" fill="#0f172a" stroke="rgba(148,163,184,0.28)" />
+  <text x="628" y="304" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">• Passwort- &amp; Sperrrichtlinien</text>
+  <rect x="616" y="326" width="220" height="34" rx="8" fill="#0f172a" stroke="rgba(148,163,184,0.28)" />
+  <text x="628" y="348" fill="#34d399" font-family="ui-monospace, monospace" font-size="11.5">• Firewall &amp; Remote-Admin (RSAT)</text>
+
+  <!-- Bottom GPO Policy Enforcement Strip -->
+  <rect x="28" y="404" width="824" height="66" rx="12" fill="#131b2b" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" />
+  <text x="48" y="430" fill="#34d399" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700">✓ GPO-VERERBUNG AKTIV: Gruppenrichtlinien über GPMC zentral verwaltet &amp; dokumentiert</text>
+  <text x="48" y="453" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11.5">Einheitliche Passwortkomplexität · Automatische Laufwerks- &amp; Druckerzuweisung · Klare Delegation von Admin-Rechten</text>
+</svg>
